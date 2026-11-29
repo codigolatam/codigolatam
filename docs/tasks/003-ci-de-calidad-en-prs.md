@@ -2,7 +2,7 @@
 
 ## Estado
 
-[r] En revisión
+[x] Completada
 
 ## Tipo
 
@@ -78,6 +78,6 @@ Caso Zero de ZOMBIE: un workflow de CI no tiene unidades testeables con Vitest �
 
 ## Revisión
 
-- Subagente: [fecha] — [Aprueba | Solicita cambios]
-- Usuario (ejecución): [fecha] — [Aprueba | Solicita cambios]
+- Subagente: 2026-11-29 — Aprueba
+- Usuario (ejecución): 2026-11-29 — Aprueba
 - Usuario (cierre): [fecha] — [Aprueba | Solicita cambios]
