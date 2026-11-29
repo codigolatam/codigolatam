@@ -15,7 +15,7 @@
 
 ## General
 
-- [~] docs/tasks/003-ci-de-calidad-en-prs.md — CI de calidad en PRs
+- [r] docs/tasks/003-ci-de-calidad-en-prs.md — CI de calidad en PRs
 - [ ] docs/tasks/004-sistema-de-marca-y-design-md.md — Sistema de marca y DESIGN.md
 - [ ] docs/tasks/005-layout-base-y-404.md — Layout base, navegación del ecosistema y 404
 - [ ] docs/tasks/006-portada.md — Portada

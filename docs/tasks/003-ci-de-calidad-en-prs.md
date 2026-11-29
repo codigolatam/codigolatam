@@ -2,7 +2,7 @@
 
 ## Estado
 
-[~] En progreso
+[r] En revisión
 
 ## Tipo
 
@@ -60,12 +60,12 @@ Que cada pull request corra la batería de calidad del sitio antes del merge, pa
 
 Subsistema: no existe `.github/workflows/` — se crea. Todo lo que el workflow invoca ya existe y está probado: los cinco comandos de `site/package.json`, el lockfile para `npm ci` y `.nvmrc` fijando Node 24. Decisión transversal aprobada: la ejecución es una **matriz de trabajos** — un job paralelo por comando — y no un job único secuencial, porque la señal independiente por verificación (un check por comando en el PR) es el valor que el usuario prioriza. La divergencia documental de Node 22 queda resuelta estructuralmente: el workflow lee la versión de `.nvmrc` en vez de hardcodearla.
 
-- [ ] Crear `.github/workflows/ci.yml`: dispara en `pull_request` hacia `main`; un job con `strategy.matrix.comando` sobre `[check, lint, format:check, build, test]` y `fail-fast: false`; pasos por job: checkout → `setup-node` con `node-version-file: .nvmrc` y `cache: npm` con `cache-dependency-path: site/package-lock.json` → `npm ci` → `npm run ${{ matrix.comando }}` con `working-directory: site`
+- [x] Crear `.github/workflows/ci.yml`: dispara en `pull_request` hacia `main`; un job con `strategy.matrix.comando` sobre `[check, lint, format:check, build, test]` y `fail-fast: false`; pasos por job: checkout → `setup-node` con `node-version-file: .nvmrc` y `cache: npm` con `cache-dependency-path: site/package-lock.json` → `npm ci` → `npm run ${{ matrix.comando }}` con `working-directory: site`
   - Aporta: cada verificación corre en su propio job paralelo con su propio check en el PR; un fallo no cancela ni oculta a los hermanos (`fail-fast: false` — por defecto la matriz cancela los jobs en curso, lo investigado en la documentación oficial)
   - Contexto: la caché de npm de `setup-node` es requisito del modo matriz — sin ella cada job pagaría la instalación completa, exactamente el desperdicio que la nota «sin caché» buscaba evitar en el modo de job único; las actions oficiales se fijan a las mayores vigentes (`checkout@v7`, `setup-node@v7`)
-- [ ] Verificación positiva: el propio PR de esta tarea es el PR de prueba — los cinco jobs deben correr y pasar en verde
+- [x] Verificación positiva: el propio PR de esta tarea es el PR de prueba — los cinco jobs deben correr y pasar en verde
   - Aporta: el criterio «el workflow corre en un PR de prueba y pasa en verde» verificado en vivo
-- [ ] Verificación negativa: commit temporal que introduce un error de lint, push, confirmar que el job `lint` se pone en rojo y los demás siguen corriendo hasta el final, y revertir el commit antes de la revisión
+- [x] Verificación negativa: commit temporal que introduce un error de lint, push, confirmar que el job `lint` se pone en rojo y los demás siguen corriendo hasta el final, y revertir el commit antes de la revisión
   - Aporta: los criterios «falla si cualquiera de los pasos falla» y la independencia de la señal verificados empíricamente, no asumidos de la documentación
 
 ## Suite de pruebas esperada
