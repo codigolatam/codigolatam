@@ -4,5 +4,3 @@ export const site = {
   description:
     "Holding de medios técnicos en español: educación y comunidad para developers de América Latina.",
 } as const;
-
-debugger;
