@@ -2,7 +2,7 @@
 
 ## Estado
 
-[r] En revisión
+[x] Completada
 
 ## Tipo
 
@@ -112,5 +112,5 @@ El naranja de marca `#F7931E` sobre claro mide 2.2:1: no se usa sobre fondo clar
 ## Revisión
 
 - Subagente: 2026-12-02 — Aprueba (tras tres rondas de revisión; la última confirma el diff corregido)
-- Usuario (ejecución): [fecha] — [Aprueba | Solicita cambios]
+- Usuario (ejecución): 2026-12-02 — Aprueba
 - Usuario (cierre): [fecha] — [Aprueba | Solicita cambios]
