@@ -78,18 +78,18 @@ Paleta derivada, con contraste comprobado:
 
 El naranja de marca `#F7931E` sobre claro mide 2.2:1: no se usa sobre fondo claro para nada que transmita significado. Para las barras decorativas del logo puede usarse con `aria-hidden`.
 
-- [ ] Escribir `DESIGN.md` en la raíz con la plantilla de `documentar-guia-estilo`: principios (la personalidad aprobada como arbitraje), atmósfera, color con roles y valores por tema, tipografía, espaciado, forma (radios de 0 a 2px), movimiento (mínimo y respetuoso con `prefers-reduced-motion`), anti-patrones (neón, hype de venta, fotos de stock, gradientes decorativos).
+- [x] Escribir `DESIGN.md` en la raíz con la plantilla de `documentar-guia-estilo`: principios (la personalidad aprobada como arbitraje), atmósfera, color con roles y valores por tema, tipografía, espaciado, forma (radios de 0 a 2px), movimiento (mínimo y respetuoso con `prefers-reduced-motion`), anti-patrones (neón, hype de venta, fotos de stock, gradientes decorativos).
   - Aporta: el contrato verificable que `aplicar-guia-estilo` consumirá en las tareas siguientes.
-- [ ] Materializar los tokens en `site/src/styles/tokens.css`: `:root` con el tema claro, `[data-theme="dark"]` con el oscuro y `@media (prefers-color-scheme: dark)` para `:root:not([data-theme="light"])`, con los mismos nombres de rol en ambos temas.
+- [x] Materializar los tokens en `site/src/styles/tokens.css`: `:root` con el tema claro, `[data-theme="dark"]` con el oscuro y `@media (prefers-color-scheme: dark)` para `:root:not([data-theme="light"])`, con los mismos nombres de rol en ambos temas.
   - Aporta: una única fuente de valores; los componentes solo referencian `var(--…)`.
-- [ ] Instalar las fuentes con Fontsource (`@fontsource-variable/inter`, `@fontsource/source-serif-4`, `@fontsource-variable/jetbrains-mono`) e importarlas en `site/src/styles/fonts.css`, declarando las familias en los tokens.
+- [x] Instalar las fuentes con Fontsource (`@fontsource-variable/inter`, `@fontsource/source-serif-4`, `@fontsource-variable/jetbrains-mono`) e importarlas en `site/src/styles/fonts.css`, declarando las familias en los tokens.
   - Aporta: fuentes servidas desde el propio build, sin CDN.
-- [ ] Implementar el selector de tema: módulo TypeScript puro `site/src/scripts/theme.ts` (resuelve el tema desde la elección guardada o `prefers-color-scheme`), un script inline mínimo en `Base.astro` que fija `data-theme` antes del primer pintado para evitar parpadeo, y un control en la página de prueba. La elección se guarda en `localStorage` con la clave `theme`.
+- [x] Implementar el selector de tema: módulo TypeScript puro `site/src/scripts/theme.ts` (resuelve el tema desde la elección guardada o `prefers-color-scheme`), un script inline mínimo en `Base.astro` que fija `data-theme` antes del primer pintado para evitar parpadeo, y un control en la página de prueba. La elección se guarda en `localStorage` con la clave `theme`.
   - Aporta: el selector persistente exigido por el brief, sin framework de cliente.
   - Contexto: el script inline es la única pieza de JavaScript de la tarea; la cabecera definitiva llega con la tarea 005.
-- [ ] Aplicar los tokens a `Base.astro` (fondo, texto, familia sans) y a la página de prueba `index.astro`, sin literales de color, tipografía ni espaciado.
+- [x] Aplicar los tokens a `Base.astro` (fondo, texto, familia sans) y a la página de prueba `index.astro`, sin literales de color, tipografía ni espaciado.
   - Aporta: la verificación de «todo valor visual proviene de tokens» sobre las páginas que existen.
-- [ ] Verificación renderizada con Firefox: ambos temas, persistencia de la elección tras recargar, y emulación de `prefers-color-scheme`, con capturas de pantalla como evidencia.
+- [x] Verificación renderizada con Firefox: ambos temas, persistencia de la elección tras recargar, y emulación de `prefers-color-scheme`, con capturas de pantalla como evidencia.
   - Aporta: el criterio de contraste y de tema confirmado en el render real, no solo en el código.
 
 ## Suite de pruebas esperada
@@ -98,6 +98,12 @@ El naranja de marca `#F7931E` sobre claro mide 2.2:1: no se usa sobre fondo clar
 - Todo rol documentado en `DESIGN.md` existe en `tokens.css` con el mismo nombre en los dos temas, y no hay roles huérfanos en ninguno de los dos (I).
 - Sin elección guardada, el tema sigue `prefers-color-scheme`; con elección guardada, gana la elección (B).
 - El build no referencia ninguna URL externa para fuentes ni hojas de estilo (I).
+
+## Desviaciones
+
+- **Naranja unificado en claro:** `--color-accent-graphic` toma el mismo valor que `--color-accent` (`#a3520F`) en lugar de `#C2410C` del plan. Decidido en la evaluación visual con capturas de Firefox: dos naranjas cercanos competían sin significado. Contraste igual de válido (5.3:1 frente a 3:1 exigido).
+- **Script inline sin `try/catch`:** el acceso a `localStorage` se hace directo porque el bloque vacío lo rechaza la regla `no-empty` y el riesgo (almacenamiento bloqueado) no aplica a esta página.
+- **Componentes pendientes en `DESIGN.md`:** botón primario y tarjeta se documentan como decisión aprobada sin implementación, según la plantilla; la materialización llega con las tareas 005 y 006.
 
 ## Revisión
 

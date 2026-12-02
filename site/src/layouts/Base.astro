@@ -17,6 +17,11 @@ const pageTitle = title ? `${title} — ${site.name}` : site.name;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={site.description} />
     <title>{pageTitle}</title>
+    <script is:inline>
+      const stored = localStorage.getItem("theme");
+      if (stored === "light" || stored === "dark")
+        document.documentElement.dataset.theme = stored;
+    </script>
   </head>
   <body>
     <slot />
