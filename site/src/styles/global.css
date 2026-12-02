@@ -35,3 +35,12 @@ h1 {
   line-height: var(--line-height-title);
   letter-spacing: var(--letter-spacing-title);
 }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+  }
+}

@@ -44,5 +44,6 @@ describe("layout bootstrap", () => {
     );
     expect(layout).toContain('import { THEME_KEY } from "../scripts/theme"');
     expect(layout).toContain("define:vars={{ themeKey: THEME_KEY }}");
+    expect(layout).toContain("getItem(themeKey)");
   });
 });

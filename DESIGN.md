@@ -40,13 +40,13 @@ Reglas de combinación:
 
 ## Tipografía
 
-| Rol | Familia | Tamaño | Peso | Altura de línea |
-|-----|---------|--------|------|-----------------|
-| Título | `--font-serif` (Source Serif 4) | 40px (2.5rem) | 600 | 1.12 |
-| Cuerpo | `--font-sans` (Inter) | 16px (1rem) | 400 | 1.6 |
-| Datos y código | `--font-mono` (JetBrains Mono) | 14px (0.875rem) | 400 | 1.65 |
+| Rol            | Familia                         | Tamaño          | Peso | Altura de línea |
+| -------------- | ------------------------------- | --------------- | ---- | --------------- |
+| Título         | `--font-serif` (Source Serif 4) | 40px (2.5rem)   | 600  | 1.12            |
+| Cuerpo         | `--font-sans` (Inter)           | 16px (1rem)     | 400  | 1.6             |
+| Datos y código | `--font-mono` (JetBrains Mono)  | 14px (0.875rem) | 400  | 1.65            |
 
-Todos los valores de esta tabla son tokens: `--font-size-title`, `--font-weight-title`, `--line-height-title`, `--letter-spacing-title`, y sus equivalentes de cuerpo y datos. Reglas: el tracking negativo solo aplica a títulos. La medida de línea del cuerpo no supera 68ch. Razón: una columna de lectura de esa medida mantiene el seguimiento de línea sin fatiga.
+Los valores de esta tabla son tokens de `tokens.css`: tamaños `--font-size-*`, pesos `--font-weight-*`, alturas `--line-height-*` y tracking `--letter-spacing-title`. El peso de la fila de datos es el de cuerpo (`--font-weight-body`). Reglas: el tracking negativo solo aplica a títulos. La medida de línea del cuerpo no supera 68ch. Razón: una columna de lectura de esa medida mantiene el seguimiento de línea sin fatiga.
 
 ## Espaciado y forma
 
@@ -72,7 +72,7 @@ Pendiente de implementación: cabecera, pie y columna central de lectura, con el
 
 ## Movimiento
 
-Sin animación. Solo se admiten transiciones de estado de 150 ms o menos. Con `prefers-reduced-motion: reduce` no se aplica ninguna transición. Razón: el movimiento sin función compite con la lectura y distrae del contenido.
+Sin animación. Solo se admiten transiciones de estado de 150 ms o menos. Con `prefers-reduced-motion: reduce` la hoja global anula la duración de transiciones y animaciones. Razón: el movimiento sin función compite con la lectura y distrae del contenido.
 
 ## Contrato de experiencia
 
@@ -91,7 +91,7 @@ Para un componente o pantalla nueva: elige el rol de color por función (texto, 
 Prohibido:
 
 - Valores literales de color, tamaño o espaciado fuera de `tokens.css`.
-- Un segundo color de marca, incluido el azul propuesto en el brief.
+- Un segundo color de marca, aunque sea de apoyo.
 - Naranja de marca como texto sobre fondo claro.
 - Gradientes decorativos, neón y colores de urgencia.
 - Fotos de stock como ilustración.

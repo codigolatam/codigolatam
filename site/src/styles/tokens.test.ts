@@ -95,11 +95,13 @@ describe("contrast", () => {
 
 describe("no literal values outside tokens", () => {
   const literal =
-    /#[0-9a-f]{3,8}\b|(?<![\w-])(?!0(px|rem|em|%)?\b)\d*\.?\d+(px|rem|em|%)\b|(font-weight|line-height):\s*\d|:\s*(?!0\s*;)\d+(\.\d+)?\s*;/i;
+    /#[0-9a-f]{3,8}(?![\w-])|(?<![\w.])(?!0+(?:\.0+)?(?:px|rem|em|ch|vw|vh|ms|s|%)?(?![\w.]))-?\d*\.?\d+(?:px|rem|em|ch|ex|vw|vh|vmin|vmax|ms|s|%)(?![\w-])|\b(?:rgba?|hsla?|oklch|oklab|lab|lch|color-mix)\(|(?:font-weight|line-height|z-index|opacity|flex(?:-grow)?|order):\s*(?!0\s*[;}])\d|:\s*(?!0\s*[;}])\d+(?:\.\d+)?\s*(?:;|\})/i;
 
   it.each([
     ["global.css", read("./global.css")],
     ["index.astro", read("../pages/index.astro")],
+    ["Base.astro", read("../layouts/Base.astro")],
+    ["404.astro", read("../pages/404.astro")],
   ])("uses tokens only in %s", (_, source) => {
     expect(source.match(literal)?.[0] ?? null).toBeNull();
   });

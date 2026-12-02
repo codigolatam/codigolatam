@@ -65,16 +65,16 @@ Subsistema: el sistema visual no existe — se crea. Decisión transversal: la p
 
 Paleta derivada, con contraste comprobado:
 
-| Rol | Claro | Oscuro | Uso |
-|---|---|---|---|
-| `background` | `#FAF9F7` | `#171614` | fondo de la aplicación |
-| `surface` | `#F1EFEA` | `#211F1C` | bloques elevados |
-| `text` | `#1C1B19` (16.4:1) | `#F2EFE9` (15.8:1) | texto principal |
-| `text-muted` | `#5F5B54` (6.4:1) | `#A8A196` (7.1:1) | metadatos |
-| `accent` | `#A3520F` (5.3:1) | `#FDBA74` (10.7:1) | enlaces y acciones de texto |
-| `accent-graphic` | `#C2410C` (4.9:1) | `#F7931E` (7.9:1) | diagramas y motivos gráficos |
-| `focus` | `#A3520F` (5.3:1) | `#FDBA74` (10.7:1) | foco visible |
-| `danger` | `#A3302B` (6.6:1) | `#F08080` (7.0:1) | errores |
+| Rol              | Claro              | Oscuro             | Uso                          |
+| ---------------- | ------------------ | ------------------ | ---------------------------- |
+| `background`     | `#FAF9F7`          | `#171614`          | fondo de la aplicación       |
+| `surface`        | `#F1EFEA`          | `#211F1C`          | bloques elevados             |
+| `text`           | `#1C1B19` (16.4:1) | `#F2EFE9` (15.8:1) | texto principal              |
+| `text-muted`     | `#5F5B54` (6.4:1)  | `#A8A196` (7.1:1)  | metadatos                    |
+| `accent`         | `#A3520F` (5.3:1)  | `#FDBA74` (10.7:1) | enlaces y acciones de texto  |
+| `accent-graphic` | `#C2410C` (4.9:1)  | `#F7931E` (7.9:1)  | diagramas y motivos gráficos |
+| `focus`          | `#A3520F` (5.3:1)  | `#FDBA74` (10.7:1) | foco visible                 |
+| `danger`         | `#A3302B` (6.6:1)  | `#F08080` (7.0:1)  | errores                      |
 
 El naranja de marca `#F7931E` sobre claro mide 2.2:1: no se usa sobre fondo claro para nada que transmita significado. Para las barras decorativas del logo puede usarse con `aria-hidden`.
 
@@ -102,9 +102,9 @@ El naranja de marca `#F7931E` sobre claro mide 2.2:1: no se usa sobre fondo clar
 ## Desviaciones
 
 - **Naranja unificado en claro:** `--color-accent-graphic` toma el mismo valor que `--color-accent` (`#a3520f`) en lugar de `#C2410C` del plan. Decidido en la evaluación visual con capturas de Firefox: dos naranjas cercanos competían sin significado. Contraste igual de válido (5.3:1 frente a 3:1 exigido).
-- **Peso del titular 600, no 650:** la serif estática solo publica los pesos 400, 600 y 700; un peso intermedio no existe en el paquete. Se sirven 400 y 600.
-- **Script inline con `define:vars`:** la clave de almacenamiento llega desde `THEME_KEY` y no se repite como literal. Sin `try/catch`: el bloque vacío lo rechaza la regla `no-empty`.
-- **Limitación conocida del selector:** si el almacenamiento está bloqueado, `saveTheme` aplica el tema en la sesión (el atributo se fija antes de persistir), pero la excepción de `setItem` interrumpe el controlador y la etiqueta del botón puede quedar desfasada hasta recargar. Se acepta en esta tarea; el selector definitivo llega con la cabecera (tarea 005).
+- **Peso del titular 600, no 650:** la familia estática de Source Serif 4 publica los pesos 200 a 900, pero no el 650 que proponía el primer borrador de `DESIGN.md`. Se usa 600 (semibold) y se importan solo los archivos 400 y 600 para no descargar pesos que la guía no usa. La variante variable existe en el registro y queda como alternativa si la guía necesita pesos intermedios.
+- **Script inline con `define:vars`:** la clave de almacenamiento llega desde `THEME_KEY` y no se repite como literal. Sin `try/catch` por decisión de diseño: un bloque vacío ocultaría el error sin ofrecer un comportamiento alternativo; el caso se documenta como limitación en la siguiente viñeta.
+- **Limitación conocida del selector:** si `localStorage` está bloqueado, el controlador lanza una excepción al leer el almacenamiento y el clic no cambia el tema. Si solo falla la escritura (por ejemplo, por cuota), `saveTheme` aplica el tema en la sesión pero no lo persiste, y la excepción interrumpe el controlador antes de actualizar la etiqueta, que queda desfasada hasta recargar. Al recargar, la página vuelve a la preferencia del sistema y la etiqueta se recalcula. Se acepta en esta tarea; el selector definitivo llega con la cabecera (tarea 005).
 - **Componentes pendientes en `DESIGN.md`:** botón primario y tarjeta se documentan como decisión aprobada sin implementación, según la plantilla; su materialización llega con las tareas 005 y 006.
 - **Prueba de ausencia de URLs externas:** la prueba automatizada escanea las hojas de estilo fuente. La comprobación sobre `dist/` se hizo a mano tras el build y queda como verificación manual.
 
