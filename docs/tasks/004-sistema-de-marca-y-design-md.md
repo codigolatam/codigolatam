@@ -106,11 +106,10 @@ El naranja de marca `#F7931E` sobre claro mide 2.2:1: no se usa sobre fondo clar
 - **Script inline con `define:vars`:** la clave de almacenamiento llega desde `THEME_KEY` y no se repite como literal. Sin `try/catch` por decisión de diseño: un bloque vacío ocultaría el error sin ofrecer un comportamiento alternativo; el caso se documenta como limitación en la siguiente viñeta.
 - **Limitación conocida del selector:** con `localStorage` bloqueado, la carga no aplica ninguna elección (`Base.astro`: la lectura lanza, el script inline se detiene y el tema sigue `prefers-color-scheme`), y el clic falla al evaluar `localStorage` antes de llamar a `saveTheme`: el tema no cambia y la etiqueta tampoco. Si solo falla la escritura (por ejemplo, por cuota), `saveTheme` fija `data-theme` antes de `setItem`: el tema cambia en la sesión, la excepción interrumpe el controlador antes de `render()` y la etiqueta queda desfasada. La elección no se guarda, así que al recargar vuelve a la última elección guardada, o a la preferencia del sistema si no había ninguna. Se acepta en esta tarea; el selector definitivo llega con la cabecera (tarea 005).
 - **Componentes pendientes en `DESIGN.md`:** botón primario y tarjeta se documentan como decisión aprobada sin implementación, según la plantilla; su materialización llega con las tareas 005 y 006.
-- **Evidencia visual:** las capturas de Firefox (temas, persistencia y etiqueta) están fuera del repositorio, en `/tmp/guia-estilo/`. El repositorio no versiona evidencia visual.
 - **Prueba de ausencia de URLs externas:** la prueba automatizada escanea las hojas de estilo fuente. La comprobación sobre `dist/` se hizo a mano tras el build y queda como verificación manual.
 
 ## Revisión
 
-- Subagente: [fecha] — [Aprueba | Solicita cambios]
+- Subagente: 2026-12-02 — Aprueba (tras tres rondas de revisión; la última confirma el diff corregido)
 - Usuario (ejecución): [fecha] — [Aprueba | Solicita cambios]
 - Usuario (cierre): [fecha] — [Aprueba | Solicita cambios]
