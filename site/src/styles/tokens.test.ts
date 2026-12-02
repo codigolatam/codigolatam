@@ -81,6 +81,9 @@ describe("contrast", () => {
     ["accent", "surface", 4.5],
     ["on-accent", "accent", 4.5],
     ["danger", "background", 4.5],
+    ["danger", "surface", 4.5],
+    ["focus", "surface", 3],
+    ["accent-graphic", "surface", 3],
     ["focus", "background", 3],
     ["accent-graphic", "background", 3],
   ];
