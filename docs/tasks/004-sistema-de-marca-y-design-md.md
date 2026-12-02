@@ -101,9 +101,12 @@ El naranja de marca `#F7931E` sobre claro mide 2.2:1: no se usa sobre fondo clar
 
 ## Desviaciones
 
-- **Naranja unificado en claro:** `--color-accent-graphic` toma el mismo valor que `--color-accent` (`#a3520F`) en lugar de `#C2410C` del plan. Decidido en la evaluación visual con capturas de Firefox: dos naranjas cercanos competían sin significado. Contraste igual de válido (5.3:1 frente a 3:1 exigido).
-- **Script inline sin `try/catch`:** el acceso a `localStorage` se hace directo porque el bloque vacío lo rechaza la regla `no-empty` y el riesgo (almacenamiento bloqueado) no aplica a esta página.
-- **Componentes pendientes en `DESIGN.md`:** botón primario y tarjeta se documentan como decisión aprobada sin implementación, según la plantilla; la materialización llega con las tareas 005 y 006.
+- **Naranja unificado en claro:** `--color-accent-graphic` toma el mismo valor que `--color-accent` (`#a3520f`) en lugar de `#C2410C` del plan. Decidido en la evaluación visual con capturas de Firefox: dos naranjas cercanos competían sin significado. Contraste igual de válido (5.3:1 frente a 3:1 exigido).
+- **Peso del titular 600, no 650:** la serif estática solo publica los pesos 400, 600 y 700; un peso intermedio no existe en el paquete. Se sirven 400 y 600.
+- **Script inline con `define:vars`:** la clave de almacenamiento llega desde `THEME_KEY` y no se repite como literal. Sin `try/catch`: el bloque vacío lo rechaza la regla `no-empty`.
+- **Limitación conocida del selector:** si el almacenamiento está bloqueado, `saveTheme` aplica el tema en la sesión (el atributo se fija antes de persistir), pero la excepción de `setItem` interrumpe el controlador y la etiqueta del botón puede quedar desfasada hasta recargar. Se acepta en esta tarea; el selector definitivo llega con la cabecera (tarea 005).
+- **Componentes pendientes en `DESIGN.md`:** botón primario y tarjeta se documentan como decisión aprobada sin implementación, según la plantilla; su materialización llega con las tareas 005 y 006.
+- **Prueba de ausencia de URLs externas:** la prueba automatizada escanea las hojas de estilo fuente. La comprobación sobre `dist/` se hizo a mano tras el build y queda como verificación manual.
 
 ## Revisión
 

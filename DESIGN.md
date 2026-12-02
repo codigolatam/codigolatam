@@ -4,6 +4,8 @@ Esta guía es el contrato visual del sitio. Dos mitades la sostienen: la visual,
 
 ## Principios
 
+Personalidad aprobada: el colega mayor que explica por dentro: riguroso, honesto sobre límites, colectivo. Arbitra toda decisión nueva.
+
 1. **Explica antes que vende.** Ningún elemento decorativo compite con el texto. Consecuencia: el acento aparece solo en enlaces, acciones, foco y avisos.
 2. **Autoridad sin frialdad.** Los titulares usan serif editorial y la prosa usa sans neutra. Consecuencia: `h1` en `--font-serif`; el cuerpo en `--font-sans`.
 3. **Un solo acento.** El naranja pertenece a la familia de LATAM 2055 y es el único color de marca. Consecuencia: no hay segundo color de marca; un color nuevo entra por esta guía, nunca por un componente.
@@ -30,6 +32,7 @@ Dos temas con los mismos roles. Formato de cada línea: valor en claro / valor e
 
 Reglas de combinación:
 
+- El borde (`--color-border`) es decorativo: no cumple 3:1 y ningún elemento interactivo puede depender solo de él para verse. Razón: su función es separar, y el control se identifica por su texto y su foco.
 - Texto y metadatos sobre fondo y superficie cumplen 4.5:1 en ambos temas. Razón: la lectura larga no se degrada en ninguna de las dos superficies.
 - El acento de texto cumple 4.5:1 sobre fondo y superficie. El naranja de marca `#f7931e` sobre claro mide 2.2:1: no se usa sobre claro para nada que transmita significado. Razón: un enlace ilegible se confunde con texto y pierde su señal de interactividad.
 - En claro, el acento de texto y el gráfico son el mismo tono. Razón: un único naranja evita que dos tonos cercanos compitan sin significado.
@@ -39,11 +42,11 @@ Reglas de combinación:
 
 | Rol | Familia | Tamaño | Peso | Altura de línea |
 |-----|---------|--------|------|-----------------|
-| Título | `--font-serif` (Source Serif 4) | 40px (2.5rem) | 650 | 1.12 |
+| Título | `--font-serif` (Source Serif 4) | 40px (2.5rem) | 600 | 1.12 |
 | Cuerpo | `--font-sans` (Inter) | 16px (1rem) | 400 | 1.6 |
 | Datos y código | `--font-mono` (JetBrains Mono) | 14px (0.875rem) | 400 | 1.65 |
 
-Reglas: el tracking negativo (`-0.01em`) solo aplica a títulos. La medida de línea del cuerpo no supera 68ch. Razón: una columna de lectura de esa medida mantiene el seguimiento de línea sin fatiga.
+Todos los valores de esta tabla son tokens: `--font-size-title`, `--font-weight-title`, `--line-height-title`, `--letter-spacing-title`, y sus equivalentes de cuerpo y datos. Reglas: el tracking negativo solo aplica a títulos. La medida de línea del cuerpo no supera 68ch. Razón: una columna de lectura de esa medida mantiene el seguimiento de línea sin fatiga.
 
 ## Espaciado y forma
 
@@ -54,22 +57,22 @@ Reglas: el tracking negativo (`-0.01em`) solo aplica a títulos. La medida de l�
 ## Componentes
 
 - **Enlace:** color `--color-accent`, subrayado de 1px con 3px de separación. Estados: reposo y foco (anillo de `--color-focus`). Razón: el subrayado conserva la señal de enlace aunque el color se confunda con el texto para algún lector.
-- **Selector de tema:** botón de texto que alterna entre claro y oscuro y guarda la elección. Estados: reposo y foco. Razón: el lector decide el tema y la elección sobrevive a la visita.
+- **Selector de tema:** botón de texto con borde `--color-border`, texto `--color-accent`, radio `--radius` y altura mínima `--target-min` (24px, el mínimo de objetivo táctil). Alterna entre claro y oscuro y guarda la elección. Estados: reposo y foco. Razón: el lector decide el tema y la elección sobrevive a la visita.
 - **Botón primario:** fondo `--color-accent`, texto `--color-on-accent`, radio `--radius` (pendiente de implementación).
 - **Tarjeta:** fondo `--color-surface`, borde `--color-border`, sin sombra (pendiente de implementación).
 
 ## Estados
 
-- **Foco:** anillo de 2px en `--color-focus` con 3px de separación, en todo elemento interactivo.
+- **Foco:** anillo de `--focus-width` en `--color-focus` con `--focus-offset` de separación, en todo elemento interactivo.
 - **Deshabilitado, carga, vacío y error:** pendientes de implementación. Cuando existan, el error usa `--color-danger` con texto explícito.
 
 ## Layout
 
-Pendiente de implementación (tarea 005: cabecera, pie y columna de lectura). Razón de la forma prevista: una columna central de lectura y el pie como directorio del ecosistema.
+Pendiente de implementación: cabecera, pie y columna central de lectura, con el pie como directorio del ecosistema. Razón: la navegación al ecosistema es la función central del sitio.
 
 ## Movimiento
 
-Sin animación. Solo se admiten transiciones de estado de 150 ms o menos. Razón: el movimiento sin función compite con la lectura y distrae del contenido.
+Sin animación. Solo se admiten transiciones de estado de 150 ms o menos. Con `prefers-reduced-motion: reduce` no se aplica ninguna transición. Razón: el movimiento sin función compite con la lectura y distrae del contenido.
 
 ## Contrato de experiencia
 

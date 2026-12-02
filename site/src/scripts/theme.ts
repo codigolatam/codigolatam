@@ -19,6 +19,6 @@ export function saveTheme(
   storage: Pick<Storage, "setItem">,
   root: { dataset: DOMStringMap },
 ): void {
-  storage.setItem(THEME_KEY, theme);
   root.dataset.theme = theme;
+  storage.setItem(THEME_KEY, theme);
 }

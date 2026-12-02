@@ -37,11 +37,12 @@ describe("saveTheme", () => {
 });
 
 describe("layout bootstrap", () => {
-  it("reads the same storage key as the theme module", () => {
+  it("receives the storage key from the theme module", () => {
     const layout = readFileSync(
       new URL("../layouts/Base.astro", import.meta.url),
       "utf8",
     );
-    expect(layout).toContain(`getItem("${THEME_KEY}")`);
+    expect(layout).toContain('import { THEME_KEY } from "../scripts/theme"');
+    expect(layout).toContain("define:vars={{ themeKey: THEME_KEY }}");
   });
 });

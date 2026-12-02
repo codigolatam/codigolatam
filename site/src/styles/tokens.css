@@ -52,6 +52,19 @@
   --font-serif: "Source Serif 4", Georgia, serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
 
+  --font-size-body: 1rem;
+  --font-size-title: 2.5rem;
+  --font-size-data: 0.875rem;
+
+  --font-weight-body: 400;
+  --font-weight-title: 600;
+
+  --line-height-body: 1.6;
+  --line-height-title: 1.12;
+  --line-height-data: 1.65;
+
+  --letter-spacing-title: -0.01em;
+
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -61,4 +74,11 @@
   --space-12: 48px;
 
   --radius: 2px;
+  --border-width: 1px;
+  --target-min: 24px;
+
+  --focus-width: 2px;
+  --focus-offset: 3px;
+  --link-thickness: 1px;
+  --link-offset: 3px;
 }

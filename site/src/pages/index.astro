@@ -10,9 +10,24 @@ import { site } from "../data/site";
     <p>
       <a href="/404">Ver la página 404</a>
     </p>
-    <button type="button" id="theme-toggle"></button>
+    <button type="button" id="theme-toggle">
+      Cambiar tema
+    </button>
   </main>
 </Base>
+
+<style>
+  #theme-toggle {
+    min-height: var(--target-min);
+    padding: var(--space-2) var(--space-3);
+    font: inherit;
+    color: var(--color-accent);
+    background: transparent;
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius);
+    cursor: pointer;
+  }
+</style>
 
 <script>
   import { nextTheme, resolveTheme, saveTheme } from "../scripts/theme";

@@ -93,6 +93,18 @@ describe("contrast", () => {
   });
 });
 
+describe("no literal values outside tokens", () => {
+  const literal =
+    /#[0-9a-f]{3,8}\b|(?<![\w-])(?!0(px|rem|em|%)?\b)\d*\.?\d+(px|rem|em|%)\b|(font-weight|line-height):\s*\d|:\s*(?!0\s*;)\d+(\.\d+)?\s*;/i;
+
+  it.each([
+    ["global.css", read("./global.css")],
+    ["index.astro", read("../pages/index.astro")],
+  ])("uses tokens only in %s", (_, source) => {
+    expect(source.match(literal)?.[0] ?? null).toBeNull();
+  });
+});
+
 describe("delivery", () => {
   it("references no external URL from the stylesheets", () => {
     for (const css of stylesheets) expect(css).not.toMatch(/https?:\/\//);
