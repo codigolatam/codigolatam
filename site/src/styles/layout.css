@@ -18,7 +18,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2) var(--space-6);
-  max-width: 68ch;
+  max-width: var(--measure);
   margin: 0 auto;
   padding: var(--space-3) var(--space-4);
   border-bottom: var(--border-width) solid var(--color-border);
@@ -27,7 +27,6 @@
 .site-header .brand {
   display: inline-flex;
   align-items: center;
-  min-height: var(--target-min);
   font-family: var(--font-serif);
   font-weight: var(--font-weight-title);
   color: var(--color-text);
@@ -52,13 +51,13 @@
 }
 
 main {
-  max-width: 68ch;
+  max-width: var(--measure);
   margin: 0 auto;
   padding: var(--space-6) var(--space-4);
 }
 
 .site-footer {
-  max-width: 68ch;
+  max-width: var(--measure);
   margin: 0 auto;
   padding: var(--space-6) var(--space-4) var(--space-8);
   border-top: var(--border-width) solid var(--color-border);

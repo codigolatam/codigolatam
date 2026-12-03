@@ -61,9 +61,9 @@ El marco de todas las páginas del sitio: cabecera con la marca del holding y la
 
 ## Plan técnico
 
-Subsistema: el marco de página existe a medias (head y slot) y se completa aquí. Decisiones transversales: el directorio de medios vive en un módulo de datos (`site/src/data/medios.ts`) que consumen cabecera, pie y, más adelante, la portada; un medio entra en el directorio cuando su campo `launched` es `true`; el sitio no añade JavaScript en esta tarea.
+Subsistema: el marco de página existe a medias (head y slot) y se completa aquí. Decisiones transversales: el directorio de medios vive en un módulo de datos (`site/src/data/media.ts`) que consumen cabecera, pie y, más adelante, la portada; un medio entra en el directorio cuando su campo `launched` es `true`; el sitio no añade JavaScript en esta tarea.
 
-- [x] Crear `site/src/data/medios.ts` con los tres medios del brief (nombre, enfoque, audiencia, URL y `launched`), la función pura `directorio()` que devuelve solo los lanzados, y la entrada de LATAM 2055 (nombre y URL) en `site.ts` como ecosistema padre.
+- [x] Crear `site/src/data/media.ts` con los tres medios del brief (nombre, enfoque, audiencia, URL y `launched`), la función pura `directory()` que devuelve solo los lanzados, y la entrada de LATAM 2055 (nombre y URL) en `site.ts` como ecosistema padre.
   - Aporta: una sola fuente para cabecera, pie y portada; ocultar un medio es cambiar un booleano, no tocar componentes.
 - [x] Crear `site/src/components/SiteHeader.astro`: marca «Código LATAM» enlazada a la portada y navegación con los medios del directorio, con su enlace de enfoque visible.
   - Aporta: la navegación al ecosistema desde cada página, que es la función central del sitio.
@@ -86,13 +86,19 @@ Decisiones del usuario sobre el plan: los medios no lanzados permanecen ocultos 
 
 - El directorio contiene exactamente los medios con `launched: true`, en el orden del brief, y no incluye ninguno no lanzado (O).
 - Cada URL de medio lanzado es `https://` con host sin espacios ni barras finales (I).
-- Ningún elemento de cabecera o pie enlaza a un medio no lanzado: se comprueba con la función `directorio()` y su uso en los componentes (B).
+- Ningún elemento de cabecera o pie enlaza a un medio no lanzado: se comprueba con la función `directory()` y su uso en los componentes (B).
 
 ## Desviaciones
 
 - **Criterio de medios alcanzables:** el criterio «todos los medios del portafolio son alcanzables desde el pie» se cumple para los medios lanzados. Los medios no lanzados permanecen ocultos por decisión del usuario, y entran al directorio cuando su campo `launched` pasa a `true`.
 - **Objetivo táctil de 44px:** se aplica a la navegación y a los controles, como declara `DESIGN.md`. Los enlaces dentro de la prosa, como «Ver la página 404», miden la altura de su línea.
 - **404 bajo `not_found_handling`:** el build local genera `404.html` y se verificó su render en Firefox. El servidor de Python no usa `404.html`, así que la respuesta real de la 404 se comprueba en la preview de Cloudflare.
+
+- **Enfoque de los medios solo en el pie:** la cabecera muestra nombres; el enfoque se lee en el directorio del pie. El plan decía «enlace de enfoque visible» en la cabecera.
+- **Frase de marca condensada:** `site.mission` resume el §1 del brief. Usa «el holding» (masculino según la RAE); el brief dice «la holding». Si prefieres el texto literal del brief, se cambia en `site.ts`.
+- **Medios excluidos del directorio:** Código Community es espacio comunitario [Plan] y Código Pro es una membresía, no un medio. Ninguno de los dos entra en el directorio.
+- **Navegación a las páginas del sitio:** la cabecera solo enlaza a la portada y a los medios lanzados, porque Acerca llega en la tarea 008.
+- **Respuesta real de la 404:** queda pendiente de la preview de Cloudflare, según el criterio de calidad de esta tarea.
 
 ## Revisión
 

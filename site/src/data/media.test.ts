@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import { directorio, medios } from "./medios";
+import { directory, media } from "./media";
 
 describe("media directory", () => {
   it("lists the portfolio in the order of the brief", () => {
-    expect(medios.map((medio) => medio.name)).toEqual([
+    expect(media.map((item) => item.name)).toEqual([
       "fronteando.dev",
       "porconsola.dev",
       "laescalera.dev",
@@ -12,13 +12,13 @@ describe("media directory", () => {
   });
 
   it("exposes only the launched media", () => {
-    expect(directorio().map((medio) => medio.name)).toEqual(["fronteando.dev"]);
-    expect(directorio().every((medio) => medio.launched)).toBe(true);
+    expect(directory().map((item) => item.name)).toEqual(["fronteando.dev"]);
+    expect(directory().every((item) => item.launched)).toBe(true);
   });
 
   it("declares every url as an https origin without path or spaces", () => {
-    for (const medio of medios) {
-      expect(medio.url).toMatch(/^https:\/\/[^\s/]+$/);
+    for (const item of media) {
+      expect(item.url).toMatch(/^https:\/\/[^\s/]+$/);
     }
   });
 });

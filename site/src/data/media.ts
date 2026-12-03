@@ -1,4 +1,4 @@
-export interface Medio {
+export interface Media {
   name: string;
   url: string;
   focus: string;
@@ -6,7 +6,7 @@ export interface Medio {
   launched: boolean;
 }
 
-export const medios: readonly Medio[] = [
+export const media: readonly Media[] = [
   {
     name: "fronteando.dev",
     url: "https://fronteando.dev",
@@ -30,6 +30,6 @@ export const medios: readonly Medio[] = [
   },
 ];
 
-export function directorio(): Medio[] {
-  return medios.filter((medio) => medio.launched);
+export function directory(): Media[] {
+  return media.filter((item) => item.launched);
 }
