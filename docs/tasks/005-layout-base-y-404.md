@@ -2,7 +2,7 @@
 
 ## Estado
 
-**[ ] Pendiente** | [~] En progreso | [r] En revisión | [x] Completada | [!] Bloqueada
+[~] En progreso
 
 ## Tipo
 
@@ -44,6 +44,47 @@ El marco de todas las páginas del sitio: cabecera con la marca del holding y la
 ## Notas
 
 - Los datos del directorio (nombre, enfoque, audiencia, URL de cada medio) se repiten en la portada: conviene definirlos una vez en un módulo de datos del sitio y consumirlos desde ambos lugares.
+
+## Contexto
+
+- Archivos similares: `site/src/layouts/Base.astro` (head con el script de tema, sin cabecera ni pie), `site/src/pages/index.astro` (página de prueba con el selector de tema y su estilo local con tokens) y `site/src/pages/404.astro` (texto sin estilo propio). No existen componentes de cabecera ni de pie todavía.
+- Datos: `site/src/data/site.ts` define la marca del holding. El portafolio no tiene módulo de datos: el brief (sección 3) lista los medios, y esta tarea crea el módulo que la portada (006) también consumirá.
+- Estado de los medios comprobado en esta tarea: `fronteando.dev` y `www.fronteando.dev` responden 200; `porconsola.dev` y `laescalera.dev` no resuelven (aún no existen); `latam2055.com` responde 200 y su `baseURL` declarada es `https://www.latam2055.com/`.
+- Decisión del usuario: los medios no lanzados se ocultan en cabecera y pie hasta su lanzamiento. El módulo de datos conserva los tres medios con un indicador de estado.
+- Requisitos: brief §2.3 (pie con todos los medios y LATAM 2055), §5.2 requisito 2 (navegación desde la portada y el pie) y requisito 8 (saltar al contenido, foco visible, contraste AA, objetivos táctiles de 44px, JS mínimo). `DESIGN.md` declara el objetivo táctil en 24px; el brief exige 44px y prevalece: el token se corrige en esta tarea.
+- Reglas: código en inglés; texto visible en español.
+- Dominio, producto, PRD, lecciones y decisiones: ninguno aplica (sin registros en el proyecto).
+
+## Conectividad
+
+**Conectada.** Todo lo que la tarea presupone existe o se crea dentro de su alcance: el layout base, los tokens de la guía (004, ya en `main`), el módulo de datos de la marca y los enlaces comprobados. Las dos brechas son de contenido y no de infraestructura: dos medios no existen aún, y se resuelven ocultándolos por decisión del usuario.
+
+## Plan técnico
+
+Subsistema: el marco de página existe a medias (head y slot) y se completa aquí. Decisiones transversales: el directorio de medios vive en un módulo de datos (`site/src/data/medios.ts`) que consumen cabecera, pie y, más adelante, la portada; un medio entra en el directorio cuando su campo `launched` es `true`; el sitio no añade JavaScript en esta tarea.
+
+- [ ] Crear `site/src/data/medios.ts` con los tres medios del brief (nombre, enfoque, audiencia, URL y `launched`), la función pura `directorio()` que devuelve solo los lanzados, y la entrada de LATAM 2055 (nombre y URL) en `site.ts` como ecosistema padre.
+  - Aporta: una sola fuente para cabecera, pie y portada; ocultar un medio es cambiar un booleano, no tocar componentes.
+- [ ] Crear `site/src/components/SiteHeader.astro`: marca «Código LATAM» enlazada a la portada y navegación con los medios del directorio, con su enlace de enfoque visible.
+  - Aporta: la navegación al ecosistema desde cada página, que es la función central del sitio.
+- [ ] Crear `site/src/components/SiteFooter.astro`: el directorio completo de medios lanzados, enlace a LATAM 2055 y línea de marca.
+  - Aporta: el pie como directorio que exige el brief.
+- [ ] Ajustar `Base.astro`: enlace «Saltar al contenido» como primer elemento, `<main id="contenido">` alrededor del slot, cabecera y pie. Sin script adicional.
+  - Aporta: navegación por teclado y lectores de pantalla desde el primer foco.
+- [ ] Crear `site/src/styles/layout.css` con cabecera, pie, columna de lectura y enlace de salto, usando solo tokens. El enlace de salto queda fuera de pantalla hasta recibir foco.
+  - Aporta: el layout consume la guía de 004 sin literales.
+- [ ] Corregir `--target-min` a 44px en `tokens.css` y en `DESIGN.md` (sección «Componentes» y «Contrato de experiencia»), y completar la sección «Layout» de `DESIGN.md` con la estructura real.
+  - Aporta: el contrato de la guía coincide con el requisito del brief.
+- [ ] Reescribir `404.astro` con el marco del sitio, el mismo tono de texto y un enlace de vuelta a la portada.
+  - Aporta: la 404 que exige `not_found_handling`, en la estética del sitio.
+- [ ] Verificación con Firefox: recorrido por teclado de la página (el primer foco es «Saltar al contenido», el foco es visible en todo elemento), tamaño de los objetivos táctiles, ambos temas y la 404 en el build.
+  - Aporta: el criterio de foco y de objetivos verificado en el render, no solo en el código.
+
+## Suite de pruebas esperada
+
+- El directorio contiene exactamente los medios con `launched: true`, en el orden del brief, y no incluye ninguno no lanzado (O).
+- Cada URL de medio lanzado es `https://` con host sin espacios ni barras finales (I).
+- Ningún elemento de cabecera o pie enlaza a un medio no lanzado: se comprueba con la función `directorio()` y su uso en los componentes (B).
 
 ## Revisión
 
