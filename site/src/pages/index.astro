@@ -7,5 +7,47 @@ import { site } from "../data/site";
   <main>
     <h1>{site.name}</h1>
     <p>{site.description}</p>
+    <p>
+      <a href="/404">Ver la página 404</a>
+    </p>
+    <button type="button" id="theme-toggle">
+      Cambiar tema
+    </button>
   </main>
 </Base>
+
+<style>
+  #theme-toggle {
+    min-height: var(--target-min);
+    padding: var(--space-2) var(--space-3);
+    font: inherit;
+    color: var(--color-accent);
+    background: transparent;
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius);
+    cursor: pointer;
+  }
+</style>
+
+<script>
+  import { nextTheme, resolveTheme, saveTheme } from "../scripts/theme";
+
+  const root = document.documentElement;
+  const button = document.getElementById("theme-toggle") as HTMLButtonElement;
+  const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+
+  const current = () =>
+    resolveTheme(root.dataset.theme ?? null, systemDark.matches);
+  const render = () => {
+    const next = nextTheme(current());
+    button.textContent =
+      next === "dark" ? "Usar tema oscuro" : "Usar tema claro";
+  };
+
+  button.addEventListener("click", () => {
+    saveTheme(nextTheme(current()), localStorage, root);
+    render();
+  });
+  systemDark.addEventListener("change", render);
+  render();
+</script>

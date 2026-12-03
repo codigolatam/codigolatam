@@ -1,0 +1,84 @@
+/* Design tokens. Source of truth: DESIGN.md at the repository root. */
+
+:root {
+  color-scheme: light;
+
+  --color-background: #faf9f7;
+  --color-surface: #f1efea;
+  --color-text: #1c1b19;
+  --color-text-muted: #5f5b54;
+  --color-accent: #a3520f;
+  --color-accent-graphic: #a3520f;
+  --color-on-accent: #faf9f7;
+  --color-focus: #a3520f;
+  --color-border: #dedad2;
+  --color-danger: #a3302b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --color-background: #171614;
+    --color-surface: #211f1c;
+    --color-text: #f2efe9;
+    --color-text-muted: #a8a196;
+    --color-accent: #fdba74;
+    --color-accent-graphic: #f7931e;
+    --color-on-accent: #171614;
+    --color-focus: #fdba74;
+    --color-border: #3a3631;
+    --color-danger: #f08080;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-background: #171614;
+  --color-surface: #211f1c;
+  --color-text: #f2efe9;
+  --color-text-muted: #a8a196;
+  --color-accent: #fdba74;
+  --color-accent-graphic: #f7931e;
+  --color-on-accent: #171614;
+  --color-focus: #fdba74;
+  --color-border: #3a3631;
+  --color-danger: #f08080;
+}
+
+:root {
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-serif: "Source Serif 4", Georgia, serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --font-size-body: 1rem;
+  --font-size-title: 2.5rem;
+  --font-size-data: 0.875rem;
+
+  --font-weight-body: 400;
+  --font-weight-title: 600;
+
+  --line-height-body: 1.6;
+  --line-height-title: 1.12;
+  --line-height-data: 1.65;
+
+  --letter-spacing-title: -0.01em;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  --radius: 2px;
+  --border-width: 1px;
+  --target-min: 24px;
+
+  --focus-width: 2px;
+  --focus-offset: 3px;
+  --link-thickness: 1px;
+  --link-offset: 3px;
+}

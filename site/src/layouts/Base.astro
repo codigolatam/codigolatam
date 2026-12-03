@@ -1,5 +1,6 @@
 ---
 import { site } from "../data/site";
+import { THEME_KEY } from "../scripts/theme";
 import "../styles/global.css";
 
 interface Props {
@@ -17,6 +18,11 @@ const pageTitle = title ? `${title} — ${site.name}` : site.name;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={site.description} />
     <title>{pageTitle}</title>
+    <script is:inline define:vars={{ themeKey: THEME_KEY }}>
+      const stored = localStorage.getItem(themeKey);
+      if (stored === "light" || stored === "dark")
+        document.documentElement.dataset.theme = stored;
+    </script>
   </head>
   <body>
     <slot />
