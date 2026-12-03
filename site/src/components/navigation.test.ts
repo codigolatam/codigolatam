@@ -7,8 +7,9 @@ const read = (path: string) =>
 describe.each(["./SiteHeader.astro", "./SiteFooter.astro"])("%s", (file) => {
   const source = read(file);
 
-  it("renders only the launched media through directory()", () => {
+  it("imports only directory() from the media module", () => {
     expect(source).toContain('import { directory } from "../data/media"');
     expect(source).not.toMatch(/import \{[^}]*\bmedia\b[^}]*\}/);
+    expect(source).not.toMatch(/import \* as \w+ from "\.\.\/data\/media"/);
   });
 });
