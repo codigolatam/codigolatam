@@ -1,0 +1,23 @@
+---
+import { ecosystem, site } from "../data/site";
+import { directorio } from "../data/medios";
+
+const medios = directorio();
+---
+
+<footer class="site-footer">
+  <p class="mission">{site.mission}</p>
+  <nav aria-label="Directorio de medios">
+    <ul>
+      {medios.map((medio) => (
+        <li>
+          <a href={medio.url}>{medio.name}</a>
+          <span class="focus">{medio.focus}</span>
+        </li>
+      ))}
+    </ul>
+  </nav>
+  <p class="ecosystem">
+    Parte del ecosistema <a href={ecosystem.url}>{ecosystem.name}</a>.
+  </p>
+</footer>

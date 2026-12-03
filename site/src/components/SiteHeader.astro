@@ -1,0 +1,21 @@
+---
+import { site } from "../data/site";
+import { directorio } from "../data/medios";
+
+const medios = directorio();
+---
+
+<header class="site-header">
+  <a class="brand" href="/">
+    {site.name}
+  </a>
+  <nav aria-label="Medios del ecosistema">
+    <ul>
+      {medios.map((medio) => (
+        <li>
+          <a href={medio.url}>{medio.name}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</header>

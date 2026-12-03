@@ -63,28 +63,36 @@ El marco de todas las páginas del sitio: cabecera con la marca del holding y la
 
 Subsistema: el marco de página existe a medias (head y slot) y se completa aquí. Decisiones transversales: el directorio de medios vive en un módulo de datos (`site/src/data/medios.ts`) que consumen cabecera, pie y, más adelante, la portada; un medio entra en el directorio cuando su campo `launched` es `true`; el sitio no añade JavaScript en esta tarea.
 
-- [ ] Crear `site/src/data/medios.ts` con los tres medios del brief (nombre, enfoque, audiencia, URL y `launched`), la función pura `directorio()` que devuelve solo los lanzados, y la entrada de LATAM 2055 (nombre y URL) en `site.ts` como ecosistema padre.
+- [x] Crear `site/src/data/medios.ts` con los tres medios del brief (nombre, enfoque, audiencia, URL y `launched`), la función pura `directorio()` que devuelve solo los lanzados, y la entrada de LATAM 2055 (nombre y URL) en `site.ts` como ecosistema padre.
   - Aporta: una sola fuente para cabecera, pie y portada; ocultar un medio es cambiar un booleano, no tocar componentes.
-- [ ] Crear `site/src/components/SiteHeader.astro`: marca «Código LATAM» enlazada a la portada y navegación con los medios del directorio, con su enlace de enfoque visible.
+- [x] Crear `site/src/components/SiteHeader.astro`: marca «Código LATAM» enlazada a la portada y navegación con los medios del directorio, con su enlace de enfoque visible.
   - Aporta: la navegación al ecosistema desde cada página, que es la función central del sitio.
-- [ ] Crear `site/src/components/SiteFooter.astro`: el directorio completo de medios lanzados, enlace a LATAM 2055 y línea de marca.
+- [x] Crear `site/src/components/SiteFooter.astro`: línea de marca, directorio de medios lanzados y enlace a LATAM 2055. La línea de marca es una frase del brief §1 guardada en `site.ts` como `mission`.
   - Aporta: el pie como directorio que exige el brief.
-- [ ] Ajustar `Base.astro`: enlace «Saltar al contenido» como primer elemento, `<main id="contenido">` alrededor del slot, cabecera y pie. Sin script adicional.
+- [x] Ajustar `Base.astro`: enlace «Saltar al contenido» como primer elemento, `<main id="contenido">` alrededor del slot, cabecera y pie. Sin script adicional.
   - Aporta: navegación por teclado y lectores de pantalla desde el primer foco.
-- [ ] Crear `site/src/styles/layout.css` con cabecera, pie, columna de lectura y enlace de salto, usando solo tokens. El enlace de salto queda fuera de pantalla hasta recibir foco.
+- [x] Crear `site/src/styles/layout.css` con cabecera, pie, columna de lectura y enlace de salto, usando solo tokens. El enlace de salto queda fuera de pantalla hasta recibir foco.
   - Aporta: el layout consume la guía de 004 sin literales.
-- [ ] Corregir `--target-min` a 44px en `tokens.css` y en `DESIGN.md` (sección «Componentes» y «Contrato de experiencia»), y completar la sección «Layout» de `DESIGN.md` con la estructura real.
+- [x] Corregir `--target-min` a 44px en `tokens.css` y en `DESIGN.md` (sección «Componentes» y «Contrato de experiencia»), y completar la sección «Layout» de `DESIGN.md` con la estructura real.
   - Aporta: el contrato de la guía coincide con el requisito del brief.
-- [ ] Reescribir `404.astro` con el marco del sitio, el mismo tono de texto y un enlace de vuelta a la portada.
+- [x] Reescribir `404.astro` con el marco del sitio, el mismo tono de texto y un enlace de vuelta a la portada.
   - Aporta: la 404 que exige `not_found_handling`, en la estética del sitio.
-- [ ] Verificación con Firefox: recorrido por teclado de la página (el primer foco es «Saltar al contenido», el foco es visible en todo elemento), tamaño de los objetivos táctiles, ambos temas y la 404 en el build.
+- [x] Verificación con Firefox: recorrido por teclado de la página (el primer foco es «Saltar al contenido», el foco es visible en todo elemento), tamaño de los objetivos táctiles, ambos temas y la 404 en el build.
   - Aporta: el criterio de foco y de objetivos verificado en el render, no solo en el código.
+
+Decisiones del usuario sobre el plan: los medios no lanzados permanecen ocultos hasta su lanzamiento; el pie incluye la frase de marca. Plan aprobado con estos ajustes.
 
 ## Suite de pruebas esperada
 
 - El directorio contiene exactamente los medios con `launched: true`, en el orden del brief, y no incluye ninguno no lanzado (O).
 - Cada URL de medio lanzado es `https://` con host sin espacios ni barras finales (I).
 - Ningún elemento de cabecera o pie enlaza a un medio no lanzado: se comprueba con la función `directorio()` y su uso en los componentes (B).
+
+## Desviaciones
+
+- **Criterio de medios alcanzables:** el criterio «todos los medios del portafolio son alcanzables desde el pie» se cumple para los medios lanzados. Los medios no lanzados permanecen ocultos por decisión del usuario, y entran al directorio cuando su campo `launched` pasa a `true`.
+- **Objetivo táctil de 44px:** se aplica a la navegación y a los controles, como declara `DESIGN.md`. Los enlaces dentro de la prosa, como «Ver la página 404», miden la altura de su línea.
+- **404 bajo `not_found_handling`:** el build local genera `404.html` y se verificó su render en Firefox. El servidor de Python no usa `404.html`, así que la respuesta real de la 404 se comprueba en la preview de Cloudflare.
 
 ## Revisión
 
