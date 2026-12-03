@@ -69,7 +69,7 @@ Los valores de esta tabla son tokens de `tokens.css`: tamaños `--font-size-*`, 
 
 ## Layout
 
-Estructura de página, de arriba abajo: enlace «Saltar al contenido» (oculto hasta recibir foco), cabecera con la marca y los medios lanzados, columna central de lectura de 68ch como máximo, y pie con la frase de marca, el directorio de medios lanzados y el enlace a LATAM 2055. Razón: la navegación al ecosistema es la función central del sitio, y la columna de 68ch mantiene la medida de lectura en cualquier página. Los medios no lanzados no aparecen hasta su lanzamiento.
+Estructura de página, de arriba abajo: enlace «Saltar al contenido» (oculto hasta recibir foco), cabecera con la marca (la navegación de páginas llega con Acerca), columna central de lectura de 68ch como máximo, y pie con la frase de marca, el directorio de medios lanzados y el enlace a LATAM 2055. Razón: el enrutamiento a los medios vive en el pie y la portada, donde el visitante lo busca al terminar de leer; la columna de 68ch mantiene la medida de lectura en cualquier página. Los medios no lanzados no aparecen hasta su lanzamiento.
 
 ## Movimiento
 

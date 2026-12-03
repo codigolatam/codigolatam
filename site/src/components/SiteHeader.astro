@@ -1,21 +1,9 @@
 ---
 import { site } from "../data/site";
-import { directory } from "../data/media";
-
-const items = directory();
 ---
 
 <header class="site-header">
   <a class="brand" href="/">
     {site.name}
   </a>
-  <nav aria-label="Medios del ecosistema">
-    <ul>
-      {items.map((item) => (
-        <li>
-          <a href={item.url}>{item.name}</a>
-        </li>
-      ))}
-    </ul>
-  </nav>
 </header>

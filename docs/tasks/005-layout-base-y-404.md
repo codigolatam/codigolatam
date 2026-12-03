@@ -97,7 +97,7 @@ Decisiones del usuario sobre el plan: los medios no lanzados permanecen ocultos 
 - **Enfoque de los medios solo en el pie:** la cabecera muestra nombres; el enfoque se lee en el directorio del pie. El plan decía «enlace de enfoque visible» en la cabecera.
 - **Frase de marca condensada:** `site.mission` resume el §1 del brief. Usa «el holding» (masculino según la RAE); el brief dice «la holding». Si prefieres el texto literal del brief, se cambia en `site.ts`.
 - **Medios excluidos del directorio:** Código Community es espacio comunitario [Plan] y Código Pro es una membresía, no un medio. Ninguno de los dos entra en el directorio.
-- **Navegación a las páginas del sitio:** la cabecera solo enlaza a la portada y a los medios lanzados, porque Acerca llega en la tarea 008.
+- **Cabecera solo con la marca:** el plan ponía los medios lanzados en la cabecera. Por decisión del usuario, el enrutamiento a los medios vive en el pie y la portada (brief §5.2 requisito 2), y la cabecera queda con la marca. La navegación de páginas se añade con Acerca (tarea 008).
 - **Objetivo y medios no lanzados:** el objetivo habla de «pie como directorio completo». Con la decisión de ocultar los medios no lanzados, el directorio cubre los medios lanzados, como registra el criterio de alcanzabilidad.
 - **Respuesta real de la 404:** queda pendiente de la preview de Cloudflare, según el criterio de calidad de esta tarea.
 
