@@ -59,13 +59,16 @@ Los valores de esta tabla son tokens de `tokens.css`: tamaños `--font-size-*`, 
 
 - **Enlace:** color `--color-accent`, subrayado de 1px con 3px de separación. Estados: reposo y foco (anillo de `--color-focus`). Razón: el subrayado conserva la señal de enlace aunque el color se confunda con el texto para algún lector.
 - **Selector de tema:** botón de texto con borde `--color-border`, texto `--color-accent`, radio `--radius` y altura mínima `--target-min` (44px, el objetivo táctil del brief). Alterna entre claro y oscuro y guarda la elección. Estados: reposo y foco. Razón: el lector decide el tema y la elección sobrevive a la visita.
-- **Botón primario:** fondo `--color-accent`, texto `--color-on-accent`, radio `--radius` (pendiente de implementación).
+- **Botón primario:** fondo `--color-accent`, texto `--color-on-accent`, radio `--radius`, altura mínima `--target-min`. Uno por bloque. Razón: la acción principal del bloque debe distinguirse sin tarjetas.
 - **Tarjeta:** fondo `--color-surface`, borde `--color-border`, sin sombra (pendiente de implementación).
 
 ## Estados
 
 - **Foco:** anillo de `--focus-width` en `--color-focus` con `--focus-offset` de separación, en todo elemento interactivo.
-- **Deshabilitado, carga, vacío y error:** pendientes de implementación. Cuando existan, el error usa `--color-danger` con texto explícito.
+- **Deshabilitado:** el formulario del newsletter sin proveedor deshabilita su grupo completo: el botón usa `--color-surface` y `--color-text-muted`, y el texto de la etiqueta se atenúa. Razón: el visitante no puede enviar un formulario que no funciona y ve por qué.
+- **Error:** el correo no válido muestra un texto explícito en `--color-danger`, además del borde. Razón: el error no depende del color para entenderse.
+- **Vacío:** la zona de artículos muestra un texto explicativo en `--color-text-muted`, sin ilustración.
+- **Carga:** pendiente de implementación.
 
 ## Layout
 

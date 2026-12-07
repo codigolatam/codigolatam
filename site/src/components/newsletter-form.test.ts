@@ -14,12 +14,14 @@ describe("newsletter form", () => {
   it("labels a required email field", async () => {
     const html = await render();
     expect(html).toContain('for="newsletter-email"');
+    expect(html).toContain('id="newsletter-email"');
     expect(html).toContain('type="email"');
     expect(html).toMatch(/<input[^>]*\srequired/);
   });
 
-  it("disables the submit button while no action is configured", async () => {
+  it("disables the whole form while no action is configured", async () => {
     const html = await render("");
+    expect(html).toMatch(/<fieldset[^>]*disabled/);
     expect(html).toMatch(/<button[^>]*disabled/);
     expect(html).not.toContain("action=");
   });
@@ -27,6 +29,13 @@ describe("newsletter form", () => {
   it("posts to the configured action once one is set", async () => {
     const html = await render("https://proveedor.example/subscribe");
     expect(html).toContain('action="https://proveedor.example/subscribe"');
+    expect(html).not.toMatch(/<fieldset[^>]*disabled/);
     expect(html).not.toMatch(/<button[^>]*disabled/);
+  });
+
+  it("explains a rejected email in visible text", async () => {
+    const html = await render("https://proveedor.example/subscribe");
+    expect(html).toContain("Escribe un correo electrónico válido.");
+    expect(html).toContain("field-error");
   });
 });

@@ -12,23 +12,22 @@ const ready = action.length > 0;
 <section class="newsletter" aria-labelledby="newsletter">
   <h2 id="newsletter">Suscríbete al newsletter</h2>
   <form method="post" action={ready ? action : undefined}>
-    <label for="newsletter-email">Correo electrónico</label>
-    <div class="row">
-      <input
-        id="newsletter-email"
-        name="email"
-        type="email"
-        required
-        autocomplete="email"
-      />
-      <button
-        type="submit"
-        disabled={!ready}
-        aria-describedby={ready ? undefined : "newsletter-note"}
-      >
-        Suscribirme
-      </button>
-    </div>
+    <fieldset disabled={!ready}>
+      <label for="newsletter-email">Correo electrónico</label>
+      <div class="row">
+        <input
+          id="newsletter-email"
+          name="email"
+          type="email"
+          required
+          autocomplete="email"
+        />
+        <button type="submit" disabled={!ready}>
+          Suscribirme
+        </button>
+      </div>
+      <p class="field-error">Escribe un correo electrónico válido.</p>
+    </fieldset>
   </form>
   {!ready && (
     <p id="newsletter-note" class="note">
@@ -42,9 +41,20 @@ const ready = action.length > 0;
     margin: var(--space-4) 0 0;
   }
 
+  fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
   label {
     display: block;
     margin-bottom: var(--space-2);
+  }
+
+  fieldset:disabled label {
+    color: var(--color-text-muted);
   }
 
   .row {
@@ -85,6 +95,16 @@ const ready = action.length > 0;
     background: var(--color-surface);
     border-color: var(--color-border);
     cursor: not-allowed;
+  }
+
+  .field-error {
+    display: none;
+    margin: var(--space-2) 0 0;
+    color: var(--color-danger);
+  }
+
+  form:has(input:user-invalid) .field-error {
+    display: block;
   }
 
   .note {

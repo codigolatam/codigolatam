@@ -1,20 +1,22 @@
 ---
-import { directory, type Media } from "../data/media";
+import { directory, media, type Media } from "../data/media";
 
 interface Props {
   items?: readonly Media[];
 }
 
-const { items = directory() } = Astro.props;
+// Only launched media are shown, whatever the caller passes in.
+const { items = media } = Astro.props;
+const launched = directory(items);
 ---
 
-<section class="portfolio" aria-labelledby="portafolio">
-  <h2 id="portafolio">Portafolio</h2>
-  {items.length === 0 ? (
-    <p>Los medios del holding llegarán aquí cuando se publiquen.</p>
+<section class="portfolio" aria-labelledby="portfolio">
+  <h2 id="portfolio">Portafolio</h2>
+  {launched.length === 0 ? (
+    <p>No hay medios disponibles por ahora.</p>
   ) : (
     <ul>
-      {items.map((item) => (
+      {launched.map((item) => (
         <li>
           <a href={item.url}>{item.name}</a>
           <p class="focus">{item.focus}</p>

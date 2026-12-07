@@ -20,6 +20,14 @@ const another: Media = {
   launched: true,
 };
 
+const unlaunched: Media = {
+  name: "dos.dev",
+  url: "https://dos.dev",
+  focus: "Dos",
+  audience: "Todos",
+  launched: false,
+};
+
 async function render(items?: readonly Media[]): Promise<string> {
   const container = await AstroContainer.create();
   return container.renderToString(Portfolio, {
@@ -30,7 +38,7 @@ async function render(items?: readonly Media[]): Promise<string> {
 describe("portfolio", () => {
   it("shows an empty state and no domain link when no medium is launched", async () => {
     const html = await render([]);
-    expect(html).toContain("llegarán aquí");
+    expect(html).toContain("No hay medios disponibles por ahora.");
     expect(html).not.toContain("href=");
   });
 
@@ -54,5 +62,11 @@ describe("portfolio", () => {
     for (const item of directory()) {
       expect(html).toContain(item.url);
     }
+  });
+
+  it("drops an unlaunched medium even when the caller passes it in", async () => {
+    const html = await render([launched, unlaunched]);
+    expect(html).toContain("https://uno.dev");
+    expect(html).not.toContain("https://dos.dev");
   });
 });

@@ -7,8 +7,8 @@ export const site = {
     "Código LATAM es el holding de medios del ecosistema LATAM 2055: educación y comunidad para developers hispanohablantes.",
 } as const;
 
-// Acción del proveedor de newsletter. Vacía hasta conectar la herramienta
-// (decisión 1 del brief): sin acción, el botón de envío queda deshabilitado.
+// Newsletter provider endpoint. Empty until the tool is connected (brief
+// decision 1): without it, the subscribe form stays disabled.
 export const newsletter = {
   action: "",
 } as const;
