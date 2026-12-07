@@ -112,8 +112,14 @@ Expectativas:
 - Con acción configurada, el formulario la usa como destino del envío. (CU-3)
 - Sin artículos, la zona muestra un estado vacío explícito. (CU-4, Z)
 
+## Desviaciones del plan
+
+- Actualizar `DESIGN.md` en los estados de botón primario, deshabilitado y error no estaba en el plan. Motivo: la guía marcaba como pendientes estados que ya existen. Decisión: se actualiza aquí para que la guía coincida con el código; la revisión completa de la guía queda para el cierre (`documentar-guia-estilo`).
+- La misión del holding (`site.mission`) como primer párrafo de la portada no estaba en el plan. Motivo: el brief (2.3) pide misión y propuesta de valor en la portada. Decisión: se añade bajo el titular.
+- El plan pedía el botón deshabilitado sin proveedor. La implementación deshabilita el grupo completo, campo y botón. Motivo: el formulario no debe poder enviarse ni con Enter ni con el botón. Decisión: grupo deshabilitado; el botón conserva su atributo.
+
 ## Revisión
 
-- Subagente: [fecha] — [Aprueba | Solicita cambios]
+- Subagente: 2026-12-07 — Solicita cambios (primera ronda; hallazgos atendidos en el commit de corrección, pendiente de nueva revisión)
 - Usuario (ejecución): [fecha] — [Aprueba | Solicita cambios]
 - Usuario (cierre): [fecha] — [Aprueba | Solicita cambios]
