@@ -2,7 +2,7 @@
 
 ## Estado
 
-[~] En progreso
+[r] En revisión
 
 ## Tipo
 
@@ -70,24 +70,24 @@ Ninguna brecha bloquea la planeación.
 
 Subsistema: la portada reemplaza la página de prueba `index.astro` y conserva su selector de tema. El directorio de medios (`directory()` en `media.ts`) ya alimenta la cabecera y el pie. Decisiones transversales: la portada muestra solo los medios lanzados (decisión registrada en 005); el formulario no añade JavaScript; la acción del proveedor de newsletter vive en configuración y queda vacía hasta conectar la herramienta (decisión 1 del brief, pendiente).
 
-- [ ] Declarar la configuración del newsletter en el módulo de datos del sitio, con la acción del proveedor vacía hasta conectar la herramienta.
+- [x] Declarar la configuración del newsletter en el módulo de datos del sitio, con la acción del proveedor vacía hasta conectar la herramienta.
   - Aporta: el proveedor vive en configuración; cambiarlo no toca la página (brief 5.3).
   - Contexto: con la acción vacía, el botón de envío se renderiza deshabilitado.
-- [ ] Crear el componente del portafolio que lista los medios lanzados de `directory()`: nombre con enlace a su dominio, enfoque y audiencia.
+- [x] Crear el componente del portafolio que lista los medios lanzados de `directory()`: nombre con enlace a su dominio, enfoque y audiencia.
   - Aporta: reutiliza la fuente única de cabecera y pie; ocultar un medio sigue siendo cambiar un booleano.
   - Contexto: hoy solo fronteando.dev está lanzado; el componente debe servir igual con varios.
-- [ ] Crear el componente del formulario del newsletter: etiqueta visible, campo de correo obligatorio de tipo correo electrónico, acción desde configuración y botón primario con tokens.
+- [x] Crear el componente del formulario del newsletter: etiqueta visible, campo de correo obligatorio de tipo correo electrónico, acción desde configuración y botón primario con tokens.
   - Aporta: el navegador valida el correo sin JavaScript, y la estructura no depende del proveedor.
   - Contexto: la guía deja pendientes el botón primario y los estados de error; aquí se implementan con `--color-accent`, `--color-on-accent` y `--color-danger`.
-- [ ] Crear la zona de últimos artículos con su estado vacío explícito y un punto de inserción para la agregación RSS.
+- [x] Crear la zona de últimos artículos con su estado vacío explícito y un punto de inserción para la agregación RSS.
   - Aporta: la zona queda lista para la tarea 007 sin datos inventados.
   - Contexto: la lectura de feeds no entra en esta tarea.
-- [ ] Componer `index.astro` con la propuesta de valor, el portafolio, el formulario y la zona de artículos, en ese orden, y quitar el enlace de prueba a la 404.
+- [x] Componer `index.astro` con la propuesta de valor, el portafolio, el formulario y la zona de artículos, en ese orden, y quitar el enlace de prueba a la 404.
   - Aporta: la portada cumple el rol de puerta de entrada del brief (2.1).
   - Contexto: el h1 declara la propuesta de valor; el nombre del holding ya aparece en la cabecera.
-- [ ] Dar estilo solo con tokens: columna de lectura `--measure`, sin tarjetas por defecto y como máximo un elemento destacado por bloque.
+- [x] Dar estilo solo con tokens: columna de lectura `--measure`, sin tarjetas por defecto y como máximo un elemento destacado por bloque.
   - Aporta: cumple la guía en Atmósfera y en los anti-patrones.
-- [ ] Escribir los textos en español institucional, explicando el porqué y sin adjetivos que vendan.
+- [x] Escribir los textos en español institucional, explicando el porqué y sin adjetivos que vendan.
   - Aporta: cumple la voz del brief (4.1).
   - Contexto: el texto visible va en español y el código en inglés (`AGENTS.md`).
 
