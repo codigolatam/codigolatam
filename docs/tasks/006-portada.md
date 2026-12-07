@@ -2,7 +2,7 @@
 
 ## Estado
 
-**[ ] Pendiente** | [~] En progreso | [r] En revisión | [x] Completada | [!] Bloqueada
+[~] En progreso
 
 ## Tipo
 
@@ -45,6 +45,26 @@ La página que cumple el rol del sitio: explica qué es Código LATAM, presenta 
 
 - El orden de los medios en el portafolio sigue el viaje del lector del brief (laescalera.dev como ancla, después frontend, después backend).
 - Lo que el sitio puede afirmar sobre los medios aún no lanzados es la decisión 5 del brief; el texto los presenta sin prometer lo que no existe.
+
+## Contexto
+
+- Archivos similares: `site/src/pages/index.astro` (página de prueba con texto, enlace a la 404 y selector de tema; la portada la reemplaza y el selector se conserva), `site/src/components/SiteFooter.astro` (ya lista los medios lanzados desde `directory()`; modelo para el portafolio) y `site/src/data/media.ts` (nombre, enfoque, audiencia, URL y `launched` de cada medio).
+- Patrones: texto visible en español y código en inglés (`AGENTS.md`); solo tokens de `DESIGN.md`; columna de lectura de `--measure`; sin tarjetas por defecto y como máximo un elemento destacado por bloque (`DESIGN.md`, Atmósfera); sin JavaScript nuevo; pruebas de componentes con `experimental_AstroContainer` (`site/src/components/site-chrome.test.ts`).
+- Dominio: ninguno aplica (el proyecto no tiene directorio de dominio).
+- Producto: ninguno aplica (el proyecto no tiene directorio de producto).
+- PRD: ninguno aplica (la tarea está en «General», sin épica ni PRD).
+- Lecciones: ninguna aplica (el proyecto no tiene directorio de lecciones).
+- Decisiones: ninguna registrada en el repositorio. Rigen el cambio dos decisiones de la tarea 005: medios no lanzados ocultos y enrutamiento a los medios en el pie.
+- Brief: §2.3 (contenido de la portada), §3 (portafolio), §4.1 (voz institucional), §5.3 (formulario desacoplado del proveedor). Decisión 1 del brief (herramienta de newsletter) sin resolver.
+
+## Conectividad
+
+**Parcialmente conectada, con brechas absorbibles.** Existen el marco de página, el directorio de medios (`directory()`), los tokens y las pruebas de componentes. Faltan dos piezas que la propia tarea puede crear dentro de su alcance:
+
+- La acción del formulario de newsletter: la herramienta es la decisión 1 del brief, sin resolver. Se declara en configuración y el formulario queda preparado hasta que se conecte.
+- Los últimos artículos: la agregación RSS es la tarea 007, posterior. La zona se crea con su estado vacío.
+
+Ninguna brecha bloquea la planeación.
 
 ## Revisión
 
