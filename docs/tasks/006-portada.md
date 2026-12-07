@@ -117,9 +117,12 @@ Expectativas:
 - Actualizar `DESIGN.md` en los estados de botón primario, deshabilitado y error no estaba en el plan. Motivo: la guía marcaba como pendientes estados que ya existen. Decisión: se actualiza aquí para que la guía coincida con el código; la revisión completa de la guía queda para el cierre (`documentar-guia-estilo`).
 - La misión del holding (`site.mission`) como primer párrafo de la portada no estaba en el plan. Motivo: el brief (2.3) pide misión y propuesta de valor en la portada. Decisión: se añade bajo el titular.
 - El plan pedía el botón deshabilitado sin proveedor. La implementación deshabilita el grupo completo, campo y botón. Motivo: el formulario no debe poder enviarse ni con Enter ni con el botón. Decisión: grupo deshabilitado; el botón conserva su atributo.
+- El texto de error del correo y la nota «La suscripción estará disponible próximamente.» no estaban en el plan. Motivo: la guía exige texto explícito para el error, y el visitante necesita saber por qué el botón está inactivo. Decisión: se añaden; el error queda oculto hasta que el correo no es válido.
+- El borde del campo y el estado vacío del portafolio usan `--color-text-muted`, y no `--color-border` ni el color de texto por defecto. Motivo: el borde debe llegar a 3:1 para identificar el control, según la guía; el estado vacío sigue su regla de vacío. Decisión: se registra aquí y en `DESIGN.md`.
 
 ## Revisión
 
 - Subagente: 2026-12-07 — Solicita cambios (primera ronda; hallazgos atendidos en el commit de corrección, pendiente de nueva revisión)
+- Subagente (segunda ronda, c1fc297..60d7f05): 2026-12-07 — Solicita cambios (bloqueante: contraste del borde del campo; importantes: asociación del error y pruebas de orden y misión; hallazgos atendidos en el commit siguiente, pendiente de nueva revisión)
 - Usuario (ejecución): [fecha] — [Aprueba | Solicita cambios]
 - Usuario (cierre): [fecha] — [Aprueba | Solicita cambios]
