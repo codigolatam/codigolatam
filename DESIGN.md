@@ -65,8 +65,8 @@ Los valores de esta tabla son tokens de `tokens.css`: tamaños `--font-size-*`, 
 ## Estados
 
 - **Foco:** anillo de `--focus-width` en `--color-focus` con `--focus-offset` de separación, en todo elemento interactivo.
-- **Deshabilitado:** el formulario del newsletter sin proveedor deshabilita su grupo completo: el botón usa `--color-surface` y `--color-text-muted`, y el texto de la etiqueta se atenúa. Razón: el visitante no puede enviar un formulario que no funciona y ve por qué.
-- **Error:** el correo no válido muestra un texto explícito en `--color-danger`, además del borde. Razón: el error no depende del color para entenderse.
+- **Deshabilitado:** el formulario del newsletter sin proveedor deshabilita su grupo completo: el botón y el campo usan `--color-surface` y `--color-text-muted`, y el texto de la etiqueta se atenúa. Razón: el visitante no puede enviar un formulario que no funciona y ve por qué.
+- **Error:** el correo no válido muestra un texto explícito en `--color-danger`, además del borde. El campo no referencia ese texto mientras está oculto: el aviso lo da la validación nativa del navegador, que los lectores de pantalla anuncian. Razón: el error no depende del color para entenderse, y un texto oculto no debe describir el campo cuando el visitante no ha fallado.
 - **Vacío:** la zona de artículos y el portafolio muestran un texto explicativo en `--color-text-muted`, sin ilustración.
 - **Campo de texto:** el borde usa `--color-text-muted`, que cumple 3:1 sobre fondo y superficie en ambos temas, para que el campo se reconozca como control sin depender de `--color-border`. El error cambia el borde a `--color-danger` y muestra su texto. Razón: el borde decorativo no identifica un control.
 - **Carga:** pendiente de implementación.

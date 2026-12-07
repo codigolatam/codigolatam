@@ -16,7 +16,7 @@ const ready = action.length > 0;
       disabled={!ready}
       aria-describedby={ready ? undefined : "newsletter-note"}
     >
-      <label for="newsletter-email">Correo electrónico</label>
+      <label for="newsletter-email">Correo electrónico (obligatorio)</label>
       <div class="row">
         <input
           id="newsletter-email"
@@ -24,9 +24,12 @@ const ready = action.length > 0;
           type="email"
           required
           autocomplete="email"
-          aria-describedby="newsletter-error"
         />
-        <button type="submit" disabled={!ready}>
+        <button
+          type="submit"
+          disabled={!ready}
+          aria-describedby={ready ? undefined : "newsletter-note"}
+        >
           Suscribirme
         </button>
       </div>
@@ -83,6 +86,12 @@ const ready = action.length > 0;
 
   input:user-invalid {
     border-color: var(--color-danger);
+  }
+
+  fieldset:disabled input {
+    color: var(--color-text-muted);
+    background: var(--color-surface);
+    cursor: not-allowed;
   }
 
   button {

@@ -33,16 +33,15 @@ describe("newsletter form", () => {
     expect(html).not.toMatch(/<button[^>]*disabled/);
   });
 
-  it("keeps the rejected-email message in the markup, hidden until the email is invalid", async () => {
+  it("includes the rejected-email message in the markup", async () => {
     const html = await render("https://proveedor.example/subscribe");
     expect(html).toContain("Escribe un correo electrónico válido.");
     expect(html).toContain('class="field-error"');
   });
 
-  it("links the email field to its error message", async () => {
+  it("does not reference the hidden error message from the email field", async () => {
     const html = await render("https://proveedor.example/subscribe");
-    expect(html).toContain('aria-describedby="newsletter-error"');
-    expect(html).toContain('id="newsletter-error"');
+    expect(html).not.toContain('aria-describedby="newsletter-error"');
   });
 
   it("links the disabled group to the note that explains it", async () => {

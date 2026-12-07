@@ -15,7 +15,7 @@ function mainContent(html: string): string {
 }
 
 describe("home page", () => {
-  it("states a value proposition, not the site name, as its only heading", async () => {
+  it("has one heading longer than the site name", async () => {
     const html = await renderHome();
     const headings = [...html.matchAll(/<h1[^>]*>([^<]*)<\/h1>/g)];
     expect(headings).toHaveLength(1);
