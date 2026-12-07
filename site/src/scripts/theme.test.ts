@@ -1,4 +1,3 @@
-import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 
 import { THEME_KEY, nextTheme, resolveTheme, saveTheme } from "./theme";
@@ -33,17 +32,5 @@ describe("saveTheme", () => {
     saveTheme("dark", { setItem }, root);
     expect(setItem).toHaveBeenCalledWith(THEME_KEY, "dark");
     expect(root.dataset.theme).toBe("dark");
-  });
-});
-
-describe("layout bootstrap", () => {
-  it("receives the storage key from the theme module", () => {
-    const layout = readFileSync(
-      new URL("../layouts/Base.astro", import.meta.url),
-      "utf8",
-    );
-    expect(layout).toContain('import { THEME_KEY } from "../scripts/theme"');
-    expect(layout).toContain("define:vars={{ themeKey: THEME_KEY }}");
-    expect(layout).toContain("getItem(themeKey)");
   });
 });

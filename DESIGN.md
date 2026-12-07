@@ -51,13 +51,14 @@ Los valores de esta tabla son tokens de `tokens.css`: tamaños `--font-size-*`, 
 ## Espaciado y forma
 
 - Unidad base: 4px. Espaciados disponibles: `--space-1` (4px), `--space-2` (8px), `--space-3` (12px), `--space-4` (16px), `--space-6` (24px), `--space-8` (32px), `--space-12` (48px). Razón: una sola unidad elimina los ajustes de ojo entre elementos.
+- Medida de columna de lectura: `--measure` (68ch). Razón: una línea de más de 68 caracteres pierde el seguimiento al volver al inicio.
 - Grosor de borde: `--border-width` (1px). Radio único: `--radius` (2px). Razón: las esquinas casi rectas son la forma de un documento, no de una aplicación.
 - Sin sombras. Razón: la elevación se expresa con `--color-surface` y bordes, lo que mantiene el contraste en ambos temas.
 
 ## Componentes
 
 - **Enlace:** color `--color-accent`, subrayado de 1px con 3px de separación. Estados: reposo y foco (anillo de `--color-focus`). Razón: el subrayado conserva la señal de enlace aunque el color se confunda con el texto para algún lector.
-- **Selector de tema:** botón de texto con borde `--color-border`, texto `--color-accent`, radio `--radius` y altura mínima `--target-min` (24px, el mínimo de objetivo táctil). Alterna entre claro y oscuro y guarda la elección. Estados: reposo y foco. Razón: el lector decide el tema y la elección sobrevive a la visita.
+- **Selector de tema:** botón de texto con borde `--color-border`, texto `--color-accent`, radio `--radius` y altura mínima `--target-min` (44px, el objetivo táctil del brief). Alterna entre claro y oscuro y guarda la elección. Estados: reposo y foco. Razón: el lector decide el tema y la elección sobrevive a la visita.
 - **Botón primario:** fondo `--color-accent`, texto `--color-on-accent`, radio `--radius` (pendiente de implementación).
 - **Tarjeta:** fondo `--color-surface`, borde `--color-border`, sin sombra (pendiente de implementación).
 
@@ -68,7 +69,7 @@ Los valores de esta tabla son tokens de `tokens.css`: tamaños `--font-size-*`, 
 
 ## Layout
 
-Pendiente de implementación: cabecera, pie y columna central de lectura, con el pie como directorio del ecosistema. Razón: la navegación al ecosistema es la función central del sitio.
+Estructura de página, de arriba abajo: enlace «Saltar al contenido» (oculto hasta recibir foco), cabecera con la marca (la navegación de páginas llega con Acerca), columna central de lectura de 68ch como máximo, y pie con la frase de marca, el directorio de medios lanzados y el enlace a LATAM 2055. Razón: el enrutamiento a los medios vive en el pie y la portada, donde el visitante lo busca al terminar de leer; la columna de 68ch mantiene la medida de lectura en cualquier página. Los medios no lanzados no aparecen hasta su lanzamiento.
 
 ## Movimiento
 
@@ -79,6 +80,7 @@ Sin animación. Solo se admiten transiciones de estado de 150 ms o menos. Con `p
 - **Contraste AA:** texto a 4.5:1 y componentes y foco a 3:1, en ambos temas. Se comprueba con pruebas automatizadas sobre `tokens.css`.
 - **Tema persistente:** sin elección guardada, el tema sigue `prefers-color-scheme`. Con elección guardada, gana la elección y persiste entre visitas. Se comprueba en el navegador tras recargar.
 - **Sin parpadeo de tema:** la elección guardada se aplica antes del primer pintado. Se comprueba con captura de carga.
+- **Objetivo táctil:** enlaces de navegación y controles miden al menos `--target-min` (44px) de alto.
 - **Foco visible:** todo elemento interactivo muestra el anillo de foco al recibir el teclado.
 - **Sin CDN:** las fuentes se sirven desde el build. Se comprueba buscando URLs externas en las hojas de estilo.
 
