@@ -30,6 +30,6 @@ export const media: readonly Media[] = [
   },
 ];
 
-export function directory(): Media[] {
-  return media.filter((item) => item.launched);
+export function directory(source: readonly Media[] = media): Media[] {
+  return source.filter((item) => item.launched);
 }
