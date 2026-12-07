@@ -43,7 +43,7 @@ La página que cumple el rol del sitio: explica qué es Código LATAM, presenta 
 
 ## Notas
 
-- El orden de los medios en el portafolio sigue el viaje del lector del brief (laescalera.dev como ancla, después frontend, después backend).
+- El orden de los medios en el portafolio es el de `media.ts` (decisión del usuario en la revisión de la portada). El viaje del lector del brief (4.2) no se aplica al orden de la lista; la ruta se hará visible más adelante.
 - Lo que el sitio puede afirmar sobre los medios aún no lanzados es la decisión 5 del brief; el texto los presenta sin prometer lo que no existe.
 
 ## Contexto
