@@ -99,10 +99,12 @@ Decisiones del usuario sobre el plan: los medios no lanzados permanecen ocultos 
 - **Medios excluidos del directorio:** Código Community es espacio comunitario [Plan] y Código Pro es una membresía, no un medio. Ninguno de los dos entra en el directorio.
 - **Cabecera solo con la marca:** el plan ponía los medios lanzados en la cabecera. Por decisión del usuario, el enrutamiento a los medios vive en el pie y la portada (brief §5.2 requisito 2), y la cabecera queda con la marca. La navegación de páginas se añade con Acerca (tarea 008).
 - **Objetivo y medios no lanzados:** el objetivo habla de «pie como directorio completo». Con la decisión de ocultar los medios no lanzados, el directorio cubre los medios lanzados, como registra el criterio de alcanzabilidad.
-- **Respuesta real de la 404:** queda pendiente de la preview de Cloudflare, según el criterio de calidad de esta tarea.
+- **Respuesta real de la 404:** verificada a mano en la preview de Cloudflare. Con una petición de navegación (`Sec-Fetch-Mode: navigate`) responde 404 con la página del sitio. Sin esa cabecera, como con `curl`, Cloudflare devuelve el texto plano `Not found`.
+- **Prueba estructural del tema retirada:** se elimina la prueba de `site/src/scripts/theme.test.ts` que leía el código fuente de `Base.astro` para comprobar el cableado de `THEME_KEY`. Motivo: verifica la forma del código, no su comportamiento, y las reglas del tema ya están en `DESIGN.md`. Se mantienen las pruebas de comportamiento de `resolveTheme` y `saveTheme`. Decisión del usuario.
+- **Directorio con fuente explícita:** `directory()` acepta una lista opcional de medios (`directory(source = media)`) para que la prueba de la regla «solo los lanzados, en orden» use datos controlados y no dependa de qué medios están lanzados hoy.
 
 ## Revisión
 
-- Subagente: [fecha] — [Aprueba | Solicita cambios]
-- Usuario (ejecución): [fecha] — [Aprueba | Solicita cambios]
-- Usuario (cierre): [fecha] — [Aprueba | Solicita cambios]
+- Subagente: 2026-12-03 — Aprueba. Dos rondas: la primera pidió nombres en inglés (corregidos en `b071f6b`); la segunda aprobó con observaciones menores (cerradas en `b4a5084`).
+- Usuario (ejecución): pendiente — aprobación del pull request #6.
+- Usuario (cierre): pendiente — aprobación del paquete de cierre tras la fusión.
