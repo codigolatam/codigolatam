@@ -107,4 +107,4 @@ Decisiones del usuario sobre el plan: los medios no lanzados permanecen ocultos 
 
 - Subagente: 2026-12-03 — Aprueba. Dos rondas: la primera pidió nombres en inglés (corregidos en `b071f6b`); la segunda aprobó con observaciones menores (cerradas en `b4a5084`).
 - Usuario (ejecución): 2026-12-06 — Aprueba (pull request #6, head `5858cf9`).
-- Usuario (cierre): pendiente — aprobación del paquete de cierre tras la fusión.
+- Usuario (cierre): 2026-12-06 — Aprueba. Paquete de cierre sin lecciones ni decisiones de diseño registradas.
