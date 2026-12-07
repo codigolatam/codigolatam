@@ -36,6 +36,13 @@ h1 {
   letter-spacing: var(--letter-spacing-title);
 }
 
+h2 {
+  font-family: var(--font-serif);
+  font-weight: var(--font-weight-title);
+  font-size: var(--font-size-subtitle);
+  line-height: var(--line-height-title);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

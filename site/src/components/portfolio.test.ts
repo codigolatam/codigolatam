@@ -34,6 +34,13 @@ describe("portfolio", () => {
     expect(html).not.toContain("href=");
   });
 
+  it("shows the empty state when only unlaunched media are passed in", async () => {
+    const html = await render([unlaunched]);
+    expect(html).toContain("No hay medios disponibles por ahora.");
+    expect(html).not.toContain("https://dos.dev");
+    expect(html).not.toContain("href=");
+  });
+
   it("links the domain of a single launched medium", async () => {
     const html = await render([launched]);
     expect(html).toContain('href="https://uno.dev"');

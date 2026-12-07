@@ -43,6 +43,7 @@ Reglas de combinación:
 | Rol            | Familia                         | Tamaño          | Peso | Altura de línea |
 | -------------- | ------------------------------- | --------------- | ---- | --------------- |
 | Título         | `--font-serif` (Source Serif 4) | 40px (2.5rem)   | 600  | 1.12            |
+| Subtítulo      | `--font-serif` (Source Serif 4) | 24px (1.5rem)   | 600  | 1.12            |
 | Cuerpo         | `--font-sans` (Inter)           | 16px (1rem)     | 400  | 1.6             |
 | Datos y código | `--font-mono` (JetBrains Mono)  | 14px (0.875rem) | 400  | 1.65            |
 
@@ -66,7 +67,7 @@ Los valores de esta tabla son tokens de `tokens.css`: tamaños `--font-size-*`, 
 
 - **Foco:** anillo de `--focus-width` en `--color-focus` con `--focus-offset` de separación, en todo elemento interactivo.
 - **Deshabilitado:** el formulario del newsletter sin proveedor deshabilita su grupo completo: el botón y el campo usan `--color-surface` y `--color-text-muted`, y el texto de la etiqueta se atenúa. Razón: el visitante no puede enviar un formulario que no funciona y ve por qué.
-- **Error:** el correo no válido muestra un texto explícito en `--color-danger`, además del borde. El campo no referencia ese texto mientras está oculto: el aviso lo da la validación nativa del navegador, que los lectores de pantalla anuncian. Razón: el error no depende del color para entenderse, y un texto oculto no debe describir el campo cuando el visitante no ha fallado.
+- **Error:** el correo no válido muestra un texto explícito en `--color-danger`, además del borde. El campo no referencia ese texto en ningún momento: el aviso al lector de pantalla lo da la validación nativa del navegador. El texto aparece al fallar, sin asociación programática al campo. Razón: el error no depende del color para entenderse, y un texto oculto no debe describir el campo cuando el visitante no ha fallado.
 - **Vacío:** la zona de artículos y el portafolio muestran un texto explicativo en `--color-text-muted`, sin ilustración.
 - **Campo de texto:** el borde usa `--color-text-muted`, que cumple 3:1 sobre fondo y superficie en ambos temas, para que el campo se reconozca como control sin depender de `--color-border`. El error cambia el borde a `--color-danger` y muestra su texto. Razón: el borde decorativo no identifica un control.
 - **Carga:** pendiente de implementación.

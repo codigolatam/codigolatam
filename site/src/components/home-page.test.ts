@@ -15,12 +15,12 @@ function mainContent(html: string): string {
 }
 
 describe("home page", () => {
-  it("has one heading longer than the site name", async () => {
+  it("states the value proposition as its only heading", async () => {
     const html = await renderHome();
     const headings = [...html.matchAll(/<h1[^>]*>([^<]*)<\/h1>/g)];
     expect(headings).toHaveLength(1);
     const text = headings[0][1].trim();
-    expect(text.length).toBeGreaterThan(site.name.length);
+    expect(text).toContain("Medios técnicos en español");
     expect(text).not.toBe(site.name);
   });
 
