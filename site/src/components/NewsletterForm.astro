@@ -12,7 +12,10 @@ const ready = action.length > 0;
 <section class="newsletter" aria-labelledby="newsletter">
   <h2 id="newsletter">Suscríbete al newsletter</h2>
   <form method="post" action={ready ? action : undefined}>
-    <fieldset disabled={!ready}>
+    <fieldset
+      disabled={!ready}
+      aria-describedby={ready ? undefined : "newsletter-note"}
+    >
       <label for="newsletter-email">Correo electrónico</label>
       <div class="row">
         <input
@@ -21,12 +24,15 @@ const ready = action.length > 0;
           type="email"
           required
           autocomplete="email"
+          aria-describedby="newsletter-error"
         />
         <button type="submit" disabled={!ready}>
           Suscribirme
         </button>
       </div>
-      <p class="field-error">Escribe un correo electrónico válido.</p>
+      <p id="newsletter-error" class="field-error">
+        Escribe un correo electrónico válido.
+      </p>
     </fieldset>
   </form>
   {!ready && (
@@ -71,7 +77,7 @@ const ready = action.length > 0;
     font: inherit;
     color: var(--color-text);
     background: var(--color-background);
-    border: var(--border-width) solid var(--color-border);
+    border: var(--border-width) solid var(--color-text-muted);
     border-radius: var(--radius);
   }
 

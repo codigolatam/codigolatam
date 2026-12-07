@@ -13,7 +13,7 @@ const launched = directory(items);
 <section class="portfolio" aria-labelledby="portfolio">
   <h2 id="portfolio">Portafolio</h2>
   {launched.length === 0 ? (
-    <p>No hay medios disponibles por ahora.</p>
+    <p class="empty">No hay medios disponibles por ahora.</p>
   ) : (
     <ul>
       {launched.map((item) => (
@@ -50,7 +50,8 @@ const launched = directory(items);
     color: var(--color-text);
   }
 
-  .audience {
+  .audience,
+  .empty {
     color: var(--color-text-muted);
   }
 </style>

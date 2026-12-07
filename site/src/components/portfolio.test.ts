@@ -12,14 +12,6 @@ const launched: Media = {
   launched: true,
 };
 
-const another: Media = {
-  name: "tres.dev",
-  url: "https://tres.dev",
-  focus: "Tres",
-  audience: "Devs",
-  launched: true,
-};
-
 const unlaunched: Media = {
   name: "dos.dev",
   url: "https://dos.dev",
@@ -48,10 +40,13 @@ describe("portfolio", () => {
   });
 
   it("links every launched medium in the declared order", async () => {
-    const html = await render([launched, another]);
-    expect(html.indexOf("https://uno.dev")).toBeLessThan(
-      html.indexOf("https://tres.dev"),
-    );
+    const declared = media.map((item) => ({ ...item, launched: true }));
+    const html = await render(declared);
+    const positions = declared.map((item) => html.indexOf(item.url));
+    for (const position of positions) {
+      expect(position).toBeGreaterThanOrEqual(0);
+    }
+    expect([...positions].sort((a, b) => a - b)).toEqual(positions);
   });
 
   it("renders no unlaunched medium from the directory by default", async () => {

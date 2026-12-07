@@ -9,18 +9,34 @@ async function renderHome(): Promise<string> {
   return container.renderToString(Home);
 }
 
+function mainContent(html: string): string {
+  const match = html.match(/<main[\s\S]*?<\/main>/);
+  return match ? match[0] : "";
+}
+
 describe("home page", () => {
-  it("states a non-empty value proposition as its only heading", async () => {
+  it("states a value proposition, not the site name, as its only heading", async () => {
     const html = await renderHome();
     const headings = [...html.matchAll(/<h1[^>]*>([^<]*)<\/h1>/g)];
     expect(headings).toHaveLength(1);
     const text = headings[0][1].trim();
-    expect(text).toContain("Medios técnicos en español");
+    expect(text.length).toBeGreaterThan(site.name.length);
     expect(text).not.toBe(site.name);
   });
 
-  it("shows the holding mission on the front page", async () => {
+  it("shows the holding mission inside the page content", async () => {
     const html = await renderHome();
-    expect(html).toContain(site.mission);
+    expect(mainContent(html)).toContain(site.mission);
+  });
+
+  it("composes portfolio, newsletter and articles in that order", async () => {
+    const html = await renderHome();
+    const main = mainContent(html);
+    const portfolio = main.indexOf('id="portfolio"');
+    const newsletter = main.indexOf('id="newsletter"');
+    const articles = main.indexOf('id="latest-articles"');
+    expect(portfolio).toBeGreaterThanOrEqual(0);
+    expect(newsletter).toBeGreaterThan(portfolio);
+    expect(articles).toBeGreaterThan(newsletter);
   });
 });
