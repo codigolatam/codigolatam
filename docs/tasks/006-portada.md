@@ -66,6 +66,52 @@ La página que cumple el rol del sitio: explica qué es Código LATAM, presenta 
 
 Ninguna brecha bloquea la planeación.
 
+## Plan técnico
+
+Subsistema: la portada reemplaza la página de prueba `index.astro` y conserva su selector de tema. El directorio de medios (`directory()` en `media.ts`) ya alimenta la cabecera y el pie. Decisiones transversales: la portada muestra solo los medios lanzados (decisión registrada en 005); el formulario no añade JavaScript; la acción del proveedor de newsletter vive en configuración y queda vacía hasta conectar la herramienta (decisión 1 del brief, pendiente).
+
+- [ ] Declarar la configuración del newsletter en el módulo de datos del sitio, con la acción del proveedor vacía hasta conectar la herramienta.
+  - Aporta: el proveedor vive en configuración; cambiarlo no toca la página (brief 5.3).
+  - Contexto: con la acción vacía, el botón de envío se renderiza deshabilitado.
+- [ ] Crear el componente del portafolio que lista los medios lanzados de `directory()`: nombre con enlace a su dominio, enfoque y audiencia.
+  - Aporta: reutiliza la fuente única de cabecera y pie; ocultar un medio sigue siendo cambiar un booleano.
+  - Contexto: hoy solo fronteando.dev está lanzado; el componente debe servir igual con varios.
+- [ ] Crear el componente del formulario del newsletter: etiqueta visible, campo de correo obligatorio de tipo correo electrónico, acción desde configuración y botón primario con tokens.
+  - Aporta: el navegador valida el correo sin JavaScript, y la estructura no depende del proveedor.
+  - Contexto: la guía deja pendientes el botón primario y los estados de error; aquí se implementan con `--color-accent`, `--color-on-accent` y `--color-danger`.
+- [ ] Crear la zona de últimos artículos con su estado vacío explícito y un punto de inserción para la agregación RSS.
+  - Aporta: la zona queda lista para la tarea 007 sin datos inventados.
+  - Contexto: la lectura de feeds no entra en esta tarea.
+- [ ] Componer `index.astro` con la propuesta de valor, el portafolio, el formulario y la zona de artículos, en ese orden, y quitar el enlace de prueba a la 404.
+  - Aporta: la portada cumple el rol de puerta de entrada del brief (2.1).
+  - Contexto: el h1 declara la propuesta de valor; el nombre del holding ya aparece en la cabecera.
+- [ ] Dar estilo solo con tokens: columna de lectura `--measure`, sin tarjetas por defecto y como máximo un elemento destacado por bloque.
+  - Aporta: cumple la guía en Atmósfera y en los anti-patrones.
+- [ ] Escribir los textos en español institucional, explicando el porqué y sin adjetivos que vendan.
+  - Aporta: cumple la voz del brief (4.1).
+  - Contexto: el texto visible va en español y el código en inglés (`AGENTS.md`).
+
+## Suite de pruebas esperada
+
+No hay PRD en el conjunto: los casos de uso salen del objetivo y de los criterios de calidad.
+
+- **CU-1:** el visitante entiende qué es Código LATAM y a qué medio ir al leer la portada.
+- **CU-2:** el visitante llega al dominio de su medio desde el portafolio.
+- **CU-3:** el visitante deja su correo para el newsletter.
+- **CU-4:** el visitante ve la zona de últimos artículos.
+
+Expectativas:
+
+- La portada muestra la propuesta de valor del holding como titular de la página. (CU-1)
+- Sin medios lanzados, el portafolio muestra un estado vacío y no enlaza ningún dominio. (CU-2, Z)
+- Con un medio lanzado, el portafolio enlaza su dominio. (CU-2, O)
+- Con varios medios lanzados, el portafolio los enlaza todos, en el orden de `media.ts`. (CU-2, M)
+- Un medio no lanzado no aparece en el portafolio ni enlaza su dominio. (CU-2, B)
+- El campo de correo tiene etiqueta visible y es obligatorio y de tipo correo electrónico. (CU-3)
+- Sin acción de newsletter configurada, el botón de envío queda deshabilitado. (CU-3, E)
+- Con acción configurada, el formulario la usa como destino del envío. (CU-3)
+- Sin artículos, la zona muestra un estado vacío explícito. (CU-4, Z)
+
 ## Revisión
 
 - Subagente: [fecha] — [Aprueba | Solicita cambios]
