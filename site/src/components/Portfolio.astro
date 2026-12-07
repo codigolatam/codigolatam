@@ -1,0 +1,54 @@
+---
+import { directory, type Media } from "../data/media";
+
+interface Props {
+  items?: readonly Media[];
+}
+
+const { items = directory() } = Astro.props;
+---
+
+<section class="portfolio" aria-labelledby="portafolio">
+  <h2 id="portafolio">Portafolio</h2>
+  {items.length === 0 ? (
+    <p>Los medios del holding llegarán aquí cuando se publiquen.</p>
+  ) : (
+    <ul>
+      {items.map((item) => (
+        <li>
+          <a href={item.url}>{item.name}</a>
+          <p class="focus">{item.focus}</p>
+          <p class="audience">Para: {item.audience}</p>
+        </li>
+      ))}
+    </ul>
+  )}
+</section>
+
+<style>
+  .portfolio ul {
+    display: grid;
+    gap: var(--space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .portfolio a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target-min);
+  }
+
+  .portfolio p {
+    margin: 0;
+  }
+
+  .focus {
+    color: var(--color-text);
+  }
+
+  .audience {
+    color: var(--color-text-muted);
+  }
+</style>
