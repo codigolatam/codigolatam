@@ -2,7 +2,7 @@
 
 ## Estado
 
-[r] En revisión
+[x] Completada
 
 ## Tipo
 
@@ -106,5 +106,5 @@ Decisiones del usuario sobre el plan: los medios no lanzados permanecen ocultos 
 ## Revisión
 
 - Subagente: 2026-12-03 — Aprueba. Dos rondas: la primera pidió nombres en inglés (corregidos en `b071f6b`); la segunda aprobó con observaciones menores (cerradas en `b4a5084`).
-- Usuario (ejecución): pendiente — aprobación del pull request #6.
+- Usuario (ejecución): 2026-12-06 — Aprueba (pull request #6, head `5858cf9`).
 - Usuario (cierre): pendiente — aprobación del paquete de cierre tras la fusión.
