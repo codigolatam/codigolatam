@@ -79,6 +79,9 @@
   --target-min: 44px;
   --measure: 68ch;
 
+  --accent-rule-width: 2px;
+  --accent-rule-length: var(--space-12);
+
   --focus-width: 2px;
   --focus-offset: 3px;
   --link-thickness: 1px;

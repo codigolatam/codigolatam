@@ -34,17 +34,40 @@ const launched = directory(items);
     margin: 0;
     padding: 0;
     list-style: none;
+    counter-reset: medio;
   }
 
   .portfolio li {
+    display: grid;
+    grid-template-columns: var(--space-12) minmax(0, 1fr);
+    column-gap: var(--space-4);
+    counter-increment: medio;
     padding-top: var(--space-4);
     border-top: var(--border-width) solid var(--color-border);
+  }
+
+  .portfolio li::before {
+    grid-row: span 3;
+    margin-top: var(--space-2);
+    content: counter(medio, decimal-leading-zero);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-data);
+    line-height: var(--line-height-data);
+    color: var(--color-text-muted);
+  }
+
+  .portfolio li > a,
+  .portfolio li > p {
+    grid-column: 2;
   }
 
   .portfolio a {
     display: inline-flex;
     align-items: center;
     min-height: var(--target-min);
+    font-family: var(--font-serif);
+    font-size: var(--font-size-subtitle);
+    line-height: var(--line-height-title);
   }
 
   .portfolio p {

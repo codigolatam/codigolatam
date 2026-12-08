@@ -47,6 +47,8 @@ Reglas de combinación:
 | Cuerpo         | `--font-sans` (Inter)           | 16px (1rem)     | 400  | 1.6             |
 | Datos y código | `--font-mono` (JetBrains Mono)  | 14px (0.875rem) | 400  | 1.65            |
 
+Entradilla: el párrafo que sigue al titular usa `--font-serif` a `--font-size-subtitle` con `--line-height-body`, en `--color-text`. Razón: la misión es lo primero que el lector lee después del titular, y el serif editorial la separa del cuerpo sin subir su peso visual. Etiqueta: el texto que encabeza el titular usa `--font-mono` a `--font-size-data`, en `--color-text-muted`. Razón: marca el origen sin competir con el titular.
+
 Los valores de esta tabla son tokens de `tokens.css`: tamaños `--font-size-*`, pesos `--font-weight-*`, alturas `--line-height-*` y tracking `--letter-spacing-title`. El peso de la fila de datos es el de cuerpo (`--font-weight-body`). Reglas: el tracking negativo solo aplica a títulos. La medida de línea del cuerpo no supera 68ch. Razón: una columna de lectura de esa medida mantiene el seguimiento de línea sin fatiga.
 
 ## Espaciado y forma
@@ -54,6 +56,8 @@ Los valores de esta tabla son tokens de `tokens.css`: tamaños `--font-size-*`, 
 - Unidad base: 4px. Espaciados disponibles: `--space-1` (4px), `--space-2` (8px), `--space-3` (12px), `--space-4` (16px), `--space-6` (24px), `--space-8` (32px), `--space-12` (48px). Razón: una sola unidad elimina los ajustes de ojo entre elementos.
 - Ritmo de página: cada sección de `main` separa de lo anterior con `--space-12`; el título de sección queda a `--space-4` de su contenido. Razón: la separación entre secciones debe ser mayor que la separación dentro de una sección, o el lector no ve dónde termina cada una.
 - Medida de columna de lectura: `--measure` (68ch). Razón: una línea de más de 68 caracteres pierde el seguimiento al volver al inicio.
+- Regla de acento: filete de `--accent-rule-width` (2px) por `--accent-rule-length` (48px) en `--color-accent-graphic`, sobre la etiqueta del titular. Es el único motivo gráfico de la portada. Razón: un trazo corto de color de marca marca el inicio sin ser decoración: no lleva texto ni función interactiva.
+- Índice numerado: los medios del portafolio llevan número de dos cifras en `--font-mono`, con `--color-text-muted`, en una columna de `--space-12`, separados por un filete de `--color-border`. Razón: el número ordena sin tarjetas, y cada medio conserva su enlace como elemento principal.
 - Grosor de borde: `--border-width` (1px). Radio único: `--radius` (2px). Razón: las esquinas casi rectas son la forma de un documento, no de una aplicación.
 - Sin sombras. Razón: la elevación se expresa con `--color-surface` y bordes, lo que mantiene el contraste en ambos temas.
 

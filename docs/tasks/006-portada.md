@@ -133,5 +133,6 @@ Expectativas:
 - Subagente (cuarta ronda, c1fc297..b00b26c): 2026-12-07 — Solicita cambios (importante: los subtítulos `h2` no tenían rol tipográfico; menores: id sin uso, descripción del error, prueba del estado vacío y de titular; atendidos)
 - Subagente (quinta ronda, revisión final, c1fc297..b00b26c): 2026-12-07 — Aprueba (sin bloqueantes ni importantes; menores atendidos: pruebas que comprobaban atributos obsoletos y texto de artículos que afirmaba de más)
 - Revisión visual de diseño, sobre capturas en claro y oscuro a 1280 y 390 px: el ritmo vertical no separaba las secciones y el selector de tema quedaba pegado a la última sección. Se añade separación de `--space-12` entre secciones, margen bajo los títulos, separación entre medios del portafolio y margen para el selector. Registrado en `DESIGN.md` (Espaciado y forma).
+- Pasada creativa de diseño, dentro de la guía: entradilla en serif a tamaño de subtítulo para la misión; etiqueta en mono con regla corta de acento (`--accent-rule-*`, nuevos tokens); portafolio como índice numerado en mono; newsletter sin caja, para no tener dos elementos destacados en el bloque. Registrado en `DESIGN.md` (Tipografía, Espaciado y forma).
 - Usuario (ejecución): [fecha] — [Aprueba | Solicita cambios]
 - Usuario (cierre): [fecha] — [Aprueba | Solicita cambios]

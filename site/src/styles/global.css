@@ -29,6 +29,7 @@ a {
 }
 
 h1 {
+  margin: 0 0 var(--space-6);
   font-family: var(--font-serif);
   font-weight: var(--font-weight-title);
   font-size: var(--font-size-title);
