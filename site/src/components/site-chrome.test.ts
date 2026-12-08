@@ -13,6 +13,14 @@ async function renderChrome(): Promise<string> {
 }
 
 describe("site chrome", () => {
+  it("offers the theme toggle in the header, on every page", async () => {
+    const container = await AstroContainer.create();
+    const header = await container.renderToString(SiteHeader);
+    expect(header).toMatch(/<button[^>]*>/);
+    expect(header).toContain('id="theme-toggle"');
+    expect(header).toContain('type="button"');
+  });
+
   it("links every launched medium and no unlaunched one", async () => {
     const html = await renderChrome();
     for (const item of media) {

@@ -64,7 +64,7 @@ Los valores de esta tabla son tokens de `tokens.css`: tamaños `--font-size-*`, 
 ## Componentes
 
 - **Enlace:** color `--color-accent`, subrayado de 1px con 3px de separación. Estados: reposo y foco (anillo de `--color-focus`). Razón: el subrayado conserva la señal de enlace aunque el color se confunda con el texto para algún lector.
-- **Selector de tema:** botón de texto con borde `--color-border`, texto `--color-accent`, radio `--radius` y altura mínima `--target-min` (44px, el objetivo táctil del brief). Alterna entre claro y oscuro y guarda la elección. Estados: reposo y foco. Razón: el lector decide el tema y la elección sobrevive a la visita.
+- **Selector de tema:** vive en la cabecera de todas las páginas, a la derecha de la marca. Botón de texto con borde `--color-border`, texto `--color-accent`, radio `--radius` y altura mínima `--target-min` (44px, el objetivo táctil del brief). Alterna entre claro y oscuro y guarda la elección. Estados: reposo y foco. Razón: el lector decide el tema y la elección sobrevive a la visita.
 - **Botón primario:** fondo `--color-accent`, texto `--color-on-accent`, radio `--radius`, altura mínima `--target-min`. Uno por bloque. Razón: la acción principal del bloque debe distinguirse sin tarjetas.
 - **Tarjeta:** fondo `--color-surface`, borde `--color-border`, sin sombra (pendiente de implementación).
 
