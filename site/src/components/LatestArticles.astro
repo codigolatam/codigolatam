@@ -15,7 +15,7 @@ const { items = [] } = Astro.props;
 <section class="latest" aria-labelledby="latest-articles">
   <h2 id="latest-articles">Últimos artículos</h2>
   {items.length === 0 ? (
-    <p>Todavía no hay artículos publicados desde los medios.</p>
+    <p>Los artículos de los medios aparecerán aquí próximamente.</p>
   ) : (
     <ul>
       {items.map((item) => (

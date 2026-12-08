@@ -41,12 +41,12 @@ describe("newsletter form", () => {
 
   it("does not reference the hidden error message from the email field", async () => {
     const html = await render("https://proveedor.example/subscribe");
-    expect(html).not.toContain('aria-describedby="newsletter-error"');
+    expect(html).not.toMatch(/<input[^>]*aria-describedby/);
   });
 
   it("links the disabled group to the note that explains it", async () => {
     const html = await render("");
-    expect(html).toContain('aria-describedby="newsletter-note"');
+    expect(html).toMatch(/<fieldset[^>]*aria-describedby="newsletter-note"/);
     expect(html).toContain('id="newsletter-note"');
   });
 });

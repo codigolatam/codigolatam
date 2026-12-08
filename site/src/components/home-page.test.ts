@@ -15,7 +15,7 @@ function mainContent(html: string): string {
 }
 
 describe("home page", () => {
-  it("states the value proposition as its only heading", async () => {
+  it("states the value proposition as its only top-level heading", async () => {
     const html = await renderHome();
     const headings = [...html.matchAll(/<h1[^>]*>([^<]*)<\/h1>/g)];
     expect(headings).toHaveLength(1);
@@ -32,7 +32,10 @@ describe("home page", () => {
   it("composes portfolio, newsletter and articles in that order", async () => {
     const html = await renderHome();
     const main = mainContent(html);
+    const title = main.indexOf("<h1");
     const portfolio = main.indexOf('id="portfolio"');
+    expect(title).toBeGreaterThanOrEqual(0);
+    expect(portfolio).toBeGreaterThan(title);
     const newsletter = main.indexOf('id="newsletter"');
     const articles = main.indexOf('id="latest-articles"');
     expect(portfolio).toBeGreaterThanOrEqual(0);

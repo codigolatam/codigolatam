@@ -8,7 +8,7 @@ describe("latest articles", () => {
     const container = await AstroContainer.create();
     const html = await container.renderToString(LatestArticles);
     expect(html).toContain("Últimos artículos");
-    expect(html).toContain("Todavía no hay artículos");
+    expect(html).toContain("aparecerán aquí próximamente");
   });
 
   it("lists the articles with their links once they are provided", async () => {
@@ -20,6 +20,6 @@ describe("latest articles", () => {
     });
     expect(html).toContain('href="https://uno.dev/articulo"');
     expect(html).toContain("Un artículo");
-    expect(html).not.toContain("Todavía no hay artículos");
+    expect(html).not.toContain("aparecerán aquí próximamente");
   });
 });
