@@ -43,7 +43,7 @@ La página que cumple el rol del sitio: explica qué es Código LATAM, presenta 
 
 ## Notas
 
-- Cierre (sensores): changelog sin entrada, porque `AGENTS.md` dice que no se mantiene `CHANGELOG.md`; dominio, producto, PRD y decisiones sin registro aplicable en el proyecto; sin roadmap en el repositorio. Los cambios de diseño quedan documentados en `DESIGN.md` con su razón.
+- Cierre (sensores): dominio, producto, PRD y decisiones sin registro aplicable en el proyecto; sin roadmap en el repositorio. Los cambios de diseño quedan documentados en `DESIGN.md` con su razón.
 - Al conectar el proveedor de newsletter, el nombre del campo de correo y los campos ocultos dependen de la herramienta (MailerLite usa `fields[email]`; Listmonk exige el UUID de la lista). Solo la acción está en configuración: esos nombres deberán moverse a `newsletter` en la tarea que conecte el proveedor, para que cambiarlo no toque el componente (brief 5.3).
 - El orden de los medios en el portafolio es el de `media.ts` (decisión del usuario en la revisión de la portada). El viaje del lector del brief (4.2) no se aplica al orden de la lista; la ruta se hará visible más adelante.
 - Lo que el sitio puede afirmar sobre los medios aún no lanzados es la decisión 5 del brief; el texto los presenta sin prometer lo que no existe.
