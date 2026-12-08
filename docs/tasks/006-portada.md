@@ -138,4 +138,4 @@ Expectativas:
 - Corrección de jerarquía tras revisar las capturas: la misión en serif a tamaño de subtítulo y los nombres de medio al mismo tamaño competían con los títulos de sección. Se quitan la entradilla y la etiqueta «Código LATAM» (repetía la cabecera), y se conserva solo la regla de acento sobre el titular. Los nombres de medio usan el peso de título al tamaño de cuerpo. Registrado en `DESIGN.md` (Tipografía, Componentes).
 - Selector de tema movido de la portada a la cabecera de todas las páginas. Estaba al final del contenido, como restos de la página de prueba, y no es un control de una sola página. El script se mueve con él. Toca `SiteHeader.astro` (tarea 005) y añade una prueba que fija el control en la cabecera. Registrado en `DESIGN.md` (Componentes).
 - Usuario (ejecución): 2026-12-07 — Aprueba (pull request #7, head c895d46)
-- Usuario (cierre): [fecha] — [Aprueba | Solicita cambios]
+- Usuario (cierre): 2026-12-07 — Aprueba (sin registro de lecciones: destilación no aprobada)
