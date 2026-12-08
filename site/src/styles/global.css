@@ -37,6 +37,7 @@ h1 {
 }
 
 h2 {
+  margin: 0 0 var(--space-4);
   font-family: var(--font-serif);
   font-weight: var(--font-weight-title);
   font-size: var(--font-size-subtitle);

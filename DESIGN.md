@@ -52,6 +52,7 @@ Los valores de esta tabla son tokens de `tokens.css`: tamaños `--font-size-*`, 
 ## Espaciado y forma
 
 - Unidad base: 4px. Espaciados disponibles: `--space-1` (4px), `--space-2` (8px), `--space-3` (12px), `--space-4` (16px), `--space-6` (24px), `--space-8` (32px), `--space-12` (48px). Razón: una sola unidad elimina los ajustes de ojo entre elementos.
+- Ritmo de página: cada sección de `main` separa de lo anterior con `--space-12`; el título de sección queda a `--space-4` de su contenido. Razón: la separación entre secciones debe ser mayor que la separación dentro de una sección, o el lector no ve dónde termina cada una.
 - Medida de columna de lectura: `--measure` (68ch). Razón: una línea de más de 68 caracteres pierde el seguimiento al volver al inicio.
 - Grosor de borde: `--border-width` (1px). Radio único: `--radius` (2px). Razón: las esquinas casi rectas son la forma de un documento, no de una aplicación.
 - Sin sombras. Razón: la elevación se expresa con `--color-surface` y bordes, lo que mantiene el contraste en ambos temas.
