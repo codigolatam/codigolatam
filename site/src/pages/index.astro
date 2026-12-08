@@ -7,11 +7,10 @@ import { site } from "../data/site";
 ---
 
 <Base>
-  <p class="eyebrow">Código LATAM</p>
   <h1>
     Medios técnicos en español que explican cómo funcionan las cosas por dentro
   </h1>
-  <p class="lead">{site.mission}</p>
+  <p>{site.mission}</p>
   <p>
     Explicamos el porqué de cada decisión técnica, sus alternativas y sus
     límites, no solo los pasos a seguir. Cada medio tiene su enfoque: aquí
@@ -26,29 +25,13 @@ import { site } from "../data/site";
 </Base>
 
 <style>
-  .eyebrow {
-    margin: 0 0 var(--space-4);
-    font-family: var(--font-mono);
-    font-size: var(--font-size-data);
-    line-height: var(--line-height-data);
-    color: var(--color-text-muted);
-  }
-
-  .eyebrow::before {
+  h1::before {
     content: "";
     display: block;
     width: var(--accent-rule-length);
     height: var(--accent-rule-width);
-    margin-bottom: var(--space-3);
+    margin-bottom: var(--space-6);
     background: var(--color-accent-graphic);
-  }
-
-  .lead {
-    margin: 0 0 var(--space-4);
-    font-family: var(--font-serif);
-    font-size: var(--font-size-subtitle);
-    line-height: var(--line-height-body);
-    color: var(--color-text);
   }
 
   #theme-toggle {
