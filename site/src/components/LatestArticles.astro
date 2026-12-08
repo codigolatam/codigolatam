@@ -1,0 +1,49 @@
+---
+export interface Article {
+  title: string;
+  url: string;
+}
+
+interface Props {
+  // Insertion point for the RSS aggregation (task 007): it fills this list.
+  items?: readonly Article[];
+}
+
+const { items = [] } = Astro.props;
+---
+
+<section class="latest" aria-labelledby="latest-articles">
+  <h2 id="latest-articles">Últimos artículos</h2>
+  {items.length === 0 ? (
+    <p>Los artículos de los medios aparecerán aquí próximamente.</p>
+  ) : (
+    <ul>
+      {items.map((item) => (
+        <li>
+          <a href={item.url}>{item.title}</a>
+        </li>
+      ))}
+    </ul>
+  )}
+</section>
+
+<style>
+  .latest ul {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .latest a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target-min);
+  }
+
+  .latest p {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+</style>

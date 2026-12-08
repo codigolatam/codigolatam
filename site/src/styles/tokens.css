@@ -54,6 +54,7 @@
 
   --font-size-body: 1rem;
   --font-size-title: 2.5rem;
+  --font-size-subtitle: 1.5rem;
   --font-size-data: 0.875rem;
 
   --font-weight-body: 400;
@@ -77,6 +78,9 @@
   --border-width: 1px;
   --target-min: 44px;
   --measure: 68ch;
+
+  --accent-rule-width: 2px;
+  --accent-rule-length: var(--space-12);
 
   --focus-width: 2px;
   --focus-offset: 3px;

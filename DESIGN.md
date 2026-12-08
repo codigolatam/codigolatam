@@ -43,29 +43,39 @@ Reglas de combinación:
 | Rol            | Familia                         | Tamaño          | Peso | Altura de línea |
 | -------------- | ------------------------------- | --------------- | ---- | --------------- |
 | Título         | `--font-serif` (Source Serif 4) | 40px (2.5rem)   | 600  | 1.12            |
+| Subtítulo      | `--font-serif` (Source Serif 4) | 24px (1.5rem)   | 600  | 1.12            |
 | Cuerpo         | `--font-sans` (Inter)           | 16px (1rem)     | 400  | 1.6             |
 | Datos y código | `--font-mono` (JetBrains Mono)  | 14px (0.875rem) | 400  | 1.65            |
+
+Jerarquía de la portada: el titular es el único elemento en serif de gran tamaño. La misión y el resto del texto usan el cuerpo de `--font-sans`, y los medios del portafolio usan el peso de título sobre el tamaño de cuerpo. Razón: los tamaños de subtítulo son los de los títulos de sección; si la misión o los nombres de medio los igualan, el lector no sabe qué es lo principal.
 
 Los valores de esta tabla son tokens de `tokens.css`: tamaños `--font-size-*`, pesos `--font-weight-*`, alturas `--line-height-*` y tracking `--letter-spacing-title`. El peso de la fila de datos es el de cuerpo (`--font-weight-body`). Reglas: el tracking negativo solo aplica a títulos. La medida de línea del cuerpo no supera 68ch. Razón: una columna de lectura de esa medida mantiene el seguimiento de línea sin fatiga.
 
 ## Espaciado y forma
 
 - Unidad base: 4px. Espaciados disponibles: `--space-1` (4px), `--space-2` (8px), `--space-3` (12px), `--space-4` (16px), `--space-6` (24px), `--space-8` (32px), `--space-12` (48px). Razón: una sola unidad elimina los ajustes de ojo entre elementos.
+- Ritmo de página: cada sección de `main` separa de lo anterior con `--space-12`; el título de sección queda a `--space-4` de su contenido. Razón: la separación entre secciones debe ser mayor que la separación dentro de una sección, o el lector no ve dónde termina cada una.
 - Medida de columna de lectura: `--measure` (68ch). Razón: una línea de más de 68 caracteres pierde el seguimiento al volver al inicio.
+- Regla de acento: filete de `--accent-rule-width` (2px) por `--accent-rule-length` (48px) en `--color-accent-graphic`, encima del titular. Es el único motivo gráfico de la portada y no lleva texto. Razón: un trazo corto de color de marca marca el inicio sin competir con el texto.
+- Índice numerado: los medios del portafolio llevan número de dos cifras en `--font-mono`, con `--color-text-muted`, en una columna de `--space-12`, separados por un filete de `--color-border`. El nombre del medio es un enlace en `--font-weight-title` al tamaño de cuerpo. Razón: el número ordena sin tarjetas, y el enlace es el elemento principal sin competir con los títulos de sección.
 - Grosor de borde: `--border-width` (1px). Radio único: `--radius` (2px). Razón: las esquinas casi rectas son la forma de un documento, no de una aplicación.
 - Sin sombras. Razón: la elevación se expresa con `--color-surface` y bordes, lo que mantiene el contraste en ambos temas.
 
 ## Componentes
 
 - **Enlace:** color `--color-accent`, subrayado de 1px con 3px de separación. Estados: reposo y foco (anillo de `--color-focus`). Razón: el subrayado conserva la señal de enlace aunque el color se confunda con el texto para algún lector.
-- **Selector de tema:** botón de texto con borde `--color-border`, texto `--color-accent`, radio `--radius` y altura mínima `--target-min` (44px, el objetivo táctil del brief). Alterna entre claro y oscuro y guarda la elección. Estados: reposo y foco. Razón: el lector decide el tema y la elección sobrevive a la visita.
-- **Botón primario:** fondo `--color-accent`, texto `--color-on-accent`, radio `--radius` (pendiente de implementación).
+- **Selector de tema:** vive en la cabecera de todas las páginas, a la derecha de la marca. Botón de texto con borde `--color-border`, texto `--color-accent`, radio `--radius` y altura mínima `--target-min` (44px, el objetivo táctil del brief). Alterna entre claro y oscuro y guarda la elección. Estados: reposo y foco. Razón: el lector decide el tema y la elección sobrevive a la visita.
+- **Botón primario:** fondo `--color-accent`, texto `--color-on-accent`, radio `--radius`, altura mínima `--target-min`. Uno por bloque. Razón: la acción principal del bloque debe distinguirse sin tarjetas.
 - **Tarjeta:** fondo `--color-surface`, borde `--color-border`, sin sombra (pendiente de implementación).
 
 ## Estados
 
 - **Foco:** anillo de `--focus-width` en `--color-focus` con `--focus-offset` de separación, en todo elemento interactivo.
-- **Deshabilitado, carga, vacío y error:** pendientes de implementación. Cuando existan, el error usa `--color-danger` con texto explícito.
+- **Deshabilitado:** el formulario del newsletter sin proveedor deshabilita su grupo completo: el botón y el campo usan `--color-surface` y `--color-text-muted`, y el texto de la etiqueta se atenúa. Razón: el visitante no puede enviar un formulario que no funciona y ve por qué.
+- **Error:** el correo no válido muestra un texto explícito en `--color-danger`, además del borde. El campo no referencia ese texto en ningún momento: el aviso al lector de pantalla lo da la validación nativa del navegador. El texto aparece al fallar, sin asociación programática al campo. Razón: el error no depende del color para entenderse, y un texto oculto no debe describir el campo cuando el visitante no ha fallado.
+- **Vacío:** la zona de artículos y el portafolio muestran un texto explicativo en `--color-text-muted`, sin ilustración.
+- **Campo de texto:** el borde usa `--color-text-muted`, que cumple 3:1 sobre fondo y superficie en ambos temas, para que el campo se reconozca como control sin depender de `--color-border`. El error cambia el borde a `--color-danger` y muestra su texto. Razón: el borde decorativo no identifica un control.
+- **Carga:** pendiente de implementación.
 
 ## Layout
 

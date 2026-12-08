@@ -16,7 +16,6 @@
 ## General
 
 - [x] docs/tasks/005-layout-base-y-404.md — Layout base, navegación del ecosistema y 404
-- [ ] docs/tasks/006-portada.md — Portada
 - [ ] docs/tasks/007-agregacion-rss-de-los-medios.md — Agregación de artículos desde los feeds de los medios
 - [ ] docs/tasks/008-pagina-acerca.md — Página Acerca
 - [ ] docs/tasks/009-descubrimiento-seo-geo-y-analitica.md — Capa de descubrimiento: SEO, GEO y analítica

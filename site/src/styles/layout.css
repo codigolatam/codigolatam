@@ -56,6 +56,10 @@ main {
   padding: var(--space-6) var(--space-4);
 }
 
+main > section {
+  margin-top: var(--space-12);
+}
+
 .site-footer {
   max-width: var(--measure);
   margin: 0 auto;

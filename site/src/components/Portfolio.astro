@@ -1,0 +1,83 @@
+---
+import { directory, media, type Media } from "../data/media";
+
+interface Props {
+  items?: readonly Media[];
+}
+
+// Only launched media are shown, whatever the caller passes in.
+const { items = media } = Astro.props;
+const launched = directory(items);
+---
+
+<section class="portfolio" aria-labelledby="portfolio">
+  <h2 id="portfolio">Portafolio</h2>
+  {launched.length === 0 ? (
+    <p class="empty">No hay medios disponibles por ahora.</p>
+  ) : (
+    <ul>
+      {launched.map((item) => (
+        <li>
+          <a href={item.url}>{item.name}</a>
+          <p class="focus">{item.focus}</p>
+          <p class="audience">Para: {item.audience}</p>
+        </li>
+      ))}
+    </ul>
+  )}
+</section>
+
+<style>
+  .portfolio ul {
+    display: grid;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: medio;
+  }
+
+  .portfolio li {
+    display: grid;
+    grid-template-columns: var(--space-12) minmax(0, 1fr);
+    column-gap: var(--space-4);
+    counter-increment: medio;
+    padding-top: var(--space-4);
+    border-top: var(--border-width) solid var(--color-border);
+  }
+
+  .portfolio li::before {
+    grid-row: span 3;
+    margin-top: var(--space-2);
+    content: counter(medio, decimal-leading-zero);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-data);
+    line-height: var(--line-height-data);
+    color: var(--color-text-muted);
+  }
+
+  .portfolio li > a,
+  .portfolio li > p {
+    grid-column: 2;
+  }
+
+  .portfolio a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target-min);
+    font-weight: var(--font-weight-title);
+  }
+
+  .portfolio p {
+    margin: 0;
+  }
+
+  .focus {
+    color: var(--color-text);
+  }
+
+  .audience,
+  .empty {
+    color: var(--color-text-muted);
+  }
+</style>
