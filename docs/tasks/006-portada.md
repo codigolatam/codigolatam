@@ -43,6 +43,7 @@ La página que cumple el rol del sitio: explica qué es Código LATAM, presenta 
 
 ## Notas
 
+- Al conectar el proveedor de newsletter, el nombre del campo de correo y los campos ocultos dependen de la herramienta (MailerLite usa `fields[email]`; Listmonk exige el UUID de la lista). Solo la acción está en configuración: esos nombres deberán moverse a `newsletter` en la tarea que conecte el proveedor, para que cambiarlo no toque el componente (brief 5.3).
 - El orden de los medios en el portafolio es el de `media.ts` (decisión del usuario en la revisión de la portada). El viaje del lector del brief (4.2) no se aplica al orden de la lista; la ruta se hará visible más adelante.
 - Lo que el sitio puede afirmar sobre los medios aún no lanzados es la decisión 5 del brief; el texto los presenta sin prometer lo que no existe.
 
@@ -129,6 +130,7 @@ Expectativas:
 - Subagente: 2026-12-07 — Solicita cambios (primera ronda; hallazgos atendidos en el commit de corrección, pendiente de nueva revisión)
 - Subagente (segunda ronda, c1fc297..60d7f05): 2026-12-07 — Solicita cambios (bloqueante: contraste del borde del campo; importantes: asociación del error y pruebas de orden y misión; hallazgos atendidos en el commit siguiente, pendiente de nueva revisión)
 - Subagente (tercera ronda, c1fc297..HEAD): 2026-12-07 — Solicita cambios (importante: el campo referenciaba el error oculto; menores: etiqueta de obligatorio, campo deshabilitado sin distinguir, pruebas con nombres que afirmaban de más; hallazgos atendidos en el commit siguiente, pendiente de nueva revisión)
-- Subagente (cuarta ronda, c1fc297..HEAD): 2026-12-07 — Solicita cambios (importante: los subtítulos `h2` no tenían rol tipográfico; menores: id sin uso, descripción del error, prueba del estado vacío y de titular; hallazgos atendidos en el commit siguiente, pendiente de nueva revisión)
+- Subagente (cuarta ronda, c1fc297..b00b26c): 2026-12-07 — Solicita cambios (importante: los subtítulos `h2` no tenían rol tipográfico; menores: id sin uso, descripción del error, prueba del estado vacío y de titular; atendidos)
+- Subagente (quinta ronda, revisión final, c1fc297..b00b26c): 2026-12-07 — Aprueba (sin bloqueantes ni importantes; menores atendidos: pruebas que comprobaban atributos obsoletos y texto de artículos que afirmaba de más)
 - Usuario (ejecución): [fecha] — [Aprueba | Solicita cambios]
 - Usuario (cierre): [fecha] — [Aprueba | Solicita cambios]
