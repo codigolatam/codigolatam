@@ -31,7 +31,7 @@ Mostrar en la portada los últimos artículos de cada medio, consumidos de sus f
 
 - La portada muestra los últimos artículos de cada medio con feed activo, con su fecha.
 - Un feed inaccesible o inexistente no rompe el build ni deja un bloque vacío visible.
-- Añadir un medio nuevo a la agregación es añadir su URL de feed a la configuración, nada más.
+- Añadir un medio nuevo a la agregación es añadir su URL de feed y marcarlo como lanzado en la configuración, nada más: el indicador `launched` ya gobierna el portafolio y la agregación.
 
 ## Procedimiento sugerido
 
@@ -111,7 +111,7 @@ Expectativas:
 - Un bloque muestra el nombre del medio con enlace a su dominio y sus artículos con enlace y fecha en español. (CU-1, O)
 - Con varios medios, se muestran todos en el orden de `media.ts`. (CU-1, M)
 - Un bloque sin artículos no aparece en la portada. (CU-3, B)
-- La portada se genera con los bloques de los medios que responden, aunque uno falle en el build. (CU-3, E)
+- La portada se genera con los bloques de los medios que responden, aunque uno falle en el build. (CU-3, E) Con un solo medio lanzado, la mezcla de un feed que responde y otro que falla se prueba en `articles.test.ts`, no en la página.
 - La portada solo consulta los medios de `directory()`. (CU-4, B)
 - Un feed mayor de 1 MB se omite, por la cabecera `Content-Length` o al leerlo, sin cargarlo entero. (CU-3, E)
 - Un feed declara su codificación en la cabecera XML y se decodifica con ella; uno con una codificación desconocida vacía su bloque. (CU-3, E)
@@ -126,7 +126,8 @@ Expectativas:
 - Los enlaces de artículo aceptan solo `https`, como se aprobó en la revisión del plan.
 - Los límites de 1 MB por feed y la lectura de la codificación desde la cabecera XML no estaban en el plan. Motivo: la revisión independiente encontró que un feed grande se cargaba entero en memoria y que un feed en ISO-8859-1 salía con caracteres rotos; el usuario aprobó ambos cambios. Decisión: el tope se aplica al leer el cuerpo y a la cabecera `Content-Length`; la codificación sale de la declaración XML, con UTF-8 por defecto, y no se considera la cabecera HTTP `charset`.
 - Un feed con un `&` sin escapar en un título se rechaza entero como XML mal formado. Es lo que exige XML y el usuario aprobó dejarlo así; la portada no muestra los artículos de ese medio hasta que el feed se corrija.
-- Las fechas que no existen en el calendario (31 de febrero) se descartan en lugar de desplazarse al mes siguiente. Decisión aprobada por el usuario.
+- Las fechas que no existen en el calendario (31 de febrero) se descartan en lugar de desplazarse al mes siguiente. Decisión aprobada por el usuario. El año de dos cifras de RFC 822 sigue la ventana de RFC 2822: 00–49 es 2000–2049 y 50–99 es 1950–1999.
+- Limitación conocida: un feed en UTF-16 con marca de orden de bytes (BOM) no se decodifica; su bloque queda vacío. RSS en UTF-16 es raro y no está en el alcance de la tarea.
 - Las abreviaturas de zona fuera de RFC 822 son solo `CET` (+0100) y `CEST` (+0200). `IST` no se traduce porque nombra dos desfases distintos; un artículo con esa zona se descarta. Los enlaces relativos (`/post`) se descartan con los demás enlaces no `https`: un feed debe dar enlaces absolutos.
 - La codificación `ISO-8859-1` de la declaración se decodifica como windows-1252, que el estándar WHATWG usa para esa etiqueta; es un superconjunto que solo difiere en los bytes 0x80–0x9F.
 
@@ -134,5 +135,6 @@ Expectativas:
 
 - Subagente: 2026-12-09 — Solicita cambios (revisión adversarial de la rama. Atendidos: prototipos en entidades, espacios de CDATA en contenido mixto, fechas sin zona, orden con elementos desordenados, expectativa de entidades HTML y nombre del medio como texto del `h3`. Resueltos tras la decisión del usuario: codificación ISO-8859-1 desde la declaración XML, tope de 1 MB por feed, `&` sin escapar rechazado como XML mal formado y fechas inexistentes descartadas)
 - Subagente (segunda revisión, rama tras la primera corrección): 2026-12-09 — Solicita cambios (importantes: títulos numéricos descartados y tipografía del nombre de medio sin tokens; menores: canal vacío, zonas CET/CEST, BOM, clase en español y huecos de prueba). Atendidos en esta ronda: `parseTagValue: false`, canal vacío leído como lista vacía, zonas CET y CEST, tipografía con `--font-size-body` y `--font-weight-title`, clase `medium`, prueba de que el tiempo límite llega a `AbortSignal.timeout`, aviso comprobado por motivo. El BOM no se reprodujo como defecto: sin él, el valor por defecto ya es UTF-8, y la prueba se mantiene como guardia de comportamiento.
+- Subagente (tercera revisión, rama tras la segunda corrección): 2026-12-09 — Solicita cambios (importante: la prueba del tope de 1 MB no comprobaba la lectura en flujo; menores: espacios alrededor de `=` en la declaración XML, año de dos cifras sin calendario, criterio de medios que pedía solo la URL, prueba de zona horaria que no protegía en UTC, identificadores en español). Atendidos: prueba de flujo con 100 fragmentos, `encoding\s*=\s*`, año de dos cifras por la ventana RFC 2822, zona horaria fijada en la prueba, identificadores en inglés, criterio y expectativa de la suite reformulados. Sin cambio de código: la fecha se muestra en UTC, decisión documentada, y las entidades HTML con nombre se muestran literales, también documentado.
 - Usuario (ejecución): [fecha] — [Aprueba | Solicita cambios]
 - Usuario (cierre): [fecha] — [Aprueba | Solicita cambios]
