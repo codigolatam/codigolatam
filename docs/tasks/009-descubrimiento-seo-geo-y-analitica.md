@@ -28,7 +28,7 @@ Que el sitio sea encontrable por personas y citable por LLMs: metadatos completo
 - Metadatos completos en cada página: título y descripción propios, Open Graph sin `og:image` (el sitio no tiene imagen de marca), autoría.
 - Datos estructurados JSON-LD: `Organization` (el holding) y `WebSite` en la portada, `BreadcrumbList` donde aplique.
 - `public/robots.txt` publicado.
-- El beacon de Cloudflare Web Analytics en el layout, activo solo cuando se configure el token.
+- Analítica de Cloudflare Web Analytics en modo automático: sin código en el sitio, configurada en el dashboard.
 
 ## Criterios de calidad
 
@@ -43,7 +43,7 @@ Que el sitio sea encontrable por personas y citable por LLMs: metadatos completo
 1. Integrar `@astrojs/sitemap` y la base de metadatos por página.
 2. Añadir los JSON-LD de Organization/WebSite y BreadcrumbList.
 3. Publicar `robots.txt`.
-4. Insertar el beacon de Web Analytics.
+4. Verificar la analítica automática de Cloudflare tras el despliegue.
 
 ## Notas
 
@@ -54,7 +54,7 @@ Que el sitio sea encontrable por personas y citable por LLMs: metadatos completo
 - Archivos similares:
   - `site/src/layouts/Base.astro`: marco de todas las páginas; ya emite `title`, `description` y `meta author`. Aquí van canonical, Open Graph y el hueco para datos estructurados.
   - `site/src/pages/index.astro` y `site/src/pages/acerca.astro`: páginas que llevan JSON-LD (portada: Organization y WebSite; Acerca: BreadcrumbList).
-  - `site/src/data/site.ts`: ya tiene `url` del sitio y el patrón de dato vacío hasta conectar un servicio (`newsletter.action`); la analítica sigue ese patrón.
+  - `site/src/data/site.ts`: ya tiene `url` del sitio y el patrón de dato vacío hasta conectar un servicio (`newsletter.action`).
   - `site/astro.config.ts`: ya define `site: site.url`, así que las URL absolutas están disponibles.
 - Patrones:
   - Texto visible en español; identificadores, archivos de prueba y nombres de pruebas en inglés (`AGENTS.md`).
@@ -71,14 +71,13 @@ Que el sitio sea encontrable por personas y citable por LLMs: metadatos completo
   - `BRIEF.md` 5.1: despliegue en Cloudflare; el beacon de analítica usa el dominio de Cloudflare.
 - Vacíos:
   - No hay imagen de marca para `og:image`.
-  - El token de Cloudflare Web Analytics lo entrega el dashboard de Cloudflare; no lo tiene el agente.
   - `@astrojs/sitemap` no está instalado: el brief lo lista en el stack.
   - `site/public/` no existía; esta tarea lo crea para `robots.txt`.
 
 ## Conectividad
 
 - Veredicto: parcialmente conectada.
-- Justificación: lo que falta es absorbible por la tarea. `@astrojs/sitemap` se instala como dependencia declarada del stack; `public/` se crea. El token de analítica no es una capacidad que falte: la analítica se implementa con un dato vacío que emite el beacon solo cuando el usuario lo fije, igual que el formulario de newsletter. No hay brechas no absorbibles, así que la tarea continúa a la planeación.
+- Justificación: lo que falta es absorbible por la tarea. `@astrojs/sitemap` se instala como dependencia declarada del stack; `public/` se crea. La analítica no requiere código: Cloudflare la inyecta por su cuenta en modo automático. No hay brechas no absorbibles, así que la tarea continúa a la planeación.
 
 ## Plan técnico
 
@@ -98,9 +97,9 @@ Aprobado por el usuario el 2026-12-09, con las desviaciones registradas en su se
   - Contexto: la 404 no lleva JSON-LD.
 - [x] Publicar `robots.txt` en `site/public/`, con la línea `Sitemap:`
   - Aporta: los rastreadores encuentran el sitemap; permite el acceso a todos los rastreadores, incluidos los de IA, que es lo que la sección 4.3 del brief busca.
-- [x] Crear el componente de analítica que emite el beacon de Cloudflare solo con un token configurado
-  - Aporta: el sitio no envía datos sin token; con token, no usa cookies y su peso se limita al beacon.
-  - Contexto: el token se fija en `site.ts` cuando lo tengas; hasta entonces el componente no renderiza nada.
+- [x] Analítica: sin componente en el sitio; Cloudflare la inyecta en modo automático desde el dashboard. Se retira el componente y su token en la implementación.
+  - Aporta: el sitio no añade ningún script propio de analítica.
+  - Contexto: la documentación de Cloudflare indica que la inyección automática requiere tráfico proxiado; la verificación en producción queda pendiente.
 
 ## Suite de pruebas esperada
 
@@ -115,9 +114,9 @@ Aprobado por el usuario el 2026-12-09, con las desviaciones registradas en su se
   - BreadcrumbList numera sus posiciones desde 1 y usa URL absolutas (M).
   - La portada incluye Organization y WebSite como JSON válido en su bloque (I).
   - Acerca incluye BreadcrumbList de dos niveles (I).
-- CU-3 (la analítica no usa cookies ni pesa más que el beacon):
-  - Sin token, no se renderiza ningún script de analítica (Z).
-  - Con token, se renderiza el beacon de Cloudflare con ese token (O). «Sin cookies» no es automatizable: es política del proveedor del beacon; se verifica al revisar la analítica en producción.
+- CU-3 (la analítica no añade código propio al sitio):
+  - Ninguna página renderiza un script de analítica propio (verificación de build: el HTML no contiene `cloudflareinsights`).
+  - «Sin cookies» y la recogida de datos son política de Cloudflare: no son automatizables y se verifican en producción.
 - CU-4 (robots.txt responde):
   - `robots.txt` permite el acceso y apunta a `sitemap-index.xml` (O).
 - Verificación en el build (no en pruebas automáticas): `dist/sitemap-0.xml` incluye `/acerca/` y no incluye `/404`.
@@ -133,7 +132,7 @@ Aprobadas por el usuario el 2026-12-09.
 - Descripción de portada y 404: la portada y la 404 no declaran descripción propia y usan la global de `site.ts`. La portada es la presentación del grupo, cuya descripción es una versión de la misión; la 404 no se indexa. Dar a la portada una descripción propia exige un texto nuevo que apruebe el usuario.
 - Descripción de Acerca: decía «developers de América Latina», distinto de la misión aprobada en 008. Se corrige a «developers hispanohablantes» en esta tarea.
 - `robots.txt` es un archivo estático: su línea `Sitemap:` repite el dominio de `site.ts`. Si el dominio cambia, hay que actualizarla a mano.
-- Analítica inerte: el beacon se emite solo con un token configurado en `site.ts`. El token lo entrega el dashboard de Cloudflare; la tarea no se bloquea por ello.
+- Analítica automática de Cloudflare: el sitio no lleva componente ni token. Cloudflare dice que la inyección automática requiere tráfico proxiado por su red y que las métricas de la RUM no cubren subrequests de Workers. Por eso queda pendiente verificar en producción que las visitas se registran; si no, la solución es el fragmento manual, que el dashboard de este sitio no ofrece.
 
 ## Revisión
 
