@@ -67,14 +67,14 @@ Ninguna brecha bloquea la planeación.
 
 ## Plan técnico
 
-Subsistema: la portada (`index.astro`) es el único consumidor de los artículos. Hoy `LatestArticles` recibe una lista plana vacía; la agregación obtiene en build los últimos artículos de cada medio lanzado y los entrega agrupados por medio. El directorio `media.ts` sigue siendo la fuente única de medios. Decisiones transversales: la obtención corre solo en build, sin JavaScript de cliente; solo se aceptan enlaces `https`; ningún fallo de red o de formato detiene el build; las pruebas no usan red. Valores aprobados: 3 artículos por medio, 5 segundos de tiempo límite por feed, lector RSS propio sin dependencia nueva.
+Subsistema: la portada (`index.astro`) es el único consumidor de los artículos. Hoy `LatestArticles` recibe una lista plana vacía; la agregación obtiene en build los últimos artículos de cada medio lanzado y los entrega agrupados por medio. El directorio `media.ts` sigue siendo la fuente única de medios. Decisiones transversales: la obtención corre solo en build, sin JavaScript de cliente; solo se aceptan enlaces `https`; ningún fallo de red o de formato detiene el build; las pruebas no usan red. Valores aprobados: 3 artículos por medio, 5 segundos de tiempo límite por feed. El lector RSS se apoya en `fast-xml-parser` y `fast-xml-validator`, un cambio posterior a la aprobación del plan que se registra en las desviaciones.
 
 - [x] Añadir a cada medio de `media.ts` un campo opcional `feed` con la URL de su RSS; fronteando.dev usa `https://fronteando.dev/rss.xml`.
   - Aporta: añadir un medio a la agregación es añadir su URL, nada más.
   - Contexto: porconsola.dev y laescalera.dev quedan sin `feed` hasta lanzarse; un medio sin `feed` no genera ninguna petición.
 - [x] Crear el lector de RSS 2.0 como función pura: recibe el texto XML y devuelve título, enlace y fecha de cada `item`, con decodificación de entidades y de secciones CDATA.
   - Aporta: se prueba sin red; la forma del XML no sale del módulo.
-  - Contexto: sin dependencia nueva, porque el entorno no tiene npm para instalarla; el subconjunto de RSS 2.0 que usan los medios es acotado.
+  - Contexto: el análisis lo hacen `fast-xml-parser` y `fast-xml-validator`; el subconjunto de RSS 2.0 que usan los medios es acotado.
 - [x] Crear la obtención por medio: descarga con tiempo límite, ordena por fecha descendente, toma los 3 más recientes y descarta los artículos cuyo enlace no sea `https`.
   - Aporta: un feed caído, lento o inválido solo vacía su bloque.
   - Contexto: un error HTTP, un XML inválido o un tiempo agotado devuelven bloque vacío y registran un aviso en el log del build; nunca lanzan.
@@ -116,7 +116,7 @@ Expectativas:
 
 ## Desviaciones del plan
 
-- El lector de RSS usa `fast-xml-parser` y `fast-xml-validator`, en lugar del lector propio con el que se implementó primero. Motivo: el primer intento de no añadir dependencias se apoyó en que el entorno no tenía npm, y npm sí está disponible; el usuario lo indicó y la dependencia es la alternativa recomendada del plan. Decisión: `site/src/data/rss.ts` delega el análisis y la validación en las dos librerías; `fast-xml-validator` se usa porque `XMLValidator` de `fast-xml-parser` está marcado como obsoleto. `htmlEntities` también está marcado como obsoleto upstream y se mantiene, documentado en el propio módulo, porque su reemplazo (`entityDecoder`) es una interfaz de bajo nivel. Las dependencias no tienen vulnerabilidades conocidas en producción (`npm audit --omit=dev`).
+- El lector de RSS usa `fast-xml-parser` y `fast-xml-validator`, en lugar del lector propio con el que se implementó primero. Motivo: el primer intento de no añadir dependencias se apoyó en que el entorno no tenía npm, y npm sí está disponible; el usuario lo indicó y la dependencia es la alternativa recomendada del plan. Decisión: `site/src/data/rss.ts` delega el análisis y la validación en las dos librerías; `fast-xml-validator` se usa porque `XMLValidator` de `fast-xml-parser` está marcado como obsoleto. Las entidades se decodifican con un `entityDecoder` propio de una sola pasada, en lugar de la opción `htmlEntities`, que está marcada como obsoleta. Solo se decodifican las cinco entidades XML y las referencias numéricas: RSS 2.0 es XML, y las entidades HTML con nombre (`&nbsp;`, `&eacute;`) no son válidas en él. Limitación conocida: en un título que mezcla texto y CDATA, el parser recorta los espacios entre ambos. Las dependencias no tienen vulnerabilidades conocidas en producción (`npm audit --omit=dev`).
 - Los artículos sin título, sin enlace o sin fecha válida se omiten. No estaba en el plan: sin fecha no se pueden ordenar ni mostrar, y sin enlace no hay artículo que enlazar.
 - Las fechas se formatean en UTC para que el build sea reproducible con independencia de la zona horaria de la máquina. No estaba en el plan.
 - Se añadió la prueba de que cada medio lanzado tiene su `feed` en `media.test.ts`. No estaba listada en la suite, pero cubre el criterio de añadir un medio solo con su URL.
