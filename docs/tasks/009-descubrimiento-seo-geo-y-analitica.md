@@ -2,7 +2,7 @@
 
 ## Estado
 
-[ ] Pendiente | [~] En progreso | **[r] En revisión** | [x] Completada | [!] Bloqueada
+[ ] Pendiente | [~] En progreso | [r] En revisión | **[x] Completada** | [!] Bloqueada
 
 ## Tipo
 
@@ -137,6 +137,6 @@ Aprobadas por el usuario el 2026-12-09.
 
 ## Revisión
 
-- Subagente: [fecha] — [Aprueba | Solicita cambios]
-- Usuario (ejecución): [fecha] — [Aprueba | Solicita cambios]
+- Subagente (cinco revisiones, 2026-12-09): las cuatro primeras pidieron cambios menores, corregidos en cada ronda; la quinta aprueba sin hallazgos importantes. Sus observaciones de registro están corregidas.
+- Usuario (ejecución): 2026-12-09 — Aprueba
 - Usuario (cierre): [fecha] — [Aprueba | Solicita cambios]
