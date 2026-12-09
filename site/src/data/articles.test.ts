@@ -14,7 +14,7 @@ function medium(name: string, feed?: string): Media {
     name,
     url: `https://${name}`,
     feed,
-    focus: "Foco",
+    focus: "Focus",
     audience: "Public",
     launched: true,
   };

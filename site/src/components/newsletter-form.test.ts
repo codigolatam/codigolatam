@@ -35,7 +35,7 @@ describe("newsletter form", () => {
 
   it("renders the rejected-email error with a non-empty message", async () => {
     const html = await render("https://proveedor.example/subscribe");
-    expect(html).toMatch(/<p[^>]*class="field-error"[^>]*>[^<]+<\/p>/);
+    expect(html).toMatch(/<p[^>]*class="field-error"[^>]*>\s*\S[^<]*<\/p>/);
   });
 
   it("does not reference the hidden error message from the email field", async () => {

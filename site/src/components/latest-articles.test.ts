@@ -11,7 +11,7 @@ const firstMedium: MediaArticles = {
     {
       title: "An article",
       url: "https://uno.dev/articulo",
-      date: new Date("2026-11-19T23:37:30.000Z"),
+      date: new Date("2026-11-19T02:00:00.000Z"),
     },
   ],
 };
@@ -35,8 +35,11 @@ describe("latest articles", () => {
     );
     expect(html).toContain('href="https://uno.dev/articulo"');
     expect(html).toContain(firstMedium.articles[0].title);
-    expect(html).toContain('datetime="2026-11-19T23:37:30.000Z"');
+    expect(html).toContain(
+      `datetime="${firstMedium.articles[0].date.toISOString()}"`,
+    );
     expect(html).toContain('class="medium"');
+    expect(html).not.toContain('class="empty"');
     expect(html).toMatch(
       /<time[^>]*datetime="[^"]+"[^>]*>[^<]*\b19\b[^<]*<\/time>/,
     );

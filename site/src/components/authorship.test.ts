@@ -24,7 +24,7 @@ describe("authorship block", () => {
   it("has its own heading, labelled by the section", async () => {
     const html = await render();
     expect(html).toMatch(
-      /<section[^>]*aria-labelledby="authorship"[^>]*>[\s\S]*?<h2 id="authorship"[^>]*>[^<]+<\/h2>/,
+      /<section[^>]*aria-labelledby="authorship"[^>]*>[\s\S]*?<h2 id="authorship"[^>]*>\s*\S[^<]*<\/h2>/,
     );
   });
 
