@@ -1,8 +1,8 @@
-# Limpieza de pruebas que fijan texto
+# Limpieza de pruebas que fijan texto en español
 
 ## Estado
 
-[ ] Pendiente
+**[ ] Pendiente** | [~] En progreso | [r] En revisión | [x] Completada | [!] Bloqueada
 
 ## Tipo
 
@@ -18,7 +18,9 @@ Retirar o reescribir las pruebas que comparan texto visible en español (avisos,
 
 ## Entrada
 
-- Pruebas anteriores a la lección que fijan texto: `site/src/components/authorship.test.ts`, `latest-articles.test.ts`, `home-page.test.ts`, `newsletter-form.test.ts`, `portfolio.test.ts`, `not-found-page.test.ts`, `site-chrome.test.ts`, y las que se encuentren al revisar la suite completa.
+- Pruebas de interfaz anteriores a la lección que fijan texto en español: `site/src/components/authorship.test.ts`, `latest-articles.test.ts`, `home-page.test.ts`, `newsletter-form.test.ts`, `portfolio.test.ts`, `not-found-page.test.ts`, `site-chrome.test.ts`.
+- Contenido editorial fijado como dato: `site/src/data/site.test.ts` (el nombre del sitio).
+- Pruebas de análisis de feeds y artículos que comparan títulos en español: `site/src/data/rss.test.ts`, `site/src/data/articles.test.ts`. Son entradas de datos, no interfaz: se reescriben para comprobar la decodificación y el orden, no el texto literal, y su cobertura se conserva.
 
 ## Resultado esperado
 
@@ -28,7 +30,7 @@ Retirar o reescribir las pruebas que comparan texto visible en español (avisos,
 ## Criterios de calidad
 
 - `vitest`, `astro check`, `eslint`, `prettier` y `astro build` pasan.
-- Ninguna prueba de la suite compara frases o títulos literales en español.
+- Ninguna prueba de interfaz compara frases o títulos literales en español. Las pruebas de análisis de feeds conservan su cobertura de decodificación y orden.
 - Ningún comportamiento deja de estar cubierto por la retirada.
 
 ## Procedimiento sugerido

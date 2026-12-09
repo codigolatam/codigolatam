@@ -84,7 +84,6 @@ Que el sitio sea encontrable por personas y citable por LLMs: metadatos completo
 
 Aprobado por el usuario el 2026-12-09, con las desviaciones registradas en su sección.
 
-
 - [x] Instalar `@astrojs/sitemap` y registrarlo en `astro.config.ts`, excluyendo la página 404
   - Aporta: `sitemap-index.xml` se genera en el build y cubre las páginas indexables; la 404 no debe indexarse.
   - Contexto: la integración toma `site` de la configuración; no hace falta repetir el dominio.
@@ -118,10 +117,10 @@ Aprobado por el usuario el 2026-12-09, con las desviaciones registradas en su se
   - Acerca incluye BreadcrumbList de dos niveles (I).
 - CU-3 (la analítica no usa cookies ni pesa más que el beacon):
   - Sin token, no se renderiza ningún script de analítica (Z).
-  - Con token, se renderiza el beacon de Cloudflare con ese token y sin cookies (O).
+  - Con token, se renderiza el beacon de Cloudflare con ese token (O). «Sin cookies» no es automatizable: es política del proveedor del beacon; se verifica al revisar la analítica en producción.
 - CU-4 (robots.txt responde):
   - `robots.txt` permite el acceso y apunta a `sitemap-index.xml` (O).
-- Verificación en el build (no en pruebas automáticas): `dist/sitemap-index.xml` incluye `/acerca/` y no incluye `/404`.
+- Verificación en el build (no en pruebas automáticas): `dist/sitemap-0.xml` incluye `/acerca/` y no incluye `/404`.
 
 ## Desviaciones del plan
 
@@ -131,7 +130,7 @@ Aprobadas por el usuario el 2026-12-09.
 - Open Graph sin `og:image`: el sitio no tiene imagen de marca. Se entrega título, descripción, tipo, URL, nombre del sitio e idioma. La imagen se añade cuando exista.
 - Canonical omitido en la 404: el plan y los criterios piden canonical y Open Graph con URL en cada página («Cada página declara canonical» y «Cada página emite las etiquetas Open Graph completas… URL»). La excepción es deliberada: la 404 responde a cualquier ruta y declarar un canonical la indexaría mal. Se omiten también `og:url` y el JSON-LD, por la misma razón. Se implementa con `canonical={false}`; los criterios se cumplen para todas las demás páginas.
 - Locale de Open Graph: `es_LA`, el valor que la lista de Facebook usa para el español de Latinoamérica. `es_419` es un código de región de la ONU y no figura en esa lista.
-- Descripción de portada y 404: la portada y la 404 no declaran descripción propia y usan la global de `site.ts`. La portada es la presentación del grupo, cuya descripción coincide con la misión; la 404 no se indexa. Dar a la portada una descripción propia exige un texto nuevo que apruebe el usuario.
+- Descripción de portada y 404: la portada y la 404 no declaran descripción propia y usan la global de `site.ts`. La portada es la presentación del grupo, cuya descripción es una versión de la misión; la 404 no se indexa. Dar a la portada una descripción propia exige un texto nuevo que apruebe el usuario.
 - Descripción de Acerca: decía «developers de América Latina», distinto de la misión aprobada en 008. Se corrige a «developers hispanohablantes» en esta tarea.
 - `robots.txt` es un archivo estático: su línea `Sitemap:` repite el dominio de `site.ts`. Si el dominio cambia, hay que actualizarla a mano.
 - Analítica inerte: el beacon se emite solo con un token configurado en `site.ts`. El token lo entrega el dashboard de Cloudflare; la tarea no se bloquea por ello.
