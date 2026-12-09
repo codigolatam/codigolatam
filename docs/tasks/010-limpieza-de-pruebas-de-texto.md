@@ -45,11 +45,14 @@ Retirar o reescribir las pruebas que comparan texto visible en español (avisos,
 
 ## Desviaciones del plan
 
-- Pruebas de interfaz: cada aserción de texto se reemplazó por un gancho estructural del componente (`class="empty"`, `class="medium"`, `class="field-error"`, `id="latest-articles"`), sin tocar los componentes.
-- Retirada: la prueba que fijaba la frase de autoría sobre el grupo y el enunciado de que cada medio publica sus artículos. Era copy, no comportamiento; la comprobación del nombre del grupo en el bloque se conserva.
-- Pruebas de análisis de feeds: los títulos en español de las entradas se cambiaron por palabras neutras; la prueba de decodificación de entidades y de orden conserva su cobertura.
-- Conservadas, por ser funcionalidad: `articles.test.ts` (decodificación de UTF-16 y de caracteres no ASCII, donde la «ñ» es el caso probado) y la aserción de la portada sobre el título del artículo de prueba del feed (dato de fixture, no copy).
-- Renombrada: la prueba del dominio canónico (ya no es «apex», sino el host `www`).
+- Gancho estructural: `LatestArticles.astro` no tenía marca para su estado vacío. Se añade `class="empty"` al párrafo, igual que `Portfolio.astro`, para que las pruebas de ese estado comprueben algo. Ningún otro componente cambia.
+- Ganchos usados en pruebas: `class="empty"`, `class="medium"`, `class="field-error"` e `id="latest-articles"`.
+- Retirada: la prueba de la frase sobre el grupo y de que cada medio publica sus artículos. Era copy, no comportamiento. El nombre del grupo se comprueba dentro de la sección de autoría.
+- Títulos de prueba: los títulos en español de los feeds de prueba (`rss.test.ts`, `articles.test.ts`) y del fixture de la portada y de los datos estructurados pasan a palabras neutras en inglés. Las pruebas de decodificación de entidades, CDATA y orden conservan su cobertura.
+- Conservadas por ser funcionalidad: `articles.test.ts`, donde «Niño» y «Niño y café» son la sonda de decodificación (un BOM UTF-8 que declara UTF-16, y un Latin-1 declarado). Las demás cadenas en español de esas pruebas son entradas, no aserciones de copy.
+- `inLanguage` se comprueba con un patrón de código de idioma, no con el valor fijo.
+- Fecha visible: se comprueba que el elemento `<time>` tiene texto, no el texto concreto del formato.
+- Renombrada: la prueba del dominio canónico (ahora el host `www`).
 
 ## Revisión
 
