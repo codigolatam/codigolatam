@@ -207,16 +207,57 @@ describe("rss reader", () => {
   });
 
   it("reads a date without zone as GMT, whatever the machine time zone", () => {
+    // Node applies a changed TZ at run time, so the test sets zones that are
+    // not UTC: a parse in local time would then differ from GMT.
+    const previous = process.env.TZ;
+    try {
+      for (const zone of ["Asia/Tokyo", "America/Mexico_City", "UTC"]) {
+        process.env.TZ = zone;
+        const items = parseRss(
+          feed(
+            item({
+              title: "Sin zona",
+              link: "https://e.dev/sin-zona",
+              pubDate: "Wed, 18 Nov 2026 10:00:00",
+            }),
+          ),
+        );
+        expect(items[0].date.toISOString(), zone).toBe(
+          "2026-11-18T10:00:00.000Z",
+        );
+      }
+    } finally {
+      if (previous === undefined) {
+        delete process.env.TZ;
+      } else {
+        process.env.TZ = previous;
+      }
+    }
+  });
+
+  it("reads a two-digit year by the RFC 2822 window", () => {
     const items = parseRss(
       feed(
         item({
-          title: "Sin zona",
-          link: "https://e.dev/sin-zona",
-          pubDate: "Wed, 18 Nov 2026 10:00:00",
-        }),
+          title: "Año 27",
+          link: "https://e.dev/27",
+          pubDate: "Mon, 29 Feb 27 10:00:00 GMT",
+        }) +
+          item({
+            title: "Año 28",
+            link: "https://e.dev/28",
+            pubDate: "Tue, 29 Feb 28 10:00:00 GMT",
+          }) +
+          item({
+            title: "Año 99",
+            link: "https://e.dev/99",
+            pubDate: "Mon, 15 Nov 99 10:00:00 GMT",
+          }),
       ),
     );
-    expect(items[0].date.toISOString()).toBe("2026-11-18T10:00:00.000Z");
+    expect(items.map((entry) => entry.title)).toEqual(["Año 28", "Año 99"]);
+    expect(items[0].date.getUTCFullYear()).toBe(2028);
+    expect(items[1].date.getUTCFullYear()).toBe(1999);
   });
 
   it("keeps an entity that is not a valid code point as written", () => {

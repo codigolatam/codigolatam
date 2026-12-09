@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import type { MediaArticles } from "../data/articles";
 import LatestArticles from "./LatestArticles.astro";
 
-const uno: MediaArticles = {
+const firstMedium: MediaArticles = {
   name: "uno.dev",
   url: "https://uno.dev",
   articles: [
@@ -27,7 +27,7 @@ describe("latest articles", () => {
   it("shows each medium with its articles, their links and dates", async () => {
     const container = await AstroContainer.create();
     const html = await container.renderToString(LatestArticles, {
-      props: { blocks: [uno] },
+      props: { blocks: [firstMedium] },
     });
     expect(html).toMatch(
       /<h3[^>]*>\s*<a href="https:\/\/uno\.dev"[^>]*>uno\.dev<\/a>\s*<\/h3>/,
@@ -45,7 +45,7 @@ describe("latest articles", () => {
       props: {
         blocks: [
           { name: "vacio.dev", url: "https://vacio.dev", articles: [] },
-          uno,
+          firstMedium,
         ],
       },
     });
@@ -66,13 +66,13 @@ describe("latest articles", () => {
 
   it("keeps the media in the order they are given", async () => {
     const container = await AstroContainer.create();
-    const dos: MediaArticles = {
-      ...uno,
+    const secondMedium: MediaArticles = {
+      ...firstMedium,
       name: "dos.dev",
       url: "https://dos.dev",
     };
     const html = await container.renderToString(LatestArticles, {
-      props: { blocks: [uno, dos] },
+      props: { blocks: [firstMedium, secondMedium] },
     });
     expect(html.indexOf("uno.dev")).toBeLessThan(html.indexOf("dos.dev"));
   });

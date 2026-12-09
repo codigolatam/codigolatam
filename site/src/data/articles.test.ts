@@ -167,6 +167,40 @@ describe("latest articles per medium", () => {
     );
   });
 
+  it("stops reading a streamed feed once it passes the size limit", async () => {
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    // A body of 100 chunks of 100 KB is 10 MB. A reader that loads the whole
+    // body would pull all 100; one that stops at the limit pulls about 11.
+    let pulled = 0;
+    const stream = new ReadableStream<Uint8Array>({
+      pull(controller) {
+        pulled += 1;
+        if (pulled > 100) {
+          controller.close();
+          return;
+        }
+        controller.enqueue(new Uint8Array(100_000));
+      },
+    });
+    const [block] = await fetchMediaArticles(
+      [medium("gigante.dev", "https://gigante.dev/rss.xml")],
+      async () => new Response(stream),
+    );
+    expect(block.articles).toEqual([]);
+    expect(pulled).toBeLessThan(20);
+  });
+
+  it("accepts spaces around the equals sign of the encoding declaration", async () => {
+    const xml =
+      '<?xml version="1.0" encoding = "ISO-8859-1"?><rss version="2.0"><channel><item><title>Niño</title><link>https://uno.dev/espacios</link><pubDate>Wed, 18 Nov 2026 10:00:00 GMT</pubDate></item></channel></rss>';
+    const bytes = Uint8Array.from(xml, (char) => char.charCodeAt(0));
+    const [block] = await fetchMediaArticles(
+      [medium("uno.dev", "https://uno.dev/rss.xml")],
+      async () => new Response(bytes),
+    );
+    expect(block.articles.map((article) => article.title)).toEqual(["Niño"]);
+  });
+
   it("refuses a feed whose declared length is over the limit", async () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     const [block] = await fetchMediaArticles(

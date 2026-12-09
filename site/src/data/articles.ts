@@ -69,7 +69,7 @@ async function readBody(response: Response): Promise<Uint8Array> {
 function decodeFeed(bytes: Uint8Array): string {
   const head = new TextDecoder("latin1").decode(bytes.subarray(0, 200));
   const label =
-    head.match(/^<\?xml[^>]*encoding=["']([^"']+)["']/i)?.[1] ?? "utf-8";
+    head.match(/^<\?xml[^>]*encoding\s*=\s*["']([^"']+)["']/i)?.[1] ?? "utf-8";
   return new TextDecoder(label).decode(bytes);
 }
 

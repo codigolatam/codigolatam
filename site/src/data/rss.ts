@@ -98,7 +98,16 @@ const MONTHS = [
   "nov",
   "dec",
 ];
-const RFC822_DAY = /\b(\d{1,2})\s+([A-Za-z]{3})\s+(\d{4})\b/;
+const RFC822_DAY = /\b(\d{1,2})\s+([A-Za-z]{3})\s+(\d{4}|\d{2})\b/;
+
+// RFC 2822 reads a two-digit year as 2000–2049 below 50 and 1950–1999 above.
+function fullYear(digits: string): number {
+  const year = Number(digits);
+  if (digits.length === 4) {
+    return year;
+  }
+  return year < 50 ? 2000 + year : 1900 + year;
+}
 
 // `Date` rolls an impossible day over into the next month (31 Feb becomes
 // 3 Mar), so the day is checked against the calendar before it is trusted.
@@ -109,7 +118,7 @@ function dayExists(value: string): boolean {
   }
   const day = Number(match[1]);
   const month = MONTHS.indexOf(match[2].toLowerCase());
-  const year = Number(match[3]);
+  const year = fullYear(match[3]);
   if (month < 0) {
     return false;
   }
