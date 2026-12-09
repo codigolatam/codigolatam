@@ -58,6 +58,7 @@ Los valores de esta tabla son tokens de `tokens.css`: tamaños `--font-size-*`, 
 - Medida de columna de lectura: `--measure` (68ch). Razón: una línea de más de 68 caracteres pierde el seguimiento al volver al inicio.
 - Regla de acento: filete de `--accent-rule-width` (2px) por `--accent-rule-length` (48px) en `--color-accent-graphic`, encima del titular. Es el único motivo gráfico de la portada y no lleva texto. Razón: un trazo corto de color de marca marca el inicio sin competir con el texto.
 - Índice numerado: los medios del portafolio llevan número de dos cifras en `--font-mono`, con `--color-text-muted`, en una columna de `--space-12`, separados por un filete de `--color-border`. El nombre del medio es un enlace en `--font-weight-title` al tamaño de cuerpo. Razón: el número ordena sin tarjetas, y el enlace es el elemento principal sin competir con los títulos de sección.
+- Últimos artículos: un bloque por medio con su nombre como enlace a su dominio, en `--font-size-body` y `--font-weight-title`, y debajo sus artículos, cada uno con su enlace y su fecha en `--font-mono` y `--color-text-muted`. Los medios sin artículos no aparecen. Razón: el nombre del medio ancla el bloque con el mismo peso que el portafolio, y la fecha en mono ordena la lista como el índice de medios.
 - Grosor de borde: `--border-width` (1px). Radio único: `--radius` (2px). Razón: las esquinas casi rectas son la forma de un documento, no de una aplicación.
 - Sin sombras. Razón: la elevación se expresa con `--color-surface` y bordes, lo que mantiene el contraste en ambos temas.
 
