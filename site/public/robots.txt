@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://codigolatam.media/sitemap-index.xml
+Sitemap: https://www.codigolatam.media/sitemap-index.xml

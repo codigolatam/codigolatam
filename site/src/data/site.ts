@@ -1,6 +1,6 @@
 export const site = {
   name: "Código LATAM",
-  url: "https://codigolatam.media",
+  url: "https://www.codigolatam.media",
   description:
     "Grupo de medios técnicos en español: educación y comunidad para developers hispanohablantes.",
   mission:

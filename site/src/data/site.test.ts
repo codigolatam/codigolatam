@@ -10,7 +10,7 @@ describe("site data", () => {
   });
 
   it("declares the domain apex as canonical url", () => {
-    expect(site.url).toBe("https://codigolatam.media");
+    expect(site.url).toBe("https://www.codigolatam.media");
   });
 
   it("keeps the description within metadata limits", () => {
