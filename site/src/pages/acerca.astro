@@ -1,0 +1,23 @@
+---
+import Authorship from "../components/Authorship.astro";
+import Base from "../layouts/Base.astro";
+import { site } from "../data/site";
+---
+
+<Base
+  title="Acerca"
+  description="Qué es Código LATAM, para qué existe y quién lo firma: el grupo de medios técnicos en español para developers de América Latina."
+>
+  <h1>Acerca de Código LATAM</h1>
+  <section aria-labelledby="what-it-is">
+    <h2 id="what-it-is">Qué es Código LATAM</h2>
+    <p>{site.mission}</p>
+    <p>
+      Los medios del grupo buscan explicar cómo funcionan las cosas por dentro:
+      sus mecanismos, las decisiones que hay detrás, sus costos y sus límites.
+      La documentación dice qué hace una herramienta y los tutoriales dicen qué
+      pasos seguir; aquí buscamos el porqué.
+    </p>
+  </section>
+  <Authorship />
+</Base>

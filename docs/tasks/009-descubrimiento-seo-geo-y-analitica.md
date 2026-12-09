@@ -15,6 +15,7 @@ Que el sitio sea encontrable por personas y citable por LLMs: metadatos completo
 ## Dependencias
 
 - `docs/tasks/006-portada.md` y `docs/tasks/008-pagina-acerca.md` — las páginas que los metadatos cubren.
+  - La tarea 008 ya emite `<meta name="author">` en todas las páginas desde `Base.astro`, y la descripción propia de cada página. Esta tarea no debe duplicarlos: completa el resto de metadatos.
 
 ## Entrada
 

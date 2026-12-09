@@ -6,6 +6,13 @@ import { site } from "../data/site";
   <a class="brand" href="/">
     {site.name}
   </a>
+  <nav aria-label="Principal">
+    <ul>
+      <li>
+        <a href="/acerca">Acerca</a>
+      </li>
+    </ul>
+  </nav>
   <button type="button" id="theme-toggle">
     Cambiar tema
   </button>
@@ -13,6 +20,7 @@ import { site } from "../data/site";
 
 <style>
   #theme-toggle {
+    margin-left: auto;
     min-height: var(--target-min);
     padding: var(--space-2) var(--space-3);
     font: inherit;

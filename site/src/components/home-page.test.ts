@@ -37,7 +37,7 @@ describe("home page", () => {
     expect(text).not.toBe(site.name);
   });
 
-  it("shows the holding mission inside the page content", async () => {
+  it("shows the mission inside the page content", async () => {
     const html = await renderHome();
     expect(mainContent(html)).toContain(site.mission);
   });
@@ -61,6 +61,13 @@ describe("home page", () => {
     expect(mainContent(html)).toContain("Artículo de prueba");
     expect(mainContent(html)).toContain(
       'href="https://www.fronteando.dev/articulos/prueba/"',
+    );
+  });
+
+  it("links the about page from its header", async () => {
+    const html = await renderHome();
+    expect(html).toMatch(
+      /<header[\s\S]*?<nav[\s\S]*?href="\/acerca"[\s\S]*?<\/nav>[\s\S]*?<\/header>/,
     );
   });
 

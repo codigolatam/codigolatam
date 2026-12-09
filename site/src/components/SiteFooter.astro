@@ -1,5 +1,5 @@
 ---
-import { ecosystem, site } from "../data/site";
+import { site } from "../data/site";
 import { directory } from "../data/media";
 
 const items = directory();
@@ -17,7 +17,4 @@ const items = directory();
       ))}
     </ul>
   </nav>
-  <p class="ecosystem">
-    Parte del ecosistema <a href={ecosystem.url}>{ecosystem.name}</a>.
-  </p>
 </footer>
