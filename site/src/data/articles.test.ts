@@ -15,7 +15,7 @@ function medium(name: string, feed?: string): Media {
     url: `https://${name}`,
     feed,
     focus: "Foco",
-    audience: "Público",
+    audience: "Public",
     launched: true,
   };
 }
@@ -29,7 +29,7 @@ function rss(...links: string[]): string {
         ).toUTCString()}</pubDate></item>`,
     )
     .join("");
-  return `<rss version="2.0"><channel><title>Canal</title>${items}</channel></rss>`;
+  return `<rss version="2.0"><channel><title>Channel</title>${items}</channel></rss>`;
 }
 
 function fetcherFrom(
@@ -77,7 +77,7 @@ describe("latest articles per medium", () => {
     const xml = `<rss version="2.0"><channel>
       <item><title>Old</title><link>https://uno.dev/viejo</link><pubDate>Mon, 16 Nov 2026 10:00:00 GMT</pubDate></item>
       <item><title>New</title><link>https://uno.dev/nuevo</link><pubDate>Wed, 18 Nov 2026 10:00:00 GMT</pubDate></item>
-      <item><title>Antiguo</title><link>https://uno.dev/antiguo</link><pubDate>Sun, 15 Nov 2026 10:00:00 GMT</pubDate></item>
+      <item><title>Oldest</title><link>https://uno.dev/antiguo</link><pubDate>Sun, 15 Nov 2026 10:00:00 GMT</pubDate></item>
       <item><title>Mid</title><link>https://uno.dev/medio</link><pubDate>Tue, 17 Nov 2026 10:00:00 GMT</pubDate></item>
     </channel></rss>`;
     const [block] = await fetchMediaArticles(

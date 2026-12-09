@@ -35,7 +35,7 @@ describe("organization schema", () => {
 });
 
 describe("website schema", () => {
-  it("declares the site in Spanish", () => {
+  it("declares a language code for the site", () => {
     const data = websiteSchema();
     expect(data["@type"]).toBe("WebSite");
     expect(data.name).toBe(site.name);

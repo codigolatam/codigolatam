@@ -9,7 +9,7 @@ const firstMedium: MediaArticles = {
   url: "https://uno.dev",
   articles: [
     {
-      title: "Un artículo",
+      title: "An article",
       url: "https://uno.dev/articulo",
       date: new Date("2026-11-19T23:37:30.000Z"),
     },
@@ -38,7 +38,7 @@ describe("latest articles", () => {
     expect(html).toContain('datetime="2026-11-19T23:37:30.000Z"');
     expect(html).toContain('class="medium"');
     expect(html).toMatch(
-      /<time[^>]*datetime="[^"]+"[^>]*>\s*\S[\s\S]*?<\/time>/,
+      /<time[^>]*datetime="[^"]+"[^>]*>[^<]*\b19\b[^<]*<\/time>/,
     );
   });
 

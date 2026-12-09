@@ -15,7 +15,7 @@ async function render(props: { title?: string; description?: string } = {}) {
 
 describe("base layout metadata", () => {
   it("uses the site description when the page gives none", async () => {
-    const html = await render({ title: "Prueba" });
+    const html = await render({ title: "Sample" });
     expect(html).toContain(
       `<meta name="description" content="${site.description}">`,
     );
@@ -23,19 +23,19 @@ describe("base layout metadata", () => {
 
   it("uses the page description when one is given", async () => {
     const html = await render({
-      title: "Prueba",
-      description: "Descripción propia",
+      title: "Sample",
+      description: "Own description",
     });
     expect(html).toContain(
-      '<meta name="description" content="Descripción propia">',
+      '<meta name="description" content="Own description">',
     );
     expect(html).not.toContain(site.description);
   });
 
   it("puts the page title and the site name in the document title", async () => {
-    const html = await render({ title: "Prueba" });
+    const html = await render({ title: "Sample" });
     const title = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? "";
-    expect(title).toContain("Prueba");
+    expect(title).toContain("Sample");
     expect(title).toContain(site.name);
   });
 
@@ -63,16 +63,16 @@ describe("base layout discovery metadata", () => {
   }
 
   it("declares the canonical URL of the page", async () => {
-    const html = await renderAt("/acerca/", { title: "Prueba" });
+    const html = await renderAt("/acerca/", { title: "Sample" });
     expect(html).toContain(`<link rel="canonical" href="${site.url}/acerca/">`);
   });
 
   it("emits the Open Graph tags of the page", async () => {
-    const html = await renderAt("/acerca/", { title: "Prueba" });
+    const html = await renderAt("/acerca/", { title: "Sample" });
     expect(html).toContain('<meta property="og:type" content="website">');
     expect(html).toContain('property="og:locale"');
     expect(html).toMatch(
-      /<meta property="og:title" content="[^"]*Prueba[^"]*">/,
+      /<meta property="og:title" content="[^"]*Sample[^"]*">/,
     );
     expect(html).toContain(site.name);
     expect(html).toContain(
@@ -89,7 +89,7 @@ describe("base layout discovery metadata", () => {
   });
 
   it("emits the Open Graph description of the page", async () => {
-    const html = await renderAt("/acerca/", { title: "Prueba" });
+    const html = await renderAt("/acerca/", { title: "Sample" });
     expect(html).toContain(
       `<meta property="og:description" content="${site.description}">`,
     );

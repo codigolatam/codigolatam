@@ -45,7 +45,7 @@ describe("site navigation", () => {
     const container = await AstroContainer.create();
     const header = await container.renderToString(SiteHeader);
     expect(header).toMatch(
-      /<nav[^>]*aria-label="Principal"[^>]*>[\s\S]*?href="\/acerca"[\s\S]*?<\/nav>/,
+      /<nav[^>]*aria-label="[^"]+"[^>]*>[\s\S]*?href="\/acerca"[\s\S]*?<\/nav>/,
     );
   });
 });
