@@ -2,7 +2,7 @@
 
 ## Estado
 
-[r] En revisión
+[x] Completada
 
 ## Tipo
 
@@ -136,5 +136,5 @@ Expectativas:
 - Subagente: 2026-12-09 — Solicita cambios (revisión adversarial de la rama. Atendidos: prototipos en entidades, espacios de CDATA en contenido mixto, fechas sin zona, orden con elementos desordenados, expectativa de entidades HTML y nombre del medio como texto del `h3`. Resueltos tras la decisión del usuario: codificación ISO-8859-1 desde la declaración XML, tope de 1 MB por feed, `&` sin escapar rechazado como XML mal formado y fechas inexistentes descartadas)
 - Subagente (segunda revisión, rama tras la primera corrección): 2026-12-09 — Solicita cambios (importantes: títulos numéricos descartados y tipografía del nombre de medio sin tokens; menores: canal vacío, zonas CET/CEST, BOM, clase en español y huecos de prueba). Atendidos en esta ronda: `parseTagValue: false`, canal vacío leído como lista vacía, zonas CET y CEST, tipografía con `--font-size-body` y `--font-weight-title`, clase `medium`, prueba de que el tiempo límite llega a `AbortSignal.timeout`, aviso comprobado por motivo. El BOM no se reprodujo como defecto: sin él, el valor por defecto ya es UTF-8, y la prueba se mantiene como guardia de comportamiento.
 - Subagente (tercera revisión, rama tras la segunda corrección): 2026-12-09 — Solicita cambios (importante: la prueba del tope de 1 MB no comprobaba la lectura en flujo; menores: espacios alrededor de `=` en la declaración XML, año de dos cifras sin calendario, criterio de medios que pedía solo la URL, prueba de zona horaria que no protegía en UTC, identificadores en español). Atendidos: prueba de flujo con 100 fragmentos, `encoding\s*=\s*`, año de dos cifras por la ventana RFC 2822, zona horaria fijada en la prueba, identificadores en inglés, criterio y expectativa de la suite reformulados. Sin cambio de código: la fecha se muestra en UTC, decisión documentada, y las entidades HTML con nombre se muestran literales, también documentado.
-- Usuario (ejecución): [fecha] — [Aprueba | Solicita cambios]
+- Usuario (ejecución): 2026-12-09 — Aprueba
 - Usuario (cierre): [fecha] — [Aprueba | Solicita cambios]
