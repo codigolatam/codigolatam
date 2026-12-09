@@ -2,7 +2,7 @@
 
 ## Estado
 
-[ ] Pendiente | **[~] En progreso** | [r] En revisión | [x] Completada | [!] Bloqueada
+[ ] Pendiente | [~] En progreso | [r] En revisión | **[x] Completada** | [!] Bloqueada
 
 ## Tipo
 
@@ -59,6 +59,6 @@ Retirar o reescribir las pruebas que comparan texto visible en español (avisos,
 
 ## Revisión
 
-- Subagente: [fecha] — [Aprueba | Solicita cambios]
-- Usuario (ejecución): [fecha] — [Aprueba | Solicita cambios]
+- Subagente: 2026-12-09 — Solicita cambios (cinco rondas; cada una corregida y repetida; la última solo de registro y nombres, corregida en el último commit de la rama)
+- Usuario (ejecución): 2026-12-09 — Aprueba
 - Usuario (cierre): [fecha] — [Aprueba | Solicita cambios]
