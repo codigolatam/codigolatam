@@ -17,7 +17,7 @@ const firstMedium: MediaArticles = {
 };
 
 describe("latest articles", () => {
-  it("shows no medium block while no feed is aggregated", async () => {
+  it("shows the empty state, with no medium block, while no feed is aggregated", async () => {
     const container = await AstroContainer.create();
     const html = await container.renderToString(LatestArticles);
     expect(html).toContain('id="latest-articles"');

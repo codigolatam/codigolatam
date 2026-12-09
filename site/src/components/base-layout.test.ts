@@ -9,7 +9,7 @@ async function render(props: { title?: string; description?: string } = {}) {
   const container = await AstroContainer.create();
   return container.renderToString(Base, {
     props,
-    slots: { default: "<p>contenido</p>" },
+    slots: { default: "<p>content</p>" },
   });
 }
 
@@ -58,7 +58,7 @@ describe("base layout discovery metadata", () => {
     return container.renderToString(Base, {
       props,
       request: new Request(absoluteUrl(path)),
-      slots: { default: "<p>contenido</p>" },
+      slots: { default: "<p>content</p>" },
     });
   }
 
