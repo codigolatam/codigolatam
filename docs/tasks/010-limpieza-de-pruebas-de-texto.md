@@ -2,7 +2,7 @@
 
 ## Estado
 
-**[ ] Pendiente** | [~] En progreso | [r] En revisión | [x] Completada | [!] Bloqueada
+[ ] Pendiente | **[~] En progreso** | [r] En revisión | [x] Completada | [!] Bloqueada
 
 ## Tipo
 
@@ -42,6 +42,14 @@ Retirar o reescribir las pruebas que comparan texto visible en español (avisos,
 ## Notas
 
 - Decisión pendiente del usuario: si una prueba de estado vacío debe seguir comprobando el mensaje visible. Por defecto, no.
+
+## Desviaciones del plan
+
+- Pruebas de interfaz: cada aserción de texto se reemplazó por un gancho estructural del componente (`class="empty"`, `class="medium"`, `class="field-error"`, `id="latest-articles"`), sin tocar los componentes.
+- Retirada: la prueba que fijaba la frase de autoría sobre el grupo y el enunciado de que cada medio publica sus artículos. Era copy, no comportamiento; la comprobación del nombre del grupo en el bloque se conserva.
+- Pruebas de análisis de feeds: los títulos en español de las entradas se cambiaron por palabras neutras; la prueba de decodificación de entidades y de orden conserva su cobertura.
+- Conservadas, por ser funcionalidad: `articles.test.ts` (decodificación de UTF-16 y de caracteres no ASCII, donde la «ñ» es el caso probado) y la aserción de la portada sobre el título del artículo de prueba del feed (dato de fixture, no copy).
+- Renombrada: la prueba del dominio canónico (ya no es «apex», sino el host `www`).
 
 ## Revisión
 
