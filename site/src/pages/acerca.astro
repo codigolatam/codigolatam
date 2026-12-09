@@ -2,11 +2,18 @@
 import Authorship from "../components/Authorship.astro";
 import Base from "../layouts/Base.astro";
 import { site } from "../data/site";
+import { breadcrumbSchema } from "../data/seo";
 ---
 
 <Base
   title="Acerca"
-  description="Qué es Código LATAM, para qué existe y quién lo firma: el grupo de medios técnicos en español para developers de América Latina."
+  description="Qué es Código LATAM, para qué existe y quién lo firma: el grupo de medios técnicos en español para developers hispanohablantes."
+  structuredData={[
+    breadcrumbSchema([
+      { name: "Inicio", path: "/" },
+      { name: "Acerca", path: "/acerca/" },
+    ]),
+  ]}
 >
   <h1>Acerca de Código LATAM</h1>
   <section aria-labelledby="what-it-is">
