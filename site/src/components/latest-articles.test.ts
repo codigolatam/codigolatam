@@ -29,8 +29,9 @@ describe("latest articles", () => {
     const html = await container.renderToString(LatestArticles, {
       props: { blocks: [uno] },
     });
-    expect(html).toContain('href="https://uno.dev"');
-    expect(html).toContain("uno.dev");
+    expect(html).toMatch(
+      /<h3[^>]*>\s*<a href="https:\/\/uno\.dev"[^>]*>uno\.dev<\/a>\s*<\/h3>/,
+    );
     expect(html).toContain('href="https://uno.dev/articulo"');
     expect(html).toContain("Un artículo");
     expect(html).toContain('datetime="2026-11-19T23:37:30.000Z"');

@@ -103,6 +103,45 @@ describe("rss reader", () => {
     expect(items[0].title).toBe("Nulo &#0; sustituto &#xD800; y 😀");
   });
 
+  it("keeps names inherited from Object.prototype as written", () => {
+    const items = parseRss(
+      feed(
+        item({
+          title: "Uso &constructor; y &toString; aquí",
+          link: "https://e.dev/heredadas",
+          pubDate: "Wed, 18 Nov 2026 10:00:00 GMT",
+        }),
+      ),
+    );
+    expect(items[0].title).toBe("Uso &constructor; y &toString; aquí");
+  });
+
+  it("keeps the spaces around a CDATA section in mixed content", () => {
+    const items = parseRss(
+      feed(
+        item({
+          title: "Hola <![CDATA[mundo]]> fin",
+          link: "https://e.dev/mixto",
+          pubDate: "Wed, 18 Nov 2026 10:00:00 GMT",
+        }),
+      ),
+    );
+    expect(items[0].title).toBe("Hola mundo fin");
+  });
+
+  it("reads a date without zone as GMT, whatever the machine time zone", () => {
+    const items = parseRss(
+      feed(
+        item({
+          title: "Sin zona",
+          link: "https://e.dev/sin-zona",
+          pubDate: "Wed, 18 Nov 2026 10:00:00",
+        }),
+      ),
+    );
+    expect(items[0].date.toISOString()).toBe("2026-11-18T10:00:00.000Z");
+  });
+
   it("keeps an entity that is not a valid code point as written", () => {
     const items = parseRss(
       feed(

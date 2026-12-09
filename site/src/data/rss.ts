@@ -39,7 +39,10 @@ function decodeEntity(entity: string, body: string): string {
     const code = Number.parseInt(body.slice(hex ? 2 : 1), hex ? 16 : 10);
     return isXmlChar(code) ? String.fromCodePoint(code) : entity;
   }
-  return XML_NAMED_ENTITIES[body] ?? entity;
+  // Own properties only: `&constructor;` must not reach Object.prototype.
+  return Object.hasOwn(XML_NAMED_ENTITIES, body)
+    ? XML_NAMED_ENTITIES[body]
+    : entity;
 }
 
 // Plugged into the parser so that CDATA sections, which the parser does not
@@ -56,12 +59,14 @@ const entityDecoder: EntityDecoderOptions = {
     ),
 };
 
-// Items are always arrays, even when a channel has a single one.
+// Items are always arrays, even when a channel has a single one. Values are
+// not trimmed by the parser: it would drop the spaces around a CDATA section
+// in mixed content, and `readText` trims each field instead.
 const parser = new XMLParser({
   ignoreAttributes: true,
   isArray: (name) => name === "item",
   entityDecoder,
-  trimValues: true,
+  trimValues: false,
 });
 
 function readText(value: unknown): string | undefined {
@@ -72,11 +77,16 @@ function readText(value: unknown): string | undefined {
   return text === "" ? undefined : text;
 }
 
+// RSS dates are RFC 822 and carry a zone; one without it is read as GMT, so
+// the result does not depend on the time zone of the machine running the build.
+const ZONE_SUFFIX =
+  /(?:[+-]\d{2}:?\d{2}|\b(?:GMT|UTC|UT|Z|[ECMP][SD]T)\b)\s*$/i;
+
 function parseDate(value: string | undefined): Date | undefined {
   if (value === undefined) {
     return undefined;
   }
-  const date = new Date(value);
+  const date = new Date(ZONE_SUFFIX.test(value) ? value : `${value} GMT`);
   return Number.isNaN(date.getTime()) ? undefined : date;
 }
 

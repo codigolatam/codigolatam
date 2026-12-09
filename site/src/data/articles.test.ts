@@ -1,6 +1,11 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { fetchMediaArticles, type Fetcher } from "./articles";
+import {
+  ARTICLES_PER_MEDIUM,
+  FEED_TIMEOUT_MS,
+  fetchMediaArticles,
+  type Fetcher,
+} from "./articles";
 import { directory, type Media } from "./media";
 
 function medium(name: string, feed?: string): Media {
@@ -65,6 +70,29 @@ describe("latest articles per medium", () => {
       "https://uno.dev/b",
       "https://uno.dev/c",
     ]);
+  });
+
+  it("sorts by date when the feed lists its items out of order", async () => {
+    const xml = `<rss version="2.0"><channel>
+      <item><title>Viejo</title><link>https://uno.dev/viejo</link><pubDate>Mon, 16 Nov 2026 10:00:00 GMT</pubDate></item>
+      <item><title>Nuevo</title><link>https://uno.dev/nuevo</link><pubDate>Wed, 18 Nov 2026 10:00:00 GMT</pubDate></item>
+      <item><title>Antiguo</title><link>https://uno.dev/antiguo</link><pubDate>Sun, 15 Nov 2026 10:00:00 GMT</pubDate></item>
+      <item><title>Medio</title><link>https://uno.dev/medio</link><pubDate>Tue, 17 Nov 2026 10:00:00 GMT</pubDate></item>
+    </channel></rss>`;
+    const [block] = await fetchMediaArticles(
+      [medium("uno.dev", "https://uno.dev/rss.xml")],
+      async () => new Response(xml),
+    );
+    expect(block.articles.map((article) => article.title)).toEqual([
+      "Nuevo",
+      "Medio",
+      "Viejo",
+    ]);
+  });
+
+  it("uses the documented limits", () => {
+    expect(ARTICLES_PER_MEDIUM).toBe(3);
+    expect(FEED_TIMEOUT_MS).toBe(5000);
   });
 
   it("discards articles whose link is not https", async () => {
