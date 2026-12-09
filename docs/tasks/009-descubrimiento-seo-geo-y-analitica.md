@@ -125,7 +125,7 @@ Aprobado por el usuario el 2026-12-09, con las desviaciones registradas en su se
 
 Aprobadas por el usuario el 2026-12-09.
 
-- `llms.txt`: fuera de alcance por decisión del usuario, 2026-12-09. El resultado esperado, los criterios y el plan lo daban por hecho; se retiran. `BRIEF.md` 5.2 requisito 6 sigue listándolo: su actualización corresponde al equipo editorial.
+- `llms.txt`: fuera de alcance por decisión del usuario, 2026-12-09. El resultado esperado, los criterios y el plan lo daban por hecho; se retiran. `BRIEF.md` 5.2 requisito 6 se actualiza en esta tarea, 2026-12-09, para que el brief y el alcance coincidan.
 - Open Graph sin `og:image`: el sitio no tiene imagen de marca. Se entrega título, descripción, tipo, URL, nombre del sitio e idioma. La imagen se añade cuando exista.
 - Canonical omitido en la 404: el plan y los criterios piden canonical y Open Graph con URL en cada página («Cada página declara canonical» y «Cada página emite las etiquetas Open Graph completas… URL»). La excepción es deliberada: la 404 responde a cualquier ruta y declarar un canonical la indexaría mal. Se omiten también `og:url` y el JSON-LD, por la misma razón. Se implementa con `canonical={false}`; los criterios se cumplen para todas las demás páginas.
 - Locale de Open Graph: `es_LA`, el valor que la lista de Facebook usa para el español de Latinoamérica. `es_419` es un código de región de la ONU y no figura en esa lista.

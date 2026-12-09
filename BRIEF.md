@@ -182,7 +182,7 @@ que pagar SaaS cuando sea posible.
    sitio no duplica contenido).
 6. **SEO/GEO:** datos estructurados (Organization, WebSite,
    BreadcrumbList), sitemap, canonical, Open Graph completo por
-   página, `robots.txt` y `llms.txt`.
+   página y `robots.txt`.
 7. **Analítica con privacidad:** primera opción Cloudflare Web
    Analytics (nativa, sin cookies, sin costo); alternativa Plausible
    self-hosted en la infraestructura compartida.
