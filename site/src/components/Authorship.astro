@@ -1,0 +1,49 @@
+---
+import { directory, media, type Media } from "../data/media";
+import { site } from "../data/site";
+
+interface Props {
+  items?: readonly Media[];
+}
+
+// Only launched media are linked, whatever the caller passes in.
+const { items = media } = Astro.props;
+const launched = directory(items);
+---
+
+<section class="authorship" aria-labelledby="authorship">
+  <h2 id="authorship">Quién está detrás</h2>
+  <p>
+    Este sitio lo firma {site.name} como grupo. Cada medio publica sus
+    artículos: este sitio no publica artículos propios, solo reúne los artículos
+    más recientes de cada medio.
+  </p>
+  {launched.length > 0 && (
+    <>
+      <p>Si quieres leer un artículo completo, ve al medio que lo publicó:</p>
+      <ul>
+        {launched.map((item) => (
+          <li>
+            <a href={item.url}>{item.name}</a>
+          </li>
+        ))}
+      </ul>
+    </>
+  )}
+</section>
+
+<style>
+  .authorship ul {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .authorship a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target-min);
+  }
+</style>

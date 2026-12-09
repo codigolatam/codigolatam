@@ -1,0 +1,33 @@
+---
+import Authorship from "../components/Authorship.astro";
+import Base from "../layouts/Base.astro";
+import { ecosystem, site } from "../data/site";
+---
+
+<Base
+  title="Acerca"
+  description="Qué es Código LATAM, para qué existe y quién lo firma: el grupo de medios técnicos en español para developers de América Latina."
+>
+  <h1>Acerca de Código LATAM</h1>
+  <section aria-labelledby="what-it-is">
+    <h2 id="what-it-is">Qué es Código LATAM</h2>
+    <p>{site.mission}</p>
+    <p>
+      Los medios del grupo buscan explicar cómo funcionan las cosas por dentro:
+      sus mecanismos, las decisiones que hay detrás, sus costos y sus límites.
+      La documentación dice qué hace una herramienta y los tutoriales dicen qué
+      pasos seguir; aquí buscamos el porqué.
+    </p>
+  </section>
+  <section aria-labelledby="role">
+    <h2 id="role">Su rol en LATAM 2055</h2>
+    <p>
+      En español hay poco contenido técnico de fondo. La audiencia no se reparte
+      entre medios: cada lector nuevo la agranda para todos. {site.name} forma
+      parte del ecosistema de desarrollo{" "}
+      <a href={ecosystem.url}>{ecosystem.name}</a> con ese propósito: sumar
+      lectores a la conversación técnica en español.
+    </p>
+  </section>
+  <Authorship />
+</Base>

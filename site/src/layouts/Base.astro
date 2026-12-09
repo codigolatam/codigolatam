@@ -8,9 +8,10 @@ import "../styles/layout.css";
 
 interface Props {
   title?: string;
+  description?: string;
 }
 
-const { title } = Astro.props;
+const { title, description = site.description } = Astro.props;
 const pageTitle = title ? `${title} — ${site.name}` : site.name;
 ---
 
@@ -19,7 +20,8 @@ const pageTitle = title ? `${title} — ${site.name}` : site.name;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={site.description} />
+    <meta name="description" content={description} />
+    <meta name="author" content={site.name} />
     <title>{pageTitle}</title>
     <script is:inline define:vars={{ themeKey: THEME_KEY }}>
       const stored = localStorage.getItem(themeKey);

@@ -32,3 +32,13 @@ describe("site chrome", () => {
     }
   });
 });
+
+describe("site navigation", () => {
+  it("renders the link to the about page in the shared header", async () => {
+    const container = await AstroContainer.create();
+    const header = await container.renderToString(SiteHeader);
+    expect(header).toMatch(
+      /<nav[^>]*aria-label="Principal"[^>]*>[\s\S]*?href="\/acerca"[\s\S]*?<\/nav>/,
+    );
+  });
+});
