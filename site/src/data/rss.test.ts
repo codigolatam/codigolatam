@@ -1,0 +1,131 @@
+import { describe, expect, it } from "vitest";
+
+import { parseRss } from "./rss";
+
+function feed(items: string): string {
+  return `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Canal</title><link>https://example.dev/</link>${items}</channel></rss>`;
+}
+
+function item(fields: {
+  title?: string;
+  link?: string;
+  pubDate?: string;
+}): string {
+  const parts = [
+    fields.title === undefined ? "" : `<title>${fields.title}</title>`,
+    fields.link === undefined ? "" : `<link>${fields.link}</link>`,
+    fields.pubDate === undefined ? "" : `<pubDate>${fields.pubDate}</pubDate>`,
+  ];
+  return `<item>${parts.join("")}</item>`;
+}
+
+describe("rss reader", () => {
+  it("reads title, link and date of each item", () => {
+    const items = parseRss(
+      feed(
+        item({
+          title: "Un artículo",
+          link: "https://example.dev/articulo/",
+          pubDate: "Thu, 19 Nov 2026 23:37:30 GMT",
+        }),
+      ),
+    );
+    expect(items).toHaveLength(1);
+    expect(items[0].title).toBe("Un artículo");
+    expect(items[0].url).toBe("https://example.dev/articulo/");
+    expect(items[0].date.toISOString()).toBe("2026-11-19T23:37:30.000Z");
+  });
+
+  it("returns an empty list when the channel has no items", () => {
+    expect(parseRss(feed(""))).toEqual([]);
+  });
+
+  it("keeps the items in the order of the document", () => {
+    const items = parseRss(
+      feed(
+        item({
+          title: "Primero",
+          link: "https://e.dev/1",
+          pubDate: "Wed, 18 Nov 2026 10:00:00 GMT",
+        }) +
+          item({
+            title: "Segundo",
+            link: "https://e.dev/2",
+            pubDate: "Tue, 17 Nov 2026 10:00:00 GMT",
+          }),
+      ),
+    );
+    expect(items.map((entry) => entry.title)).toEqual(["Primero", "Segundo"]);
+  });
+
+  it("reads CDATA titles literally and decodes entities outside them", () => {
+    const items = parseRss(
+      feed(
+        item({
+          title: "<![CDATA[Cómo &amp; por qué]]>",
+          link: "https://e.dev/cdata",
+          pubDate: "Wed, 18 Nov 2026 10:00:00 GMT",
+        }) +
+          item({
+            title: "Props &amp; &#x2014; &#8212; &lt;b&gt;",
+            link: "https://e.dev/entities",
+            pubDate: "Wed, 18 Nov 2026 09:00:00 GMT",
+          }),
+      ),
+    );
+    expect(items[0].title).toBe("Cómo &amp; por qué");
+    expect(items[1].title).toBe("Props & — — <b>");
+  });
+
+  it("keeps an entity that is not a valid code point as written", () => {
+    const items = parseRss(
+      feed(
+        item({
+          title: "Raro &#99999999; &unknown;",
+          link: "https://e.dev/raro",
+          pubDate: "Wed, 18 Nov 2026 10:00:00 GMT",
+        }),
+      ),
+    );
+    expect(items[0].title).toBe("Raro &#99999999; &unknown;");
+  });
+
+  it("skips items without a title, a link or a valid date", () => {
+    const items = parseRss(
+      feed(
+        item({
+          link: "https://e.dev/sin-titulo",
+          pubDate: "Wed, 18 Nov 2026 10:00:00 GMT",
+        }) +
+          item({
+            title: "Sin enlace",
+            pubDate: "Wed, 18 Nov 2026 10:00:00 GMT",
+          }) +
+          item({ title: "Sin fecha", link: "https://e.dev/sin-fecha" }) +
+          item({
+            title: "Fecha rota",
+            link: "https://e.dev/rota",
+            pubDate: "no es una fecha",
+          }) +
+          item({
+            title: "Completo",
+            link: "https://e.dev/completo",
+            pubDate: "Wed, 18 Nov 2026 10:00:00 GMT",
+          }),
+      ),
+    );
+    expect(items.map((entry) => entry.title)).toEqual(["Completo"]);
+  });
+
+  it("rejects a document that is not an RSS 2.0 channel", () => {
+    expect(() => parseRss("<html><body>no es un feed</body></html>")).toThrow(
+      "not an RSS 2.0 feed",
+    );
+  });
+
+  it("rejects malformed XML without a channel", () => {
+    expect(() => parseRss('<rss version="2.0"><item>')).toThrow(
+      "not an RSS 2.0 feed",
+    );
+  });
+});

@@ -1,8 +1,21 @@
 import { experimental_AstroContainer as AstroContainer } from "astro/container";
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { site } from "../data/site";
 import Home from "../pages/index.astro";
+
+// The page reads feeds at build time: the tests answer them locally, never
+// over the network.
+const FEED_XML = `<rss version="2.0"><channel><title>Fronteando</title><item><title>Artículo de prueba</title><link>https://www.fronteando.dev/articulos/prueba/</link><pubDate>Thu, 19 Nov 2026 23:37:30 GMT</pubDate></item></channel></rss>`;
+
+beforeEach(() => {
+  vi.stubGlobal("fetch", async () => new Response(FEED_XML, { status: 200 }));
+});
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+});
 
 async function renderHome(): Promise<string> {
   const container = await AstroContainer.create();
@@ -41,5 +54,21 @@ describe("home page", () => {
     expect(portfolio).toBeGreaterThanOrEqual(0);
     expect(newsletter).toBeGreaterThan(portfolio);
     expect(articles).toBeGreaterThan(newsletter);
+  });
+
+  it("lists the latest article of each launched medium", async () => {
+    const html = await renderHome();
+    expect(mainContent(html)).toContain("Artículo de prueba");
+    expect(mainContent(html)).toContain(
+      'href="https://www.fronteando.dev/articulos/prueba/"',
+    );
+  });
+
+  it("still renders the page when a feed cannot be read", async () => {
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    vi.stubGlobal("fetch", async () => new Response("", { status: 503 }));
+    const html = await renderHome();
+    expect(mainContent(html)).toContain('id="latest-articles"');
+    expect(mainContent(html)).toContain("aparecerán aquí próximamente");
   });
 });

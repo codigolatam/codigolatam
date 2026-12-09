@@ -47,6 +47,22 @@ describe("media directory", () => {
   });
 });
 
+describe("media feeds", () => {
+  it.each(
+    media
+      .filter((item) => item.feed !== undefined)
+      .map((item) => [item.name, item.feed]),
+  )("%s reads its feed over https", (_name, feed) => {
+    expect(new URL(feed as string).protocol).toBe("https:");
+  });
+
+  it("reads the feed of every launched medium", () => {
+    for (const item of directory()) {
+      expect(item.feed, item.name).toBeDefined();
+    }
+  });
+});
+
 describe("media urls", () => {
   it.each(media.map((item) => [item.name, item.url]))(
     "%s is an https origin without path or trailing slash",

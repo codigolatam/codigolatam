@@ -3,7 +3,10 @@ import Base from "../layouts/Base.astro";
 import LatestArticles from "../components/LatestArticles.astro";
 import NewsletterForm from "../components/NewsletterForm.astro";
 import Portfolio from "../components/Portfolio.astro";
+import { fetchMediaArticles } from "../data/articles";
 import { site } from "../data/site";
+
+const articleBlocks = await fetchMediaArticles();
 ---
 
 <Base>
@@ -18,7 +21,7 @@ import { site } from "../data/site";
   </p>
   <Portfolio />
   <NewsletterForm />
-  <LatestArticles />
+  <LatestArticles blocks={articleBlocks} />
 </Base>
 
 <style>

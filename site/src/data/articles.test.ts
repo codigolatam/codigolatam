@@ -1,0 +1,168 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+
+import { fetchMediaArticles, type Fetcher } from "./articles";
+import type { Media } from "./media";
+
+function medium(name: string, feed?: string): Media {
+  return {
+    name,
+    url: `https://${name}`,
+    feed,
+    focus: "Foco",
+    audience: "Público",
+    launched: true,
+  };
+}
+
+function rss(...links: string[]): string {
+  const items = links
+    .map(
+      (link, index) =>
+        `<item><title>Artículo ${index + 1}</title><link>${link}</link><pubDate>${new Date(
+          Date.UTC(2026, 10, 20 - index),
+        ).toUTCString()}</pubDate></item>`,
+    )
+    .join("");
+  return `<rss version="2.0"><channel><title>Canal</title>${items}</channel></rss>`;
+}
+
+function fetcherFrom(
+  responses: Record<string, () => Response | Promise<Response>>,
+): Fetcher {
+  return async (url) => {
+    const respond = responses[url];
+    if (respond === undefined) {
+      throw new Error(`unexpected request to ${url}`);
+    }
+    return respond();
+  };
+}
+
+afterEach(() => {
+  vi.restoreAllMocks();
+});
+
+describe("latest articles per medium", () => {
+  it("returns the three most recent articles, newest first", async () => {
+    const fetcher = fetcherFrom({
+      "https://uno.dev/rss.xml": () =>
+        new Response(
+          rss(
+            "https://uno.dev/a",
+            "https://uno.dev/b",
+            "https://uno.dev/c",
+            "https://uno.dev/d",
+          ),
+        ),
+    });
+    const [block] = await fetchMediaArticles(
+      [medium("uno.dev", "https://uno.dev/rss.xml")],
+      fetcher,
+    );
+    expect(block.articles.map((article) => article.url)).toEqual([
+      "https://uno.dev/a",
+      "https://uno.dev/b",
+      "https://uno.dev/c",
+    ]);
+  });
+
+  it("discards articles whose link is not https", async () => {
+    const fetcher = fetcherFrom({
+      "https://uno.dev/rss.xml": () =>
+        new Response(
+          rss(
+            "http://uno.dev/sin-tls",
+            "javascript:alert(1)",
+            "https://uno.dev/seguro",
+          ),
+        ),
+    });
+    const [block] = await fetchMediaArticles(
+      [medium("uno.dev", "https://uno.dev/rss.xml")],
+      fetcher,
+    );
+    expect(block.articles.map((article) => article.url)).toEqual([
+      "https://uno.dev/seguro",
+    ]);
+  });
+
+  it("makes no request for a medium without feed", async () => {
+    const fetcher = vi.fn<Fetcher>();
+    const [block] = await fetchMediaArticles([medium("sin-feed.dev")], fetcher);
+    expect(fetcher).not.toHaveBeenCalled();
+    expect(block).toEqual({
+      name: "sin-feed.dev",
+      url: "https://sin-feed.dev",
+      articles: [],
+    });
+  });
+
+  it("empties the block of a feed answering with an HTTP error", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const fetcher = fetcherFrom({
+      "https://caido.dev/rss.xml": () => new Response("", { status: 503 }),
+    });
+    const [block] = await fetchMediaArticles(
+      [medium("caido.dev", "https://caido.dev/rss.xml")],
+      fetcher,
+    );
+    expect(block.articles).toEqual([]);
+    expect(warn).toHaveBeenCalledWith(
+      expect.stringContaining("caido.dev: feed omitted (HTTP 503)"),
+    );
+  });
+
+  it("empties the block of a feed that is not valid RSS", async () => {
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    const fetcher = fetcherFrom({
+      "https://roto.dev/rss.xml": () => new Response("<html></html>"),
+    });
+    const [block] = await fetchMediaArticles(
+      [medium("roto.dev", "https://roto.dev/rss.xml")],
+      fetcher,
+    );
+    expect(block.articles).toEqual([]);
+  });
+
+  it("empties the block of a feed whose request fails", async () => {
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    const fetcher: Fetcher = async () => {
+      throw new TypeError("fetch failed");
+    };
+    const [block] = await fetchMediaArticles(
+      [medium("sin-red.dev", "https://sin-red.dev/rss.xml")],
+      fetcher,
+    );
+    expect(block.articles).toEqual([]);
+  });
+
+  it("keeps the other media when one feed fails, in the source order", async () => {
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    const fetcher = fetcherFrom({
+      "https://a.dev/rss.xml": () => new Response("", { status: 500 }),
+      "https://b.dev/rss.xml": () => new Response(rss("https://b.dev/post")),
+    });
+    const blocks = await fetchMediaArticles(
+      [
+        medium("a.dev", "https://a.dev/rss.xml"),
+        medium("b.dev", "https://b.dev/rss.xml"),
+      ],
+      fetcher,
+    );
+    expect(blocks.map((block) => block.name)).toEqual(["a.dev", "b.dev"]);
+    expect(blocks[0].articles).toEqual([]);
+    expect(blocks[1].articles.map((article) => article.url)).toEqual([
+      "https://b.dev/post",
+    ]);
+  });
+
+  it("gives the fetcher a timeout signal", async () => {
+    const fetcher = vi.fn<Fetcher>(async () => new Response(rss()));
+    await fetchMediaArticles(
+      [medium("uno.dev", "https://uno.dev/rss.xml")],
+      fetcher,
+    );
+    const init = fetcher.mock.calls[0][1];
+    expect(init?.signal).toBeInstanceOf(AbortSignal);
+  });
+});
