@@ -2,7 +2,7 @@
 
 ## Estado
 
-**[ ] Pendiente** | [~] En progreso | [r] En revisión | [x] Completada | [!] Bloqueada
+[~] En progreso
 
 ## Tipo
 
@@ -42,6 +42,85 @@ Mostrar en la portada los últimos artículos de cada medio, consumidos de sus f
 ## Notas
 
 - La agregación corre en build (sitio estático): la frescura la da la frecuencia de builds, no JavaScript del cliente.
+
+## Contexto
+
+- Archivos similares: `site/src/components/LatestArticles.astro` (el punto de inserción: hoy recibe una lista plana `items` y muestra un estado vacío explícito; la agregación lo cambia a bloques por medio); `site/src/components/Portfolio.astro` (modelo de render por medio desde `directory()`); `site/src/data/media.ts` (nombre, URL, enfoque, audiencia y `launched` de cada medio; solo fronteando.dev está lanzado); `site/src/data/site.ts` (configuración del sitio, con la acción del newsletter como modelo de configuración vacía).
+- Patrones: pruebas de componentes con `experimental_AstroContainer` (`latest-articles.test.ts`, `portfolio.test.ts`) y de página (`home-page.test.ts`); pruebas unitarias de datos con Vitest (`media.test.ts`); texto visible en español y código en inglés (`AGENTS.md`); sin JavaScript de cliente (la agregación corre en build, `astro.config.ts` con `output: "static"`); solo tokens de `DESIGN.md`; CI corre `check`, `lint`, `format:check`, `build` y `test` (`.github/workflows/ci.yml`).
+- Dominio: ninguno aplica (el proyecto no tiene directorio de dominio).
+- Producto: ninguno aplica (el proyecto no tiene directorio de producto).
+- PRD: ninguno aplica (la tarea está en «General», sin épica ni PRD).
+- Lecciones: ninguna aplica (el proyecto no tiene directorio de lecciones).
+- Decisiones: ninguna registrada en el repositorio. Rigen las de la tarea 006: el portafolio muestra solo los medios lanzados y sigue el orden de `media.ts`.
+- Brief: §5.2 requisito 5 (agregación desde los feeds de cada medio, sin duplicar contenido), §5.2 requisito 8 (JS mínimo) y §5.2 requisito 9 (CI). El brief ubica el consumo de feeds en §5.1 (integraciones).
+- Feeds verificados: `https://fronteando.dev/rss.xml` responde 200 con RSS 2.0 (`title`, `link`, `pubDate`, `description`, enlaces absolutos a `www.fronteando.dev`); la página de inicio lo declara con `<link rel="alternate" type="application/rss+xml">`. `porconsola.dev` y `laescalera.dev` no respondieron en la comprobación (no lanzados; no se consultan en build).
+
+## Conectividad
+
+**Parcialmente conectada, con brechas absorbibles.** Existen el punto de inserción de los artículos, el directorio de medios, las pruebas de componentes y de página, y el build estático. Faltan tres piezas que la propia tarea puede crear dentro de su alcance:
+
+- Las URL de feed: `media.ts` no declara ninguna. Se añade el campo de feed a cada medio; un medio sin feed queda fuera de la agregación.
+- La forma de la zona de artículos: la lista plana no agrupa por medio ni lleva fecha. Se cambia el contrato del componente a bloques por medio.
+- El lector de RSS: el proyecto no tiene dependencia de análisis XML. La tarea la introduce o escribe un lector acotado al subconjunto de RSS 2.0 que usan los medios.
+
+Ninguna brecha bloquea la planeación.
+
+## Plan técnico
+
+Subsistema: la portada (`index.astro`) es el único consumidor de los artículos. Hoy `LatestArticles` recibe una lista plana vacía; la agregación obtiene en build los últimos artículos de cada medio lanzado y los entrega agrupados por medio. El directorio `media.ts` sigue siendo la fuente única de medios. Decisiones transversales: la obtención corre solo en build, sin JavaScript de cliente; solo se aceptan enlaces `https`; ningún fallo de red o de formato detiene el build; las pruebas no usan red. Valores aprobados: 3 artículos por medio, 5 segundos de tiempo límite por feed, lector RSS propio sin dependencia nueva.
+
+- [x] Añadir a cada medio de `media.ts` un campo opcional `feed` con la URL de su RSS; fronteando.dev usa `https://fronteando.dev/rss.xml`.
+  - Aporta: añadir un medio a la agregación es añadir su URL, nada más.
+  - Contexto: porconsola.dev y laescalera.dev quedan sin `feed` hasta lanzarse; un medio sin `feed` no genera ninguna petición.
+- [x] Crear el lector de RSS 2.0 como función pura: recibe el texto XML y devuelve título, enlace y fecha de cada `item`, con decodificación de entidades y de secciones CDATA.
+  - Aporta: se prueba sin red; la forma del XML no sale del módulo.
+  - Contexto: sin dependencia nueva, porque el entorno no tiene npm para instalarla; el subconjunto de RSS 2.0 que usan los medios es acotado.
+- [x] Crear la obtención por medio: descarga con tiempo límite, ordena por fecha descendente, toma los 3 más recientes y descarta los artículos cuyo enlace no sea `https`.
+  - Aporta: un feed caído, lento o inválido solo vacía su bloque.
+  - Contexto: un error HTTP, un XML inválido o un tiempo agotado devuelven bloque vacío y registran un aviso en el log del build; nunca lanzan.
+- [x] Cambiar `LatestArticles` a bloques por medio: nombre del medio con enlace a su dominio y, debajo, sus artículos con enlace y fecha legible en español (`<time>` con su `datetime`).
+  - Aporta: cada bloque se identifica con su medio, y la fecha da frescura al visitante.
+  - Contexto: omite los bloques sin artículos; si no queda ninguno, conserva el estado vacío explícito actual.
+- [x] Conectar `index.astro`: obtener los bloques en el frontmatter para los medios de `directory()` y pasarlos al componente.
+  - Aporta: solo se consultan los medios lanzados, una vez por medio y por build.
+  - Contexto: la página es el único punto que conoce el directorio; el componente recibe datos ya resueltos.
+- [x] Actualizar `latest-articles.test.ts` y `home-page.test.ts` al nuevo contrato; la prueba de página simula `fetch`.
+  - Aporta: la suite no depende de la red ni de los feeds reales.
+  - Contexto: `home-page.test.ts` renderiza la página completa, y por eso necesita el `fetch` simulado.
+
+## Suite de pruebas esperada
+
+Los casos de uso salen del objetivo y de los criterios de calidad; no hay PRD en el conjunto.
+
+- **CU-1:** el visitante ve los últimos artículos de cada medio con su fecha.
+- **CU-2:** el visitante llega al artículo desde la portada.
+- **CU-3:** un feed caído, lento o inválido no rompe la página ni deja un bloque vacío visible.
+- **CU-4:** añadir un medio a la agregación es solo añadir su URL de feed.
+
+Expectativas:
+
+- Un feed RSS 2.0 válido produce un artículo por cada `item`, con título, enlace y fecha. (CU-1)
+- Un feed sin `item` produce una lista vacía. (CU-1, Z)
+- Un feed con varios `item` devuelve los más recientes, ordenados de más a menos reciente, hasta el máximo de 3. (CU-1, M)
+- Un título con entidades HTML o en CDATA se devuelve como texto legible. (CU-1, B)
+- Un XML malformado o sin canal se reporta como error controlado al lector, sin lanzar fuera de la obtención. (CU-3, E)
+- Un feed que responde con error HTTP o excede el tiempo límite produce bloque vacío y un aviso, y la obtención de los demás medios continúa. (CU-3, E)
+- Un artículo con enlace que no sea `https` se descarta, aunque el resto del feed sea válido. (CU-2, B)
+- Un medio sin `feed` no genera ninguna petición. (CU-4, Z)
+- Sin bloques, el componente muestra el estado vacío explícito. (CU-1, Z)
+- Un bloque muestra el nombre del medio con enlace a su dominio y sus artículos con enlace y fecha en español. (CU-1, O)
+- Con varios medios, se muestran todos en el orden de `media.ts`. (CU-1, M)
+- Un bloque sin artículos no aparece en la portada. (CU-3, B)
+- La portada se genera con los bloques de los medios que responden, aunque uno falle en el build. (CU-3, E)
+- La portada solo consulta los medios de `directory()`. (CU-4, B)
+
+## Desviaciones del plan
+
+- El lector de RSS es propio y no usa la dependencia `fast-xml-parser` que el plan ofrecía como alternativa. Motivo: el entorno de trabajo no tiene npm para instalar la dependencia ni para actualizar el lockfile, y el subconjunto de RSS 2.0 que usan los medios es acotado. Decisión: lector propio en `site/src/data/rss.ts`, con pruebas que cubren CDATA, entidades y los errores; si se prefiere la dependencia, el cambio queda acotado a ese módulo.
+- Los artículos sin título, sin enlace o sin fecha válida se omiten. No estaba en el plan: sin fecha no se pueden ordenar ni mostrar, y sin enlace no hay artículo que enlazar.
+- Las fechas se formatean en UTC para que el build sea reproducible con independencia de la zona horaria de la máquina. No estaba en el plan.
+- Se añadió la prueba de que cada medio lanzado tiene su `feed` en `media.test.ts`. No estaba listada en la suite, pero cubre el criterio de añadir un medio solo con su URL.
+- Los enlaces de artículo aceptan solo `https`, como se aprobó en la revisión del plan.
 
 ## Revisión
 
