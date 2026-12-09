@@ -6,7 +6,7 @@ import Home from "../pages/index.astro";
 
 // The page reads feeds at build time: the tests answer them locally, never
 // over the network.
-const FEED_XML = `<rss version="2.0"><channel><title>Fronteando</title><item><title>Artículo de prueba</title><link>https://www.fronteando.dev/articulos/prueba/</link><pubDate>Thu, 19 Nov 2026 23:37:30 GMT</pubDate></item></channel></rss>`;
+const FEED_XML = `<rss version="2.0"><channel><title>Fronteando</title><item><title>Sample article</title><link>https://www.fronteando.dev/articulos/prueba/</link><pubDate>Thu, 19 Nov 2026 23:37:30 GMT</pubDate></item></channel></rss>`;
 
 beforeEach(() => {
   vi.stubGlobal("fetch", async () => new Response(FEED_XML, { status: 200 }));
@@ -33,6 +33,7 @@ describe("home page", () => {
     const headings = [...html.matchAll(/<h1[^>]*>([^<]*)<\/h1>/g)];
     expect(headings).toHaveLength(1);
     expect(headings[0][1].trim().length).toBeGreaterThan(0);
+    expect(headings[0][1].trim()).not.toBe(site.name);
   });
 
   it("shows the mission inside the page content", async () => {
@@ -56,7 +57,7 @@ describe("home page", () => {
 
   it("lists the latest article of each launched medium", async () => {
     const html = await renderHome();
-    expect(mainContent(html)).toContain("Artículo de prueba");
+    expect(mainContent(html)).toContain("Sample article");
     expect(mainContent(html)).toContain(
       'href="https://www.fronteando.dev/articulos/prueba/"',
     );
@@ -74,6 +75,6 @@ describe("home page", () => {
     vi.stubGlobal("fetch", async () => new Response("", { status: 503 }));
     const html = await renderHome();
     expect(mainContent(html)).toContain('id="latest-articles"');
-    expect(mainContent(html)).not.toContain('class="medium"');
+    expect(mainContent(html)).toContain('class="empty"');
   });
 });

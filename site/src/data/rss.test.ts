@@ -44,18 +44,18 @@ describe("rss reader", () => {
     const items = parseRss(
       feed(
         item({
-          title: "Primero",
+          title: "First",
           link: "https://e.dev/1",
           pubDate: "Wed, 18 Nov 2026 10:00:00 GMT",
         }) +
           item({
-            title: "Segundo",
+            title: "Second",
             link: "https://e.dev/2",
             pubDate: "Tue, 17 Nov 2026 10:00:00 GMT",
           }),
       ),
     );
-    expect(items.map((entry) => entry.title)).toEqual(["Primero", "Segundo"]);
+    expect(items.map((entry) => entry.title)).toEqual(["First", "Second"]);
   });
 
   it("reads CDATA titles literally and decodes entities outside them", () => {
@@ -81,26 +81,26 @@ describe("rss reader", () => {
     const items = parseRss(
       feed(
         item({
-          title: "Entidad &amp;#8212; escrita",
+          title: "Entity &amp;#8212; written",
           link: "https://e.dev/doble",
           pubDate: "Wed, 18 Nov 2026 10:00:00 GMT",
         }),
       ),
     );
-    expect(items[0].title).toBe("Entidad &#8212; escrita");
+    expect(items[0].title).toBe("Entity &#8212; written");
   });
 
   it("keeps references to code points XML forbids as written", () => {
     const items = parseRss(
       feed(
         item({
-          title: "Nulo &#0; sustituto &#xD800; y &#x1F600;",
+          title: "Null &#0; sub &#xD800; and &#x1F600;",
           link: "https://e.dev/prohibidos",
           pubDate: "Wed, 18 Nov 2026 10:00:00 GMT",
         }),
       ),
     );
-    expect(items[0].title).toBe("Nulo &#0; sustituto &#xD800; y 😀");
+    expect(items[0].title).toBe("Null &#0; sub &#xD800; and 😀");
   });
 
   it("keeps names inherited from Object.prototype as written", () => {
@@ -291,13 +291,13 @@ describe("rss reader", () => {
             pubDate: "no es una fecha",
           }) +
           item({
-            title: "Completo",
+            title: "Complete",
             link: "https://e.dev/completo",
             pubDate: "Wed, 18 Nov 2026 10:00:00 GMT",
           }),
       ),
     );
-    expect(items.map((entry) => entry.title)).toEqual(["Completo"]);
+    expect(items.map((entry) => entry.title)).toEqual(["Complete"]);
   });
 
   it("rejects a document that is not an RSS 2.0 channel", () => {

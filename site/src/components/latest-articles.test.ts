@@ -21,6 +21,7 @@ describe("latest articles", () => {
     const container = await AstroContainer.create();
     const html = await container.renderToString(LatestArticles);
     expect(html).toContain('id="latest-articles"');
+    expect(html).toContain('class="empty"');
     expect(html).not.toContain('class="medium"');
   });
 
@@ -36,6 +37,9 @@ describe("latest articles", () => {
     expect(html).toContain(firstMedium.articles[0].title);
     expect(html).toContain('datetime="2026-11-19T23:37:30.000Z"');
     expect(html).toContain('class="medium"');
+    expect(html).toMatch(
+      /<time[^>]*datetime="[^"]+"[^>]*>\s*\S[\s\S]*?<\/time>/,
+    );
   });
 
   it("omits a medium block without articles", async () => {
@@ -60,6 +64,7 @@ describe("latest articles", () => {
       },
     });
     expect(html).not.toContain("vacio.dev");
+    expect(html).toContain('class="empty"');
     expect(html).not.toContain('class="medium"');
   });
 

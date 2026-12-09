@@ -30,7 +30,8 @@ describe("authorship block", () => {
 
   it("names the group inside the authorship block", async () => {
     const html = await render();
-    expect(html).toContain(site.name);
+    const section = html.match(/<section[\s\S]*?<\/section>/)?.[0] ?? "";
+    expect(section).toContain(site.name);
   });
 
   it("links each launched medium so the reader can go to it", async () => {

@@ -75,19 +75,19 @@ describe("latest articles per medium", () => {
 
   it("sorts by date when the feed lists its items out of order", async () => {
     const xml = `<rss version="2.0"><channel>
-      <item><title>Viejo</title><link>https://uno.dev/viejo</link><pubDate>Mon, 16 Nov 2026 10:00:00 GMT</pubDate></item>
-      <item><title>Nuevo</title><link>https://uno.dev/nuevo</link><pubDate>Wed, 18 Nov 2026 10:00:00 GMT</pubDate></item>
+      <item><title>Old</title><link>https://uno.dev/viejo</link><pubDate>Mon, 16 Nov 2026 10:00:00 GMT</pubDate></item>
+      <item><title>New</title><link>https://uno.dev/nuevo</link><pubDate>Wed, 18 Nov 2026 10:00:00 GMT</pubDate></item>
       <item><title>Antiguo</title><link>https://uno.dev/antiguo</link><pubDate>Sun, 15 Nov 2026 10:00:00 GMT</pubDate></item>
-      <item><title>Medio</title><link>https://uno.dev/medio</link><pubDate>Tue, 17 Nov 2026 10:00:00 GMT</pubDate></item>
+      <item><title>Mid</title><link>https://uno.dev/medio</link><pubDate>Tue, 17 Nov 2026 10:00:00 GMT</pubDate></item>
     </channel></rss>`;
     const [block] = await fetchMediaArticles(
       [medium("uno.dev", "https://uno.dev/rss.xml")],
       async () => new Response(xml),
     );
     expect(block.articles.map((article) => article.title)).toEqual([
-      "Nuevo",
-      "Medio",
-      "Viejo",
+      "New",
+      "Mid",
+      "Old",
     ]);
   });
 
