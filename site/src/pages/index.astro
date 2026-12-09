@@ -10,7 +10,12 @@ import { site } from "../data/site";
 const articleBlocks = await fetchMediaArticles();
 ---
 
-<Base structuredData={[organizationSchema(), websiteSchema()]}>
+<!-- Title and description are a draft pending editorial approval (docs/tasks/012). -->
+<Base
+  title="Medios técnicos en español"
+  description="Medios técnicos en español que explican cómo funcionan las cosas por dentro: el porqué de cada decisión, sus alternativas y sus límites."
+  structuredData={[organizationSchema(), websiteSchema()]}
+>
   <h1>
     Medios técnicos en español que explican cómo funcionan las cosas por dentro
   </h1>
