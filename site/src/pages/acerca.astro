@@ -1,7 +1,7 @@
 ---
 import Authorship from "../components/Authorship.astro";
 import Base from "../layouts/Base.astro";
-import { ecosystem, site } from "../data/site";
+import { site } from "../data/site";
 ---
 
 <Base
@@ -17,16 +17,6 @@ import { ecosystem, site } from "../data/site";
       sus mecanismos, las decisiones que hay detrás, sus costos y sus límites.
       La documentación dice qué hace una herramienta y los tutoriales dicen qué
       pasos seguir; aquí buscamos el porqué.
-    </p>
-  </section>
-  <section aria-labelledby="role">
-    <h2 id="role">Su rol en LATAM 2055</h2>
-    <p>
-      En español hay poco contenido técnico de fondo. La audiencia no se reparte
-      entre medios: cada lector nuevo la agranda para todos. {site.name} forma
-      parte del ecosistema de desarrollo{" "}
-      <a href={ecosystem.url}>{ecosystem.name}</a> con ese propósito: sumar
-      lectores a la conversación técnica en español.
     </p>
   </section>
   <Authorship />
