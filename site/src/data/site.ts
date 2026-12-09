@@ -2,9 +2,9 @@ export const site = {
   name: "Código LATAM",
   url: "https://codigolatam.media",
   description:
-    "Grupo de medios técnicos en español: educación y comunidad para developers de América Latina.",
+    "Grupo de medios técnicos en español: educación y comunidad para developers hispanohablantes.",
   mission:
-    "Código LATAM es un grupo de medios técnicos en español: educación y comunidad para developers de América Latina.",
+    "Código LATAM es un grupo de medios técnicos en español: educación y comunidad para developers hispanohablantes.",
 } as const;
 
 // Newsletter provider endpoint. Empty until the tool is connected (brief

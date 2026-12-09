@@ -2,6 +2,7 @@ import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import { describe, expect, it } from "vitest";
 
 import { media } from "../data/media";
+import { site } from "../data/site";
 import SiteFooter from "./SiteFooter.astro";
 import SiteHeader from "./SiteHeader.astro";
 
@@ -19,6 +20,12 @@ describe("site chrome", () => {
     expect(header).toMatch(/<button[^>]*>/);
     expect(header).toContain('id="theme-toggle"');
     expect(header).toContain('type="button"');
+  });
+
+  it("shows the mission in the footer", async () => {
+    const container = await AstroContainer.create();
+    const footer = await container.renderToString(SiteFooter);
+    expect(footer).toContain(site.mission);
   });
 
   it("links every launched medium and no unlaunched one", async () => {
