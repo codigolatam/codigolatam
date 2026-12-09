@@ -140,4 +140,3 @@ Expectativas:
 - Subagente (séptima revisión, tras abrir el PR #9, 2026-12-09): solicita cambios. Atendidos: el registro de espaciado, la misión devuelta a «developers hispanohablantes» para coincidir con el brief, la prueba del pie para la misión, la guía de estilo como pendiente del cierre, y la retirada de la prueba de contenido de Acerca por decisión del usuario.
 - Usuario (ejecución): 2026-12-09 — Aprueba
 - Usuario (cierre): 2026-12-09 — Aprueba
-- Usuario (cierre): [fecha] — [Aprueba | Solicita cambios]
