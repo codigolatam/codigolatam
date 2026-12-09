@@ -4,6 +4,7 @@ import {
   ARTICLES_PER_MEDIUM,
   FEED_TIMEOUT_MS,
   fetchMediaArticles,
+  MAX_FEED_BYTES,
   type Fetcher,
 } from "./articles";
 import { directory, type Media } from "./media";
@@ -93,6 +94,59 @@ describe("latest articles per medium", () => {
   it("uses the documented limits", () => {
     expect(ARTICLES_PER_MEDIUM).toBe(3);
     expect(FEED_TIMEOUT_MS).toBe(5000);
+  });
+
+  it("decodes the feed with the encoding its XML declaration names", async () => {
+    const xml =
+      '<?xml version="1.0" encoding="ISO-8859-1"?><rss version="2.0"><channel><item><title>Niño y café</title><link>https://uno.dev/latin</link><pubDate>Wed, 18 Nov 2026 10:00:00 GMT</pubDate></item></channel></rss>';
+    const bytes = Uint8Array.from(xml, (char) => char.charCodeAt(0));
+    const [block] = await fetchMediaArticles(
+      [medium("uno.dev", "https://uno.dev/rss.xml")],
+      async () => new Response(bytes),
+    );
+    expect(block.articles.map((article) => article.title)).toEqual([
+      "Niño y café",
+    ]);
+  });
+
+  it("empties the block of a feed with an unknown encoding", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const xml =
+      '<?xml version="1.0" encoding="x-no-existe"?><rss version="2.0"><channel></channel></rss>';
+    const [block] = await fetchMediaArticles(
+      [medium("raro.dev", "https://raro.dev/rss.xml")],
+      async () => new Response(xml),
+    );
+    expect(block.articles).toEqual([]);
+    expect(warn).toHaveBeenCalled();
+  });
+
+  it("empties the block of a feed larger than the size limit", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const huge = "a".repeat(MAX_FEED_BYTES + 1);
+    const [block] = await fetchMediaArticles(
+      [medium("enorme.dev", "https://enorme.dev/rss.xml")],
+      async () => new Response(huge),
+    );
+    expect(block.articles).toEqual([]);
+    expect(warn).toHaveBeenCalledWith(
+      expect.stringContaining("feed larger than"),
+    );
+  });
+
+  it("refuses a feed whose declared length is over the limit", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const [block] = await fetchMediaArticles(
+      [medium("declarado.dev", "https://declarado.dev/rss.xml")],
+      async () =>
+        new Response("", {
+          headers: { "content-length": String(MAX_FEED_BYTES + 1) },
+        }),
+    );
+    expect(block.articles).toEqual([]);
+    expect(warn).toHaveBeenCalledWith(
+      expect.stringContaining("feed larger than"),
+    );
   });
 
   it("discards articles whose link is not https", async () => {

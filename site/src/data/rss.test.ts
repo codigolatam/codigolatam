@@ -129,6 +129,24 @@ describe("rss reader", () => {
     expect(items[0].title).toBe("Hola mundo fin");
   });
 
+  it("skips a date that does not exist in the calendar", () => {
+    const items = parseRss(
+      feed(
+        item({
+          title: "Día inexistente",
+          link: "https://e.dev/31-feb",
+          pubDate: "Tue, 31 Feb 2026 10:00:00 GMT",
+        }) +
+          item({
+            title: "Año bisiesto",
+            link: "https://e.dev/29-feb",
+            pubDate: "Tue, 29 Feb 2028 10:00:00 GMT",
+          }),
+      ),
+    );
+    expect(items.map((entry) => entry.title)).toEqual(["Año bisiesto"]);
+  });
+
   it("reads a date without zone as GMT, whatever the machine time zone", () => {
     const items = parseRss(
       feed(

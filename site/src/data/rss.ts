@@ -82,8 +82,41 @@ function readText(value: unknown): string | undefined {
 const ZONE_SUFFIX =
   /(?:[+-]\d{2}:?\d{2}|\b(?:GMT|UTC|UT|Z|[ECMP][SD]T)\b)\s*$/i;
 
+const MONTHS = [
+  "jan",
+  "feb",
+  "mar",
+  "apr",
+  "may",
+  "jun",
+  "jul",
+  "aug",
+  "sep",
+  "oct",
+  "nov",
+  "dec",
+];
+const RFC822_DAY = /\b(\d{1,2})\s+([A-Za-z]{3})\s+(\d{4})\b/;
+
+// `Date` rolls an impossible day over into the next month (31 Feb becomes
+// 3 Mar), so the day is checked against the calendar before it is trusted.
+function dayExists(value: string): boolean {
+  const match = value.match(RFC822_DAY);
+  if (!match) {
+    return true;
+  }
+  const day = Number(match[1]);
+  const month = MONTHS.indexOf(match[2].toLowerCase());
+  const year = Number(match[3]);
+  if (month < 0) {
+    return false;
+  }
+  const daysInMonth = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+  return day >= 1 && day <= daysInMonth;
+}
+
 function parseDate(value: string | undefined): Date | undefined {
-  if (value === undefined) {
+  if (value === undefined || !dayExists(value)) {
     return undefined;
   }
   const date = new Date(ZONE_SUFFIX.test(value) ? value : `${value} GMT`);
