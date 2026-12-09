@@ -52,6 +52,17 @@ const dateFormat = new Intl.DateTimeFormat("es", {
     font-weight: var(--font-weight-title);
   }
 
+  /* The medium's name is text, not a link to an article: no accent or underline. */
+  .latest h3 a {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .latest h3 a:hover,
+  .latest h3 a:focus-visible {
+    text-decoration: underline;
+  }
+
   .latest ul {
     display: grid;
     gap: var(--space-2);

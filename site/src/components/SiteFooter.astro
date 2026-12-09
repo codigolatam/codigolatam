@@ -1,12 +1,10 @@
 ---
-import { site } from "../data/site";
 import { directory } from "../data/media";
 
 const items = directory();
 ---
 
 <footer class="site-footer">
-  <p class="mission">{site.mission}</p>
   <nav aria-label="Directorio de medios">
     <ul>
       {items.map((item) => (

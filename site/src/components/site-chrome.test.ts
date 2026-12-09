@@ -22,10 +22,10 @@ describe("site chrome", () => {
     expect(header).toContain('type="button"');
   });
 
-  it("shows the mission in the footer", async () => {
+  it("does not repeat the mission in the footer", async () => {
     const container = await AstroContainer.create();
     const footer = await container.renderToString(SiteFooter);
-    expect(footer).toContain(site.mission);
+    expect(footer).not.toContain(site.mission);
   });
 
   it("links every launched medium and no unlaunched one", async () => {
