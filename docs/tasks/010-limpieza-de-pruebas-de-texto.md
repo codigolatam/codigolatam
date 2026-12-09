@@ -61,4 +61,4 @@ Retirar o reescribir las pruebas que comparan texto visible en español (avisos,
 
 - Subagente: 2026-12-09 — Solicita cambios (cinco rondas; cada una corregida y repetida; la última solo de registro y nombres, corregida en el último commit de la rama)
 - Usuario (ejecución): 2026-12-09 — Aprueba
-- Usuario (cierre): [fecha] — [Aprueba | Solicita cambios]
+- Usuario (cierre): 2026-12-09 — Aprueba
