@@ -62,8 +62,10 @@ async function readBody(response: Response): Promise<Uint8Array> {
   return bytes;
 }
 
-// The encoding comes from the XML declaration, as the XML spec sets it; UTF-8
-// is the default. An unknown encoding name throws and empties the block.
+// The encoding comes from the XML declaration, read from the first bytes; UTF-8
+// is the default. A UTF-8 byte order mark puts the declaration out of that
+// reach, so the default applies, which is the encoding the mark announces. An
+// unknown encoding name throws and empties the block.
 function decodeFeed(bytes: Uint8Array): string {
   const head = new TextDecoder("latin1").decode(bytes.subarray(0, 200));
   const label =

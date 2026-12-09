@@ -19,7 +19,7 @@ const dateFormat = new Intl.DateTimeFormat("es", {
     <p>Los artículos de los medios aparecerán aquí próximamente.</p>
   ) : (
     visible.map((block) => (
-      <div class="medio">
+      <div class="medium">
         <h3>
           <a href={block.url}>{block.name}</a>
         </h3>
@@ -39,12 +39,15 @@ const dateFormat = new Intl.DateTimeFormat("es", {
 </section>
 
 <style>
-  .latest .medio + .medio {
+  .latest .medium + .medium {
     margin-top: var(--space-6);
   }
 
+  /* The medium's name is body size in title weight, as in the portfolio. */
   .latest h3 {
     margin: 0 0 var(--space-2);
+    font-size: var(--font-size-body);
+    font-weight: var(--font-weight-title);
   }
 
   .latest ul {

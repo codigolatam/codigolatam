@@ -59,13 +59,15 @@ const entityDecoder: EntityDecoderOptions = {
     ),
 };
 
-// Items are always arrays, even when a channel has a single one. Values are
-// not trimmed by the parser: it would drop the spaces around a CDATA section
-// in mixed content, and `readText` trims each field instead.
+// Items are always arrays, even when a channel has a single one. Values stay
+// text: the parser would turn a title such as `2026` into a number, and it
+// would drop the spaces around a CDATA section in mixed content. `readText`
+// trims each field instead.
 const parser = new XMLParser({
   ignoreAttributes: true,
   isArray: (name) => name === "item",
   entityDecoder,
+  parseTagValue: false,
   trimValues: false,
 });
 
@@ -115,11 +117,26 @@ function dayExists(value: string): boolean {
   return day >= 1 && day <= daysInMonth;
 }
 
+// Abbreviations that RFC 822 does not list but European feeds use. `IST` is
+// left out: it names two different offsets, so it is not guessed.
+const EXTRA_ZONES: Record<string, string> = { CET: "+0100", CEST: "+0200" };
+
+function normalizeZone(value: string): string {
+  const match = value.match(/\b(CEST|CET)\s*$/i);
+  if (!match) {
+    return value;
+  }
+  return value.slice(0, match.index) + EXTRA_ZONES[match[1].toUpperCase()];
+}
+
 function parseDate(value: string | undefined): Date | undefined {
   if (value === undefined || !dayExists(value)) {
     return undefined;
   }
-  const date = new Date(ZONE_SUFFIX.test(value) ? value : `${value} GMT`);
+  const withZone = normalizeZone(value);
+  const date = new Date(
+    ZONE_SUFFIX.test(withZone) ? withZone : `${withZone} GMT`,
+  );
   return Number.isNaN(date.getTime()) ? undefined : date;
 }
 
@@ -135,11 +152,15 @@ export function parseRss(xml: string): FeedItem[] {
     throw new Error("malformed XML");
   }
   const channel = parser.parse(xml)?.rss?.channel;
-  if (channel === undefined || typeof channel !== "object") {
+  if (channel === undefined) {
     throw new Error("not an RSS 2.0 feed");
   }
 
-  const entries: unknown[] = Array.isArray(channel.item) ? channel.item : [];
+  // An empty channel (`<channel/>`) parses as an empty string: no items.
+  const entries: unknown[] =
+    typeof channel === "object" && Array.isArray(channel.item)
+      ? channel.item
+      : [];
   const items: FeedItem[] = [];
   for (const entry of entries) {
     if (typeof entry !== "object" || entry === null) {

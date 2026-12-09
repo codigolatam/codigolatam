@@ -91,9 +91,40 @@ describe("latest articles per medium", () => {
     ]);
   });
 
-  it("uses the documented limits", () => {
+  it("keeps three articles per medium", async () => {
+    const xml = rss(
+      "https://uno.dev/a",
+      "https://uno.dev/b",
+      "https://uno.dev/c",
+      "https://uno.dev/d",
+    );
+    const [block] = await fetchMediaArticles(
+      [medium("uno.dev", "https://uno.dev/rss.xml")],
+      async () => new Response(xml),
+    );
+    expect(block.articles).toHaveLength(ARTICLES_PER_MEDIUM);
     expect(ARTICLES_PER_MEDIUM).toBe(3);
+  });
+
+  it("sets the documented timeout on each feed request", async () => {
+    const timeout = vi.spyOn(AbortSignal, "timeout");
+    await fetchMediaArticles(
+      [medium("uno.dev", "https://uno.dev/rss.xml")],
+      async () => new Response(rss()),
+    );
+    expect(timeout).toHaveBeenCalledWith(FEED_TIMEOUT_MS);
     expect(FEED_TIMEOUT_MS).toBe(5000);
+  });
+
+  it("decodes a document with a UTF-8 byte order mark as UTF-8", async () => {
+    const xml =
+      '﻿<?xml version="1.0" encoding="UTF-16"?><rss version="2.0"><channel><item><title>Niño</title><link>https://uno.dev/bom</link><pubDate>Wed, 18 Nov 2026 10:00:00 GMT</pubDate></item></channel></rss>';
+    const bytes = new TextEncoder().encode(xml);
+    const [block] = await fetchMediaArticles(
+      [medium("uno.dev", "https://uno.dev/rss.xml")],
+      async () => new Response(bytes),
+    );
+    expect(block.articles.map((article) => article.title)).toEqual(["Niño"]);
   });
 
   it("decodes the feed with the encoding its XML declaration names", async () => {
@@ -118,7 +149,9 @@ describe("latest articles per medium", () => {
       async () => new Response(xml),
     );
     expect(block.articles).toEqual([]);
-    expect(warn).toHaveBeenCalled();
+    expect(warn).toHaveBeenCalledWith(
+      expect.stringContaining("raro.dev: feed omitted"),
+    );
   });
 
   it("empties the block of a feed larger than the size limit", async () => {

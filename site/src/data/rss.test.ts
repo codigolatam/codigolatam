@@ -129,6 +129,65 @@ describe("rss reader", () => {
     expect(items[0].title).toBe("Hola mundo fin");
   });
 
+  it("keeps titles that look like numbers or booleans as text", () => {
+    const items = parseRss(
+      feed(
+        item({
+          title: "2026",
+          link: "https://e.dev/2026",
+          pubDate: "Wed, 18 Nov 2026 10:00:00 GMT",
+        }) +
+          item({
+            title: "<![CDATA[true]]>",
+            link: "https://e.dev/true",
+            pubDate: "Wed, 18 Nov 2026 09:00:00 GMT",
+          }),
+      ),
+    );
+    expect(items.map((entry) => entry.title)).toEqual(["2026", "true"]);
+  });
+
+  it("reads a channel with no items as an empty list", () => {
+    expect(parseRss('<rss version="2.0"><channel/></rss>')).toEqual([]);
+    expect(parseRss('<rss version="2.0"><channel></channel></rss>')).toEqual(
+      [],
+    );
+  });
+
+  it("keeps HTML named entities as written, since RSS is XML", () => {
+    const items = parseRss(
+      feed(
+        item({
+          title: "Caf&eacute; &nbsp;x &mdash; y",
+          link: "https://e.dev/html",
+          pubDate: "Wed, 18 Nov 2026 10:00:00 GMT",
+        }),
+      ),
+    );
+    expect(items[0].title).toBe("Caf&eacute; &nbsp;x &mdash; y");
+  });
+
+  it("reads the CET and CEST abbreviations as European offsets", () => {
+    const items = parseRss(
+      feed(
+        item({
+          title: "Invierno",
+          link: "https://e.dev/cet",
+          pubDate: "Wed, 18 Nov 2026 10:00:00 CET",
+        }) +
+          item({
+            title: "Verano",
+            link: "https://e.dev/cest",
+            pubDate: "Wed, 18 Jul 2026 10:00:00 CEST",
+          }),
+      ),
+    );
+    expect(items.map((entry) => entry.date.toISOString())).toEqual([
+      "2026-11-18T09:00:00.000Z",
+      "2026-07-18T08:00:00.000Z",
+    ]);
+  });
+
   it("skips a date that does not exist in the calendar", () => {
     const items = parseRss(
       feed(
