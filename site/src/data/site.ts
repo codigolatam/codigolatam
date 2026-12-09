@@ -12,8 +12,3 @@ export const site = {
 export const newsletter = {
   action: "",
 } as const;
-
-export const ecosystem = {
-  name: "LATAM 2055",
-  url: "https://www.latam2055.com",
-} as const;
