@@ -124,6 +124,6 @@ Expectativas:
 
 ## Revisión
 
-- Subagente: [fecha] — [Aprueba | Solicita cambios]
+- Subagente: 2026-12-09 — Solicita cambios (revisión adversarial de la rama. Atendidos: prototipos en entidades, espacios de CDATA en contenido mixto, fechas sin zona, orden con elementos desordenados, expectativa de entidades HTML y nombre del medio como texto del `h3`. Pendientes de decisión del usuario: codificación ISO-8859-1 de los feeds, tope de tamaño de la lectura, tolerancia a un `&` sin escapar, fechas inexistentes como 31 de febrero)
 - Usuario (ejecución): [fecha] — [Aprueba | Solicita cambios]
 - Usuario (cierre): [fecha] — [Aprueba | Solicita cambios]
