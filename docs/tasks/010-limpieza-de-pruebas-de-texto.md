@@ -46,13 +46,15 @@ Retirar o reescribir las pruebas que comparan texto visible en español (avisos,
 ## Desviaciones del plan
 
 - Gancho estructural: `LatestArticles.astro` no tenía marca para su estado vacío. Se añade `class="empty"` al párrafo, igual que `Portfolio.astro`, para que las pruebas de ese estado comprueben algo. Ningún otro componente cambia.
-- Ganchos usados en pruebas: `class="empty"`, `class="medium"`, `class="field-error"` e `id="latest-articles"`.
-- Retirada: la prueba de la frase sobre el grupo y de que cada medio publica sus artículos. Era copy, no comportamiento. El nombre del grupo se comprueba dentro de la sección de autoría.
-- Títulos de prueba: los títulos en español de los feeds de prueba (`rss.test.ts`, `articles.test.ts`) y del fixture de la portada y de los datos estructurados pasan a palabras neutras en inglés. Las pruebas de decodificación de entidades, CDATA y orden conservan su cobertura.
-- Conservadas por ser funcionalidad: `articles.test.ts`, donde «Niño» y «Niño y café» son la sonda de decodificación (un BOM UTF-8 que declara UTF-16, y un Latin-1 declarado). Las demás cadenas en español de esas pruebas son entradas, no aserciones de copy.
-- `inLanguage` se comprueba con un patrón de código de idioma, no con el valor fijo.
-- Fecha visible: se comprueba que el elemento `<time>` tiene texto, no el texto concreto del formato.
-- Renombrada: la prueba del dominio canónico (ahora el host `www`).
+- Ganchos usados en pruebas: `class="empty"`, `class="medium"`, `class="field-error"`, `id="latest-articles"` y el `aria-label` de la navegación comprobado como atributo no vacío.
+- Estado vacío: se decide no comprobar el texto del mensaje de «sin artículos» ni de «sin medios»; el estado se comprueba con su gancho.
+- Retirada: la prueba de la frase sobre el grupo y de que cada medio publica sus artículos (copy). Del resto de pruebas de copy solo se quitan aserciones de texto fijo: el h1 de la portada se comprueba como único y no igual al nombre del sitio; el encabezado de autoría se comprueba como h2 con texto; la prueba de lista omitida ya no fija la frase «ve al medio que lo publicó».
+- Valores de datos: `site.test.ts` comprueba que el nombre del sitio no está vacío, no su valor literal. La prueba del código de idioma comprueba el formato del código (`inLanguage`), no el valor `es`.
+- Títulos de prueba: los títulos de entradas, el nombre del canal y los títulos de los feeds de prueba pasan a inglés, en `rss.test.ts`, `articles.test.ts`, `seo.test.ts`, `base-layout.test.ts`, `latest-articles.test.ts`, `home-page.test.ts` y `structured-data.test.ts`. Los campos `focus` y `audience` de los medios de prueba siguen en español: ninguna prueba los compara.
+- Conservadas por ser funcionalidad: «Niño» y «Niño y café» en `articles.test.ts`, la sonda de decodificación de caracteres no ASCII (un BOM UTF-8 que declara UTF-16, y un Latin-1 declarado).
+- Fecha visible: el texto del `<time>` debe contener el día 19, que es el día en UTC de la entrada, sin fijar el formato de la fecha. Así la prueba falla si la zona horaria cambia.
+- Formulario: la prueba del error comprueba que el mensaje de «correo no válido» tiene texto, sin fijar el texto.
+- Renombrada: la prueba del dominio canónico pasa de «apex» a «canonical host». El valor no cambia.
 
 ## Revisión
 
