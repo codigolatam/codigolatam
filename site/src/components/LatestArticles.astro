@@ -1,33 +1,55 @@
 ---
-export interface Article {
-  title: string;
-  url: string;
-}
+import type { MediaArticles } from "../data/articles";
 
 interface Props {
-  // Insertion point for the RSS aggregation (task 007): it fills this list.
-  items?: readonly Article[];
+  blocks?: readonly MediaArticles[];
 }
 
-const { items = [] } = Astro.props;
+const { blocks = [] } = Astro.props;
+const visible = blocks.filter((block) => block.articles.length > 0);
+const dateFormat = new Intl.DateTimeFormat("es", {
+  dateStyle: "long",
+  timeZone: "UTC",
+});
 ---
 
 <section class="latest" aria-labelledby="latest-articles">
   <h2 id="latest-articles">Últimos artículos</h2>
-  {items.length === 0 ? (
+  {visible.length === 0 ? (
     <p>Los artículos de los medios aparecerán aquí próximamente.</p>
   ) : (
-    <ul>
-      {items.map((item) => (
-        <li>
-          <a href={item.url}>{item.title}</a>
-        </li>
-      ))}
-    </ul>
+    visible.map((block) => (
+      <div class="medium">
+        <h3>
+          <a href={block.url}>{block.name}</a>
+        </h3>
+        <ul>
+          {block.articles.map((article) => (
+            <li>
+              <a href={article.url}>{article.title}</a>
+              <time datetime={article.date.toISOString()}>
+                {dateFormat.format(article.date)}
+              </time>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))
   )}
 </section>
 
 <style>
+  .latest .medium + .medium {
+    margin-top: var(--space-6);
+  }
+
+  /* The medium's name is body size in title weight, as in the portfolio. */
+  .latest h3 {
+    margin: 0 0 var(--space-2);
+    font-size: var(--font-size-body);
+    font-weight: var(--font-weight-title);
+  }
+
   .latest ul {
     display: grid;
     gap: var(--space-2);
@@ -36,10 +58,22 @@ const { items = [] } = Astro.props;
     list-style: none;
   }
 
+  .latest li {
+    display: grid;
+    gap: var(--space-1);
+  }
+
   .latest a {
     display: inline-flex;
     align-items: center;
     min-height: var(--target-min);
+  }
+
+  .latest time {
+    font-family: var(--font-mono);
+    font-size: var(--font-size-data);
+    line-height: var(--line-height-data);
+    color: var(--color-text-muted);
   }
 
   .latest p {
