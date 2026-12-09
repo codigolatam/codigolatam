@@ -24,7 +24,7 @@ function rss(...links: string[]): string {
   const items = links
     .map(
       (link, index) =>
-        `<item><title>Artículo ${index + 1}</title><link>${link}</link><pubDate>${new Date(
+        `<item><title>Article ${index + 1}</title><link>${link}</link><pubDate>${new Date(
           Date.UTC(2026, 10, 20 - index),
         ).toUTCString()}</pubDate></item>`,
     )

@@ -192,7 +192,7 @@ describe("rss reader", () => {
     const items = parseRss(
       feed(
         item({
-          title: "Día inexistente",
+          title: "Fecha inválida",
           link: "https://e.dev/31-feb",
           pubDate: "Tue, 31 Feb 2026 10:00:00 GMT",
         }) +
@@ -239,7 +239,7 @@ describe("rss reader", () => {
     const items = parseRss(
       feed(
         item({
-          title: "Año 27",
+          title: "Veintisiete",
           link: "https://e.dev/27",
           pubDate: "Mon, 29 Feb 27 10:00:00 GMT",
         }) +
