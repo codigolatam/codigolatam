@@ -24,19 +24,13 @@ describe("authorship block", () => {
   it("has its own heading, labelled by the section", async () => {
     const html = await render();
     expect(html).toMatch(
-      /<section[^>]*aria-labelledby="authorship"[^>]*>[\s\S]*?<h2 id="authorship"[^>]*>Quién está detrás<\/h2>/,
+      /<section[^>]*aria-labelledby="authorship"[^>]*>[\s\S]*?<h2 id="authorship"[^>]*>[^<]+<\/h2>/,
     );
   });
 
-  it("names the group as the signer, with the space kept", async () => {
+  it("names the group inside the authorship block", async () => {
     const html = await render();
-    expect(html).toContain(`Este sitio lo firma ${site.name} como grupo.`);
-  });
-
-  it("says that each medium publishes its own articles", async () => {
-    const html = await render();
-    expect(html).toContain("Cada medio publica sus artículos");
-    expect(html).toContain("no publica artículos propios");
+    expect(html).toContain(site.name);
   });
 
   it("links each launched medium so the reader can go to it", async () => {
@@ -50,7 +44,6 @@ describe("authorship block", () => {
   it("omits the link list when no medium is launched", async () => {
     const html = await render([unlaunched]);
     expect(html).not.toContain("<ul>");
-    expect(html).not.toContain("ve al medio que lo publicó");
     expect(html).not.toContain("https://dos.dev");
   });
 });

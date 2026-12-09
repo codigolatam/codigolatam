@@ -24,14 +24,14 @@ describe("rss reader", () => {
     const items = parseRss(
       feed(
         item({
-          title: "Un artículo",
+          title: "Uno",
           link: "https://example.dev/articulo/",
           pubDate: "Thu, 19 Nov 2026 23:37:30 GMT",
         }),
       ),
     );
     expect(items).toHaveLength(1);
-    expect(items[0].title).toBe("Un artículo");
+    expect(items[0].title).toBe("Uno");
     expect(items[0].url).toBe("https://example.dev/articulo/");
     expect(items[0].date.toISOString()).toBe("2026-11-19T23:37:30.000Z");
   });
@@ -62,7 +62,7 @@ describe("rss reader", () => {
     const items = parseRss(
       feed(
         item({
-          title: "<![CDATA[Cómo &amp; por qué]]>",
+          title: "<![CDATA[Uno &amp; dos]]>",
           link: "https://e.dev/cdata",
           pubDate: "Wed, 18 Nov 2026 10:00:00 GMT",
         }) +
@@ -73,7 +73,7 @@ describe("rss reader", () => {
           }),
       ),
     );
-    expect(items[0].title).toBe("Cómo &amp; por qué");
+    expect(items[0].title).toBe("Uno &amp; dos");
     expect(items[1].title).toBe("Props & — — <b>");
   });
 
@@ -107,26 +107,26 @@ describe("rss reader", () => {
     const items = parseRss(
       feed(
         item({
-          title: "Uso &constructor; y &toString; aquí",
+          title: "Uso &constructor; &toString;",
           link: "https://e.dev/heredadas",
           pubDate: "Wed, 18 Nov 2026 10:00:00 GMT",
         }),
       ),
     );
-    expect(items[0].title).toBe("Uso &constructor; y &toString; aquí");
+    expect(items[0].title).toBe("Uso &constructor; &toString;");
   });
 
   it("keeps the spaces around a CDATA section in mixed content", () => {
     const items = parseRss(
       feed(
         item({
-          title: "Hola <![CDATA[mundo]]> fin",
+          title: "Uno <![CDATA[dos]]> tres",
           link: "https://e.dev/mixto",
           pubDate: "Wed, 18 Nov 2026 10:00:00 GMT",
         }),
       ),
     );
-    expect(items[0].title).toBe("Hola mundo fin");
+    expect(items[0].title).toBe("Uno dos tres");
   });
 
   it("keeps titles that look like numbers or booleans as text", () => {
@@ -197,13 +197,13 @@ describe("rss reader", () => {
           pubDate: "Tue, 31 Feb 2026 10:00:00 GMT",
         }) +
           item({
-            title: "Año bisiesto",
+            title: "Bisiesto",
             link: "https://e.dev/29-feb",
             pubDate: "Tue, 29 Feb 2028 10:00:00 GMT",
           }),
       ),
     );
-    expect(items.map((entry) => entry.title)).toEqual(["Año bisiesto"]);
+    expect(items.map((entry) => entry.title)).toEqual(["Bisiesto"]);
   });
 
   it("reads a date without zone as GMT, whatever the machine time zone", () => {
@@ -244,18 +244,18 @@ describe("rss reader", () => {
           pubDate: "Mon, 29 Feb 27 10:00:00 GMT",
         }) +
           item({
-            title: "Año 28",
+            title: "28",
             link: "https://e.dev/28",
             pubDate: "Tue, 29 Feb 28 10:00:00 GMT",
           }) +
           item({
-            title: "Año 99",
+            title: "99",
             link: "https://e.dev/99",
             pubDate: "Mon, 15 Nov 99 10:00:00 GMT",
           }),
       ),
     );
-    expect(items.map((entry) => entry.title)).toEqual(["Año 28", "Año 99"]);
+    expect(items.map((entry) => entry.title)).toEqual(["28", "99"]);
     expect(items[0].date.getUTCFullYear()).toBe(2028);
     expect(items[1].date.getUTCFullYear()).toBe(1999);
   });

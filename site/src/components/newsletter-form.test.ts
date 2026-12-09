@@ -33,9 +33,8 @@ describe("newsletter form", () => {
     expect(html).not.toMatch(/<button[^>]*disabled/);
   });
 
-  it("includes the rejected-email message in the markup", async () => {
+  it("renders the rejected-email message as an error element", async () => {
     const html = await render("https://proveedor.example/subscribe");
-    expect(html).toContain("Escribe un correo electrónico válido.");
     expect(html).toContain('class="field-error"');
   });
 

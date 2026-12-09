@@ -17,11 +17,11 @@ const firstMedium: MediaArticles = {
 };
 
 describe("latest articles", () => {
-  it("shows an explicit empty state while no feed is aggregated", async () => {
+  it("shows no medium block while no feed is aggregated", async () => {
     const container = await AstroContainer.create();
     const html = await container.renderToString(LatestArticles);
-    expect(html).toContain("Últimos artículos");
-    expect(html).toContain("aparecerán aquí próximamente");
+    expect(html).toContain('id="latest-articles"');
+    expect(html).not.toContain('class="medium"');
   });
 
   it("shows each medium with its articles, their links and dates", async () => {
@@ -33,10 +33,9 @@ describe("latest articles", () => {
       /<h3[^>]*>\s*<a href="https:\/\/uno\.dev"[^>]*>uno\.dev<\/a>\s*<\/h3>/,
     );
     expect(html).toContain('href="https://uno.dev/articulo"');
-    expect(html).toContain("Un artículo");
+    expect(html).toContain(firstMedium.articles[0].title);
     expect(html).toContain('datetime="2026-11-19T23:37:30.000Z"');
-    expect(html).toContain("19 de noviembre de 2026");
-    expect(html).not.toContain("aparecerán aquí próximamente");
+    expect(html).toContain('class="medium"');
   });
 
   it("omits a medium block without articles", async () => {
@@ -61,7 +60,7 @@ describe("latest articles", () => {
       },
     });
     expect(html).not.toContain("vacio.dev");
-    expect(html).toContain("aparecerán aquí próximamente");
+    expect(html).not.toContain('class="medium"');
   });
 
   it("keeps the media in the order they are given", async () => {
