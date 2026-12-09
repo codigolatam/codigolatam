@@ -123,9 +123,11 @@ describe("rss reader", () => {
     );
   });
 
-  it("rejects malformed XML without a channel", () => {
-    expect(() => parseRss('<rss version="2.0"><item>')).toThrow(
-      "not an RSS 2.0 feed",
-    );
+  it("rejects malformed XML before reading any item", () => {
+    expect(() =>
+      parseRss(
+        '<rss version="2.0"><channel><item><title>Roto</title><link>https://e.dev/roto</link>',
+      ),
+    ).toThrow("malformed XML");
   });
 });
