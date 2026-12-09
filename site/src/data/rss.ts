@@ -1,4 +1,4 @@
-import { XMLParser } from "fast-xml-parser";
+import { XMLParser, type EntityDecoderOptions } from "fast-xml-parser";
 import { SyntaxValidator } from "fast-xml-validator";
 
 export interface FeedItem {
@@ -7,14 +7,46 @@ export interface FeedItem {
   date: Date;
 }
 
-// Items are always arrays, even when a channel has a single one. Named and
-// numeric HTML entities are decoded; CDATA sections stay literal.
-// `htmlEntities` is deprecated upstream in favour of `entityDecoder`, whose
-// interface is stateful; it stays until the reader needs more than this.
+// RSS 2.0 is XML, so only XML's five named entities and numeric character
+// references can appear. They are decoded here in a single pass: an encoded
+// ampersand (`&amp;#8212;`) becomes `&#8212;`, never a dash.
+const XML_NAMED_ENTITIES: Record<string, string> = {
+  amp: "&",
+  lt: "<",
+  gt: ">",
+  quot: '"',
+  apos: "'",
+};
+
+function decodeEntity(entity: string, body: string): string {
+  if (body.startsWith("#")) {
+    const hex = body[1] === "x" || body[1] === "X";
+    const code = Number.parseInt(body.slice(hex ? 2 : 1), hex ? 16 : 10);
+    const valid = Number.isInteger(code) && code >= 0 && code <= 0x10ffff;
+    return valid ? String.fromCodePoint(code) : entity;
+  }
+  return XML_NAMED_ENTITIES[body] ?? entity;
+}
+
+// Plugged into the parser so that CDATA sections, which the parser does not
+// send through it, stay literal.
+const entityDecoder: EntityDecoderOptions = {
+  setExternalEntities: () => {},
+  addInputEntities: () => {},
+  reset: () => {},
+  setXmlVersion: () => {},
+  decode: (text) =>
+    text.replace(
+      /&(#[xX][0-9a-fA-F]+|#[0-9]+|[a-zA-Z]+);/g,
+      (entity, body: string) => decodeEntity(entity, body),
+    ),
+};
+
+// Items are always arrays, even when a channel has a single one.
 const parser = new XMLParser({
   ignoreAttributes: true,
   isArray: (name) => name === "item",
-  htmlEntities: true,
+  entityDecoder,
   trimValues: true,
 });
 

@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { fetchMediaArticles, type Fetcher } from "./articles";
-import type { Media } from "./media";
+import { directory, type Media } from "./media";
 
 function medium(name: string, feed?: string): Media {
   return {
@@ -39,6 +39,7 @@ function fetcherFrom(
 }
 
 afterEach(() => {
+  vi.unstubAllGlobals();
   vi.restoreAllMocks();
 });
 
@@ -164,5 +165,48 @@ describe("latest articles per medium", () => {
     );
     const init = fetcher.mock.calls[0][1];
     expect(init?.signal).toBeInstanceOf(AbortSignal);
+  });
+
+  it("empties the block of a feed that exceeds the timeout, and keeps the others", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    // Answers only when its signal aborts, as a stalled connection would.
+    const stalled: Fetcher = (_url, init) =>
+      new Promise<Response>((_resolve, reject) => {
+        init?.signal?.addEventListener("abort", () =>
+          reject(init.signal?.reason),
+        );
+      });
+    const blocks = await fetchMediaArticles(
+      [
+        medium("lento.dev", "https://lento.dev/rss.xml"),
+        medium("rapido.dev", "https://rapido.dev/rss.xml"),
+      ],
+      (url, init) =>
+        url === "https://lento.dev/rss.xml"
+          ? stalled(url, init)
+          : Promise.resolve(new Response(rss("https://rapido.dev/post"))),
+      20,
+    );
+    expect(blocks[0].articles).toEqual([]);
+    expect(blocks[1].articles.map((article) => article.url)).toEqual([
+      "https://rapido.dev/post",
+    ]);
+    expect(warn).toHaveBeenCalledWith(
+      expect.stringContaining("lento.dev: feed omitted"),
+    );
+  });
+
+  it("reads only the launched media by default", async () => {
+    const fetch = vi.fn(
+      async () => new Response(rss("https://fronteando.dev/post")),
+    );
+    vi.stubGlobal("fetch", fetch);
+    const blocks = await fetchMediaArticles();
+    expect(blocks.map((block) => block.name)).toEqual(
+      directory().map((item) => item.name),
+    );
+    expect(fetch).toHaveBeenCalledTimes(
+      directory().filter((item) => item.feed !== undefined).length,
+    );
   });
 });

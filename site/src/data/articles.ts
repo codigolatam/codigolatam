@@ -29,13 +29,14 @@ function isHttps(url: string): boolean {
 async function loadArticles(
   medium: Media,
   fetcher: Fetcher,
+  timeoutMs: number,
 ): Promise<Article[]> {
   if (medium.feed === undefined) {
     return [];
   }
   try {
     const response = await fetcher(medium.feed, {
-      signal: AbortSignal.timeout(FEED_TIMEOUT_MS),
+      signal: AbortSignal.timeout(timeoutMs),
     });
     if (!response.ok) {
       throw new Error(`HTTP ${response.status}`);
@@ -54,17 +55,19 @@ async function loadArticles(
 
 /**
  * Latest articles of each medium, read from its RSS feed at build time, in
- * the order of the source. Media without a feed make no request.
+ * the order of the source. Media without a feed make no request. The timeout
+ * is a parameter only so that tests can exercise it without waiting.
  */
 export async function fetchMediaArticles(
   source: readonly Media[] = directory(),
   fetcher: Fetcher = (url, init) => fetch(url, init),
+  timeoutMs: number = FEED_TIMEOUT_MS,
 ): Promise<MediaArticles[]> {
   return Promise.all(
     source.map(async (medium) => ({
       name: medium.name,
       url: medium.url,
-      articles: await loadArticles(medium, fetcher),
+      articles: await loadArticles(medium, fetcher, timeoutMs),
     })),
   );
 }
