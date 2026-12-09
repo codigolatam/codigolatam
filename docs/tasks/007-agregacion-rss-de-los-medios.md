@@ -116,7 +116,7 @@ Expectativas:
 
 ## Desviaciones del plan
 
-- El lector de RSS es propio y no usa la dependencia `fast-xml-parser` que el plan ofrecía como alternativa. Motivo: el entorno de trabajo no tiene npm para instalar la dependencia ni para actualizar el lockfile, y el subconjunto de RSS 2.0 que usan los medios es acotado. Decisión: lector propio en `site/src/data/rss.ts`, con pruebas que cubren CDATA, entidades y los errores; si se prefiere la dependencia, el cambio queda acotado a ese módulo.
+- El lector de RSS usa `fast-xml-parser` y `fast-xml-validator`, en lugar del lector propio con el que se implementó primero. Motivo: el primer intento de no añadir dependencias se apoyó en que el entorno no tenía npm, y npm sí está disponible; el usuario lo indicó y la dependencia es la alternativa recomendada del plan. Decisión: `site/src/data/rss.ts` delega el análisis y la validación en las dos librerías; `fast-xml-validator` se usa porque `XMLValidator` de `fast-xml-parser` está marcado como obsoleto. `htmlEntities` también está marcado como obsoleto upstream y se mantiene, documentado en el propio módulo, porque su reemplazo (`entityDecoder`) es una interfaz de bajo nivel. Las dependencias no tienen vulnerabilidades conocidas en producción (`npm audit --omit=dev`).
 - Los artículos sin título, sin enlace o sin fecha válida se omiten. No estaba en el plan: sin fecha no se pueden ordenar ni mostrar, y sin enlace no hay artículo que enlazar.
 - Las fechas se formatean en UTC para que el build sea reproducible con independencia de la zona horaria de la máquina. No estaba en el plan.
 - Se añadió la prueba de que cada medio lanzado tiene su `feed` en `media.test.ts`. No estaba listada en la suite, pero cubre el criterio de añadir un medio solo con su URL.
