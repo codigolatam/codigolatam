@@ -8,7 +8,7 @@ import Home from "../pages/index.astro";
 import NotFound from "../pages/404.astro";
 
 // The home page reads feeds at build time: the tests answer them locally.
-const FEED_XML = `<rss version="2.0"><channel><title>Fronteando</title><item><title>Artículo de prueba</title><link>https://www.fronteando.dev/articulos/prueba/</link><pubDate>Thu, 19 Nov 2026 23:37:30 GMT</pubDate></item></channel></rss>`;
+const FEED_XML = `<rss version="2.0"><channel><title>Fronteando</title><item><title>Sample article</title><link>https://www.fronteando.dev/articulos/prueba/</link><pubDate>Thu, 19 Nov 2026 23:37:30 GMT</pubDate></item></channel></rss>`;
 
 beforeEach(() => {
   vi.stubGlobal("fetch", async () => new Response(FEED_XML, { status: 200 }));

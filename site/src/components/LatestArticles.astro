@@ -16,7 +16,9 @@ const dateFormat = new Intl.DateTimeFormat("es", {
 <section class="latest" aria-labelledby="latest-articles">
   <h2 id="latest-articles">Últimos artículos</h2>
   {visible.length === 0 ? (
-    <p>Los artículos de los medios aparecerán aquí próximamente.</p>
+    <p class="empty">
+      Los artículos de los medios aparecerán aquí próximamente.
+    </p>
   ) : (
     visible.map((block) => (
       <div class="medium">

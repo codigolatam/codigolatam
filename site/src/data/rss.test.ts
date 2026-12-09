@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { parseRss } from "./rss";
 
 function feed(items: string): string {
-  return `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Canal</title><link>https://example.dev/</link>${items}</channel></rss>`;
+  return `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Feed</title><link>https://example.dev/</link>${items}</channel></rss>`;
 }
 
 function item(fields: {
@@ -24,14 +24,14 @@ describe("rss reader", () => {
     const items = parseRss(
       feed(
         item({
-          title: "Un artículo",
+          title: "One",
           link: "https://example.dev/articulo/",
           pubDate: "Thu, 19 Nov 2026 23:37:30 GMT",
         }),
       ),
     );
     expect(items).toHaveLength(1);
-    expect(items[0].title).toBe("Un artículo");
+    expect(items[0].title).toBe("One");
     expect(items[0].url).toBe("https://example.dev/articulo/");
     expect(items[0].date.toISOString()).toBe("2026-11-19T23:37:30.000Z");
   });
@@ -44,25 +44,25 @@ describe("rss reader", () => {
     const items = parseRss(
       feed(
         item({
-          title: "Primero",
+          title: "First",
           link: "https://e.dev/1",
           pubDate: "Wed, 18 Nov 2026 10:00:00 GMT",
         }) +
           item({
-            title: "Segundo",
+            title: "Second",
             link: "https://e.dev/2",
             pubDate: "Tue, 17 Nov 2026 10:00:00 GMT",
           }),
       ),
     );
-    expect(items.map((entry) => entry.title)).toEqual(["Primero", "Segundo"]);
+    expect(items.map((entry) => entry.title)).toEqual(["First", "Second"]);
   });
 
   it("reads CDATA titles literally and decodes entities outside them", () => {
     const items = parseRss(
       feed(
         item({
-          title: "<![CDATA[Cómo &amp; por qué]]>",
+          title: "<![CDATA[One &amp; two]]>",
           link: "https://e.dev/cdata",
           pubDate: "Wed, 18 Nov 2026 10:00:00 GMT",
         }) +
@@ -73,7 +73,7 @@ describe("rss reader", () => {
           }),
       ),
     );
-    expect(items[0].title).toBe("Cómo &amp; por qué");
+    expect(items[0].title).toBe("One &amp; two");
     expect(items[1].title).toBe("Props & — — <b>");
   });
 
@@ -81,52 +81,52 @@ describe("rss reader", () => {
     const items = parseRss(
       feed(
         item({
-          title: "Entidad &amp;#8212; escrita",
+          title: "Entity &amp;#8212; written",
           link: "https://e.dev/doble",
           pubDate: "Wed, 18 Nov 2026 10:00:00 GMT",
         }),
       ),
     );
-    expect(items[0].title).toBe("Entidad &#8212; escrita");
+    expect(items[0].title).toBe("Entity &#8212; written");
   });
 
   it("keeps references to code points XML forbids as written", () => {
     const items = parseRss(
       feed(
         item({
-          title: "Nulo &#0; sustituto &#xD800; y &#x1F600;",
+          title: "Null &#0; sub &#xD800; and &#x1F600;",
           link: "https://e.dev/prohibidos",
           pubDate: "Wed, 18 Nov 2026 10:00:00 GMT",
         }),
       ),
     );
-    expect(items[0].title).toBe("Nulo &#0; sustituto &#xD800; y 😀");
+    expect(items[0].title).toBe("Null &#0; sub &#xD800; and 😀");
   });
 
   it("keeps names inherited from Object.prototype as written", () => {
     const items = parseRss(
       feed(
         item({
-          title: "Uso &constructor; y &toString; aquí",
+          title: "Use &constructor; &toString;",
           link: "https://e.dev/heredadas",
           pubDate: "Wed, 18 Nov 2026 10:00:00 GMT",
         }),
       ),
     );
-    expect(items[0].title).toBe("Uso &constructor; y &toString; aquí");
+    expect(items[0].title).toBe("Use &constructor; &toString;");
   });
 
   it("keeps the spaces around a CDATA section in mixed content", () => {
     const items = parseRss(
       feed(
         item({
-          title: "Hola <![CDATA[mundo]]> fin",
+          title: "One <![CDATA[two]]> three",
           link: "https://e.dev/mixto",
           pubDate: "Wed, 18 Nov 2026 10:00:00 GMT",
         }),
       ),
     );
-    expect(items[0].title).toBe("Hola mundo fin");
+    expect(items[0].title).toBe("One two three");
   });
 
   it("keeps titles that look like numbers or booleans as text", () => {
@@ -158,25 +158,25 @@ describe("rss reader", () => {
     const items = parseRss(
       feed(
         item({
-          title: "Caf&eacute; &nbsp;x &mdash; y",
+          title: "Name &eacute; &nbsp;x &mdash; y",
           link: "https://e.dev/html",
           pubDate: "Wed, 18 Nov 2026 10:00:00 GMT",
         }),
       ),
     );
-    expect(items[0].title).toBe("Caf&eacute; &nbsp;x &mdash; y");
+    expect(items[0].title).toBe("Name &eacute; &nbsp;x &mdash; y");
   });
 
   it("reads the CET and CEST abbreviations as European offsets", () => {
     const items = parseRss(
       feed(
         item({
-          title: "Invierno",
+          title: "Winter",
           link: "https://e.dev/cet",
           pubDate: "Wed, 18 Nov 2026 10:00:00 CET",
         }) +
           item({
-            title: "Verano",
+            title: "Summer",
             link: "https://e.dev/cest",
             pubDate: "Wed, 18 Jul 2026 10:00:00 CEST",
           }),
@@ -192,18 +192,18 @@ describe("rss reader", () => {
     const items = parseRss(
       feed(
         item({
-          title: "Día inexistente",
+          title: "Invalid date",
           link: "https://e.dev/31-feb",
           pubDate: "Tue, 31 Feb 2026 10:00:00 GMT",
         }) +
           item({
-            title: "Año bisiesto",
+            title: "Leap",
             link: "https://e.dev/29-feb",
             pubDate: "Tue, 29 Feb 2028 10:00:00 GMT",
           }),
       ),
     );
-    expect(items.map((entry) => entry.title)).toEqual(["Año bisiesto"]);
+    expect(items.map((entry) => entry.title)).toEqual(["Leap"]);
   });
 
   it("reads a date without zone as GMT, whatever the machine time zone", () => {
@@ -216,7 +216,7 @@ describe("rss reader", () => {
         const items = parseRss(
           feed(
             item({
-              title: "Sin zona",
+              title: "No zone",
               link: "https://e.dev/sin-zona",
               pubDate: "Wed, 18 Nov 2026 10:00:00",
             }),
@@ -239,23 +239,23 @@ describe("rss reader", () => {
     const items = parseRss(
       feed(
         item({
-          title: "Año 27",
+          title: "Twenty-seven",
           link: "https://e.dev/27",
           pubDate: "Mon, 29 Feb 27 10:00:00 GMT",
         }) +
           item({
-            title: "Año 28",
+            title: "28",
             link: "https://e.dev/28",
             pubDate: "Tue, 29 Feb 28 10:00:00 GMT",
           }) +
           item({
-            title: "Año 99",
+            title: "99",
             link: "https://e.dev/99",
             pubDate: "Mon, 15 Nov 99 10:00:00 GMT",
           }),
       ),
     );
-    expect(items.map((entry) => entry.title)).toEqual(["Año 28", "Año 99"]);
+    expect(items.map((entry) => entry.title)).toEqual(["28", "99"]);
     expect(items[0].date.getUTCFullYear()).toBe(2028);
     expect(items[1].date.getUTCFullYear()).toBe(1999);
   });
@@ -264,13 +264,13 @@ describe("rss reader", () => {
     const items = parseRss(
       feed(
         item({
-          title: "Raro &#99999999; &unknown;",
+          title: "Odd &#99999999; &unknown;",
           link: "https://e.dev/raro",
           pubDate: "Wed, 18 Nov 2026 10:00:00 GMT",
         }),
       ),
     );
-    expect(items[0].title).toBe("Raro &#99999999; &unknown;");
+    expect(items[0].title).toBe("Odd &#99999999; &unknown;");
   });
 
   it("skips items without a title, a link or a valid date", () => {
@@ -281,23 +281,23 @@ describe("rss reader", () => {
           pubDate: "Wed, 18 Nov 2026 10:00:00 GMT",
         }) +
           item({
-            title: "Sin enlace",
+            title: "No link",
             pubDate: "Wed, 18 Nov 2026 10:00:00 GMT",
           }) +
-          item({ title: "Sin fecha", link: "https://e.dev/sin-fecha" }) +
+          item({ title: "No date", link: "https://e.dev/sin-fecha" }) +
           item({
-            title: "Fecha rota",
+            title: "Broken date",
             link: "https://e.dev/rota",
             pubDate: "no es una fecha",
           }) +
           item({
-            title: "Completo",
+            title: "Complete",
             link: "https://e.dev/completo",
             pubDate: "Wed, 18 Nov 2026 10:00:00 GMT",
           }),
       ),
     );
-    expect(items.map((entry) => entry.title)).toEqual(["Completo"]);
+    expect(items.map((entry) => entry.title)).toEqual(["Complete"]);
   });
 
   it("rejects a document that is not an RSS 2.0 channel", () => {
@@ -309,7 +309,7 @@ describe("rss reader", () => {
   it("rejects malformed XML before reading any item", () => {
     expect(() =>
       parseRss(
-        '<rss version="2.0"><channel><item><title>Roto</title><link>https://e.dev/roto</link>',
+        '<rss version="2.0"><channel><item><title>Broken</title><link>https://e.dev/roto</link>',
       ),
     ).toThrow("malformed XML");
   });

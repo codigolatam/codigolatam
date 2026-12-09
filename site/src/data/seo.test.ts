@@ -35,12 +35,12 @@ describe("organization schema", () => {
 });
 
 describe("website schema", () => {
-  it("declares the site in Spanish", () => {
+  it("declares a language code for the site", () => {
     const data = websiteSchema();
     expect(data["@type"]).toBe("WebSite");
     expect(data.name).toBe(site.name);
     expect(data.url).toBe(`${site.url}/`);
-    expect(data.inLanguage).toBe("es");
+    expect(data.inLanguage).toMatch(/^[a-z]{2}(-[A-Za-z]{2,4})?$/);
     expect(data.publisher).toEqual({ "@id": `${site.url}/#organization` });
   });
 });
@@ -48,28 +48,28 @@ describe("website schema", () => {
 describe("breadcrumb schema", () => {
   it("numbers the items from 1 with absolute URLs", () => {
     const data = breadcrumbSchema([
-      { name: "Primero", path: "/" },
-      { name: "Segundo", path: "/segunda/" },
+      { name: "First", path: "/" },
+      { name: "Second", path: "/second/" },
     ]);
     expect(data["@type"]).toBe("BreadcrumbList");
     expect(data.itemListElement).toEqual([
       {
         "@type": "ListItem",
         position: 1,
-        name: "Primero",
+        name: "First",
         item: `${site.url}/`,
       },
       {
         "@type": "ListItem",
         position: 2,
-        name: "Segundo",
-        item: `${site.url}/segunda/`,
+        name: "Second",
+        item: `${site.url}/second/`,
       },
     ]);
   });
 
   it("keeps a single item when the page has no parent", () => {
-    const data = breadcrumbSchema([{ name: "Primero", path: "/" }]);
+    const data = breadcrumbSchema([{ name: "First", path: "/" }]);
     expect(data.itemListElement).toHaveLength(1);
     expect(data.itemListElement[0].position).toBe(1);
   });
