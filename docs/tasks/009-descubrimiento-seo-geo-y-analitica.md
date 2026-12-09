@@ -2,7 +2,7 @@
 
 ## Estado
 
-**[ ] Pendiente** | [~] En progreso | [r] En revisión | [x] Completada | [!] Bloqueada
+[ ] Pendiente | **[~] En progreso** | [r] En revisión | [x] Completada | [!] Bloqueada
 
 ## Tipo
 
@@ -48,6 +48,81 @@ Que el sitio sea encontrable por personas y citable por LLMs: metadatos completo
 ## Notas
 
 - `llms.txt` declara qué es el sitio y a dónde apunta, en la misma voz del brief; es contrato para lectores-LLM, no copia de marketing.
+
+## Contexto
+
+- Archivos similares:
+  - `site/src/layouts/Base.astro`: marco de todas las páginas; ya emite `title`, `description` y `meta author`. Aquí van canonical, Open Graph y el hueco para datos estructurados.
+  - `site/src/pages/index.astro` y `site/src/pages/acerca.astro`: páginas que llevan JSON-LD (portada: Organization y WebSite; Acerca: BreadcrumbList).
+  - `site/src/data/site.ts`: ya tiene `url` del sitio y el patrón de dato vacío hasta conectar un servicio (`newsletter.action`); la analítica sigue ese patrón.
+  - `site/astro.config.mjs`: ya define `site: site.url`, así que las URL absolutas están disponibles.
+- Patrones:
+  - Texto visible en español; identificadores, archivos de prueba y nombres de pruebas en inglés (`AGENTS.md`).
+  - Lógica pura en `src/data/` con pruebas unitarias; componentes con `experimental_AstroContainer`.
+  - Sin literales de color ni espaciado: la capa de descubrimiento no tiene estilos nuevos.
+- Dominio: ninguna aplica (el proyecto no tiene documentación de dominio).
+- Producto: ninguna aplica (el proyecto no tiene documentación de producto).
+- PRD: ninguna aplica (la tarea está en la agrupación General, sin PRD).
+- Lecciones: ninguna aplica (no existe `docs/lessons`).
+- Decisiones: ninguna aplica (no existe `docs/decisions`). Decisiones del brief que afectan la tarea: la 3 (autoría) ya está resuelta en 008; la 4 (marca) sigue abierta y no toca esta tarea.
+- Fuentes adicionales:
+  - `BRIEF.md` 4.3: contenido estructurado y extraíble; señales E-E-A-T; canales propios.
+  - `BRIEF.md` 5.2 requisitos 6 (datos estructurados, sitemap, canonical, Open Graph, robots.txt, llms.txt) y 7 (Cloudflare Web Analytics sin cookies).
+  - `BRIEF.md` 5.1: despliegue en Cloudflare; el beacon de analítica usa el dominio de Cloudflare.
+- Vacíos:
+  - No hay imagen de marca para `og:image`.
+  - El token de Cloudflare Web Analytics lo entrega el dashboard de Cloudflare; no lo tiene el agente.
+  - `@astrojs/sitemap` no está instalado: el brief lo lista en el stack.
+  - No existe `site/public/`.
+
+## Conectividad
+
+- Veredicto: parcialmente conectada.
+- Justificación: lo que falta es absorbible por la tarea. `@astrojs/sitemap` se instala como dependencia declarada del stack; `public/` se crea. El token de analítica no es una capacidad que falte: la analítica se implementa con un dato vacío que emite el beacon solo cuando el usuario lo fije, igual que el formulario de newsletter. No hay brechas no absorbibles, así que la tarea continúa a la planeación.
+
+## Plan técnico
+
+- [ ] Instalar `@astrojs/sitemap` y registrarlo en `astro.config.mjs`, excluyendo la página 404
+  - Aporta: `sitemap-index.xml` se genera en el build y cubre las páginas indexables; la 404 no debe indexarse.
+  - Contexto: la integración toma `site` de la configuración; no hace falta repetir el dominio.
+- [ ] Crear `site/src/data/seo.ts` con funciones puras: URL canónica absoluta, esquemas Organization, WebSite y BreadcrumbList
+  - Aporta: la lógica de datos estructurados se prueba sin renderizar páginas.
+  - Contexto: Organization describe al holding como entidad; no se nombra persona alguna, según la decisión 3 registrada en 008.
+- [ ] Extender `Base.astro` con canonical, Open Graph y un hueco para datos estructurados
+  - Aporta: cada página declara canonical, `og:type`, `og:title`, `og:description`, `og:url`, `og:site_name` y `og:locale` desde un solo punto.
+  - Contexto: `og:title` sigue al título de la página; `og:description` sigue a la descripción propia. `meta author` no se toca.
+- [ ] Pasar los esquemas a la portada (Organization y WebSite) y a Acerca (BreadcrumbList Inicio › Acerca)
+  - Aporta: los buscadores y los modelos de IA leen quién publica el sitio y la estructura de navegación.
+  - Contexto: la 404 no lleva JSON-LD.
+- [ ] Publicar `robots.txt` en `site/public/`, con la línea `Sitemap:`
+  - Aporta: los rastreadores encuentran el sitemap; permite el acceso a todos los rastreadores, incluidos los de IA, que es lo que la sección 4.3 del brief busca.
+- [ ] Servir `llms.txt` como endpoint generado desde el directorio de medios
+  - Aporta: el listado de medios en `llms.txt` se mantiene al día sin editar dos archivos.
+  - Contexto: el resultado esperado dice «`public/llms.txt`»; esta tarea propone un endpoint por la razón anterior. Es una desviación que necesita tu confirmación.
+- [ ] Crear el componente de analítica que emite el beacon de Cloudflare solo con un token configurado
+  - Aporta: el sitio no envía datos sin token; con token, no usa cookies y su peso se limita al beacon.
+  - Contexto: el token se fija en `site.ts` cuando lo tengas; hasta entonces el componente no renderiza nada.
+
+## Suite de pruebas esperada
+
+- CU-1 (los buscadores indexan cada página con su dirección canónica):
+  - Las URL canónicas son absolutas y usan el dominio del sitio, para la portada y para una página interior (O).
+  - La página emite `<link rel="canonical">` con la URL de la propia página (O).
+  - Cada página emite las etiquetas Open Graph completas: tipo, título, descripción, URL, nombre del sitio y idioma (O).
+  - La 404 no emite datos estructurados (B).
+- CU-2 (los modelos de IA citan al grupo con datos estructurados):
+  - El esquema Organization describe al grupo y no incluye persona como autor (O).
+  - El esquema WebSite lleva el nombre del sitio y el idioma español (O).
+  - BreadcrumbList numera sus posiciones desde 1 y usa URL absolutas (M).
+  - La portada incluye Organization y WebSite como JSON válido en su bloque (I).
+  - Acerca incluye BreadcrumbList de dos niveles (I).
+- CU-3 (la analítica no usa cookies ni pesa más que el beacon):
+  - Sin token, no se renderiza ningún script de analítica (Z).
+  - Con token, se renderiza el beacon de Cloudflare con ese token y sin cookies (O).
+- CU-4 (robots.txt y llms.txt responden):
+  - `robots.txt` permite el acceso y apunta a `sitemap-index.xml` (O).
+  - `llms.txt` responde como texto plano, con el nombre y la URL de cada medio del directorio (M).
+- Verificación en el build (no en pruebas automáticas): `dist/sitemap-index.xml` incluye `/acerca/` y no incluye `/404`.
 
 ## Revisión
 
