@@ -113,6 +113,9 @@ Expectativas:
 - Un bloque sin artículos no aparece en la portada. (CU-3, B)
 - La portada se genera con los bloques de los medios que responden, aunque uno falle en el build. (CU-3, E)
 - La portada solo consulta los medios de `directory()`. (CU-4, B)
+- Un feed mayor de 1 MB se omite, por la cabecera `Content-Length` o al leerlo, sin cargarlo entero. (CU-3, E)
+- Un feed declara su codificación en la cabecera XML y se decodifica con ella; uno con una codificación desconocida vacía su bloque. (CU-3, E)
+- Una fecha que no existe en el calendario (31 de febrero) descarta su artículo, y un año bisiesto válido (29 de febrero de 2028) se acepta. (CU-1, B)
 
 ## Desviaciones del plan
 
@@ -121,9 +124,12 @@ Expectativas:
 - Las fechas se formatean en UTC para que el build sea reproducible con independencia de la zona horaria de la máquina. No estaba en el plan.
 - Se añadió la prueba de que cada medio lanzado tiene su `feed` en `media.test.ts`. No estaba listada en la suite, pero cubre el criterio de añadir un medio solo con su URL.
 - Los enlaces de artículo aceptan solo `https`, como se aprobó en la revisión del plan.
+- Los límites de 1 MB por feed y la lectura de la codificación desde la cabecera XML no estaban en el plan. Motivo: la revisión independiente encontró que un feed grande se cargaba entero en memoria y que un feed en ISO-8859-1 salía con caracteres rotos; el usuario aprobó ambos cambios. Decisión: el tope se aplica al leer el cuerpo y a la cabecera `Content-Length`; la codificación sale de la declaración XML, con UTF-8 por defecto, y no se considera la cabecera HTTP `charset`.
+- Un feed con un `&` sin escapar en un título se rechaza entero como XML mal formado. Es lo que exige XML y el usuario aprobó dejarlo así; la portada no muestra los artículos de ese medio hasta que el feed se corrija.
+- Las fechas que no existen en el calendario (31 de febrero) se descartan en lugar de desplazarse al mes siguiente. Decisión aprobada por el usuario.
 
 ## Revisión
 
-- Subagente: 2026-12-09 — Solicita cambios (revisión adversarial de la rama. Atendidos: prototipos en entidades, espacios de CDATA en contenido mixto, fechas sin zona, orden con elementos desordenados, expectativa de entidades HTML y nombre del medio como texto del `h3`. Pendientes de decisión del usuario: codificación ISO-8859-1 de los feeds, tope de tamaño de la lectura, tolerancia a un `&` sin escapar, fechas inexistentes como 31 de febrero)
+- Subagente: 2026-12-09 — Solicita cambios (revisión adversarial de la rama. Atendidos: prototipos en entidades, espacios de CDATA en contenido mixto, fechas sin zona, orden con elementos desordenados, expectativa de entidades HTML y nombre del medio como texto del `h3`. Resueltos tras la decisión del usuario: codificación ISO-8859-1 desde la declaración XML, tope de 1 MB por feed, `&` sin escapar rechazado como XML mal formado y fechas inexistentes descartadas)
 - Usuario (ejecución): [fecha] — [Aprueba | Solicita cambios]
 - Usuario (cierre): [fecha] — [Aprueba | Solicita cambios]
