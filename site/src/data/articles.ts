@@ -38,20 +38,15 @@ async function readBody(response: Response): Promise<Uint8Array> {
   if (response.body === null) {
     return new Uint8Array(await response.arrayBuffer());
   }
-  const reader = response.body.getReader();
   const chunks: Uint8Array[] = [];
   let total = 0;
-  for (;;) {
-    const { done, value } = await reader.read();
-    if (done) {
-      break;
-    }
-    total += value.byteLength;
+  // Throwing inside `for await` cancels the stream, so the producer stops.
+  for await (const chunk of response.body) {
+    total += chunk.byteLength;
     if (total > MAX_FEED_BYTES) {
-      await reader.cancel();
       throw new Error(`feed larger than ${MAX_FEED_BYTES} bytes`);
     }
-    chunks.push(value);
+    chunks.push(chunk);
   }
   const bytes = new Uint8Array(total);
   let offset = 0;
