@@ -131,6 +131,7 @@ Aprobadas por el usuario el 2026-12-09.
 - Locale de Open Graph: `es_LA`, el valor que la lista de Facebook usa para el español de Latinoamérica. `es_419` es un código de región de la ONU y no figura en esa lista.
 - Descripción de portada y 404: la portada y la 404 no declaran descripción propia y usan la global de `site.ts`. La portada es la presentación del grupo, cuya descripción es una versión de la misión; la 404 no se indexa. Dar a la portada una descripción propia exige un texto nuevo que apruebe el usuario.
 - Descripción de Acerca: decía «developers de América Latina», distinto de la misión aprobada en 008. Se corrige a «developers hispanohablantes» en esta tarea.
+- Dominio canónico: `www.codigolatam.media`, por decisión del usuario, 2026-12-09. `site.url` pasa a esa URL y alimenta el canonical, el sitemap, los datos estructurados y `robots.txt`. El brief no fijaba el canónico. Que `codigolatam.media` redirija a `www` es configuración de Cloudflare, fuera del repositorio.
 - `robots.txt` es un archivo estático: su línea `Sitemap:` repite el dominio de `site.ts`. Si el dominio cambia, hay que actualizarla a mano.
 - Analítica automática de Cloudflare: el sitio no lleva componente ni token. Cloudflare dice que la inyección automática requiere tráfico proxiado por su red y que las métricas de la RUM no cubren subrequests de Workers. Por eso queda pendiente verificar en producción que las visitas se registran; si no, la solución es el fragmento manual, que el dashboard de este sitio no ofrece.
 
