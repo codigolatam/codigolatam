@@ -90,6 +90,19 @@ describe("rss reader", () => {
     expect(items[0].title).toBe("Entidad &#8212; escrita");
   });
 
+  it("keeps references to code points XML forbids as written", () => {
+    const items = parseRss(
+      feed(
+        item({
+          title: "Nulo &#0; sustituto &#xD800; y &#x1F600;",
+          link: "https://e.dev/prohibidos",
+          pubDate: "Wed, 18 Nov 2026 10:00:00 GMT",
+        }),
+      ),
+    );
+    expect(items[0].title).toBe("Nulo &#0; sustituto &#xD800; y 😀");
+  });
+
   it("keeps an entity that is not a valid code point as written", () => {
     const items = parseRss(
       feed(

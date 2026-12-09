@@ -18,12 +18,26 @@ const XML_NAMED_ENTITIES: Record<string, string> = {
   apos: "'",
 };
 
+// Code points XML 1.0 allows in a document: tab, line feed, carriage return,
+// and the ranges that exclude surrogates and the non-characters U+FFFE/U+FFFF.
+function isXmlChar(code: number): boolean {
+  return (
+    code === 0x9 ||
+    code === 0xa ||
+    code === 0xd ||
+    (code >= 0x20 && code <= 0xd7ff) ||
+    (code >= 0xe000 && code <= 0xfffd) ||
+    (code >= 0x10000 && code <= 0x10ffff)
+  );
+}
+
+// A reference to a code point XML forbids (`&#0;`, `&#xD800;`) is left as it
+// was written, like an unknown entity.
 function decodeEntity(entity: string, body: string): string {
   if (body.startsWith("#")) {
     const hex = body[1] === "x" || body[1] === "X";
     const code = Number.parseInt(body.slice(hex ? 2 : 1), hex ? 16 : 10);
-    const valid = Number.isInteger(code) && code >= 0 && code <= 0x10ffff;
-    return valid ? String.fromCodePoint(code) : entity;
+    return isXmlChar(code) ? String.fromCodePoint(code) : entity;
   }
   return XML_NAMED_ENTITIES[body] ?? entity;
 }
