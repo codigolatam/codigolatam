@@ -139,4 +139,4 @@ Aprobadas por el usuario el 2026-12-09.
 
 - Subagente (cinco revisiones, 2026-12-09): las cuatro primeras pidieron cambios menores, corregidos en cada ronda; la quinta aprueba sin hallazgos importantes. Sus observaciones de registro están corregidas.
 - Usuario (ejecución): 2026-12-09 — Aprueba
-- Usuario (cierre): [fecha] — [Aprueba | Solicita cambios]
+- Usuario (cierre): 2026-12-09 — Aprueba
