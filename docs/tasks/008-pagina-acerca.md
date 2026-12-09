@@ -116,29 +116,27 @@ Expectativas:
 
 - CU-1: Acerca muestra un bloque de autoría con encabezado propio.
 - CU-1: el bloque nombra al holding como firmante y explica que cada medio publica sus artículos (O).
-- CU-2: Acerca explica el propósito editorial del grupo: explicar cómo funcionan las cosas por dentro (O).
-- CU-2: Acerca explica el rol del grupo en LATAM 2055: sumar lectores a la conversación técnica en español (O).
-- CU-2: Acerca enlaza al ecosistema LATAM 2055 con su URL (I).
+- CU-2: se verifica por revisión de contenido, no con pruebas automáticas. Decisión del usuario, 2026-12-09: las pruebas de diseño y contenido de Acerca no son necesarias, porque no son funcionalidad.
 - CU-3: la portada y la 404 incluyen el enlace a Acerca en su cabecera (M).
 - CU-4: con `description` pasada, la página emite esa descripción; sin ella, emite la global (O/Z).
 - CU-4: la página emite `<meta name="author">` con el nombre del holding (O).
-- CU-4: el título de la página es «Acerca — Código LATAM» (regresión de `Base`).
 
 ## Desviaciones del plan
 
 - Autoría: la decisión 3 del brief se resolvió durante la planeación: el firmante es el holding como entidad. El borrador de plan que se escribió antes de esa decisión proponía un responsable en `null` y un hueco de autoría; se retiró, con sus expectativas, antes de la aprobación. El texto del bloque se redactó en diálogo con el usuario, desde la perspectiva del lector. La decisión 3 sigue en el brief como abierta; actualizarla es decisión del equipo editorial. Pendiente: actualizar la fila 3 de `BRIEF.md` sección 6 cuando el equipo lo confirme.
-- Misión: decisión del usuario, 2026-12-09, que delegó la forma de consolidarla. `site.mission` es ahora la única fuente: la portada, el pie y Acerca la leen de ahí. Su texto pasó de «holding de medios del ecosistema LATAM 2055: educación y comunidad para developers hispanohablantes» a «grupo de medios técnicos en español: educación y comunidad para developers de América Latina», para que el lector no tropiece con «holding» y para no repetir «LATAM 2055» en la misión. La descripción global de `site.ts`, que usan las páginas sin descripción propia, sigue la misma formulación. El cambio afecta a la portada, al pie y a la metadescripción de todas las páginas. Pendiente: `BRIEF.md` secciones 1 y 2.2 conservan «developers hispanohablantes»; la misión usa «developers de América Latina» para alinearse con la descripción global. Qué público nombrar corresponde al equipo editorial.
+- Misión: decisión del usuario, 2026-12-09, que delegó la forma de consolidarla. `site.mission` es ahora la única fuente: la portada, el pie y Acerca la leen de ahí. Su texto pasó de «holding de medios del ecosistema LATAM 2055: educación y comunidad para developers hispanohablantes» a «grupo de medios técnicos en español: educación y comunidad para developers hispanohablantes», para que el lector no tropiece con «holding». La descripción global de `site.ts`, que usan las páginas sin descripción propia, sigue la misma formulación. El cambio afecta a la portada, al pie y a la metadescripción de todas las páginas. La audiencia sigue la de `BRIEF.md` (sección 1 y 2.2). Pendiente: `BRIEF.md` sección 1 conserva «holding» en su formulación; su actualización corresponde al equipo editorial.
 - LATAM 2055: el texto de Acerca lo nombra como ecosistema de desarrollo sin definirlo. Queda fuera del alcance de esta tarea por decisión del usuario, 2026-12-09.
-- Guía de estilo: `DESIGN.md` describe la cabecera como solo marca; la navegación nueva queda documentada en el cierre, con `documentar-guia-estilo`.
+- Guía de estilo: `DESIGN.md` describe la cabecera con la marca y la navegación pendiente de Acerca, que ya existe. Su actualización corresponde a `documentar-guia-estilo` en el cierre.
 - Nombre de archivo: `acerca.astro` tiene nombre en español porque Astro toma la ruta pública `/acerca` del nombre del archivo, y la URL en español es parte del alcance (la sección del brief se llama Acerca). Es una excepción a la convención de nombres de archivo en inglés de `AGENTS.md`; la planeación ya prescribía ese nombre. Queda registrada para que el equipo la confirme o la cambie.
 - Navegación: la cabecera añade un `nav` con el enlace a Acerca, reutilizando el estilo de lista que ya tiene el pie. No hay reglas CSS nuevas.
-- Espaciado: al verificar en Firefox, el espacio entre el nombre del grupo y la frase siguiente se perdía en un salto de línea del componente. Se corrigió escribiendo el espacio explícito (`{" "}`) donde cae el salto, en Acerca y en el bloque de autoría. Dos pruebas lo fijan: la del espacio tras «para todos.» y la del espacio antes del enlace a LATAM 2055.
+- Espaciado: al verificar en Firefox, el espacio entre el nombre del grupo y la frase siguiente se perdía en un salto de línea del componente. Se corrigió con un espacio explícito (`{" "}`) donde cae el salto, en Acerca y en el bloque de autoría. La prueba de `authorship.test.ts` fija la frase de autoría completa. El espacio de Acerca no tiene prueba automática, por la decisión del usuario sobre las pruebas de contenido.
 - Experiencia visible (criterio de calidad 1): decisión del usuario, 2026-12-09. El criterio se ajustó a la versión actual: la página muestra la entidad firmante y no la experiencia, porque el repositorio no tiene datos de experiencia del grupo. La experiencia visible queda para una versión posterior, cuando el grupo aporte esos datos.
 - Open Graph y datos estructurados (resultado esperado): quedan para la tarea 009. Esta tarea solo aporta la descripción propia, `<meta name="author">` y el enlace de navegación.
 - Texto de Acerca: la presentación sigue el orden definición, propósito y rol en LATAM 2055, para que el lector sepa primero qué es el grupo. Una prueba fija que el rol va después del propósito.
 
 ## Revisión
 
-- Subagente: [fecha] — [Aprueba | Solicita cambios]
+- Subagente (seis revisiones previas a la apertura, 2026-12-09): solicita cambios en las cinco primeras y pide solo cambios menores en la sexta. Cada ronda se corrigió antes de la siguiente.
+- Subagente (séptima revisión, tras abrir el PR #9, 2026-12-09): solicita cambios. Atendidos: el registro de espaciado, la misión devuelta a «developers hispanohablantes» para coincidir con el brief, la prueba del pie para la misión, la guía de estilo como pendiente del cierre, y la retirada de la prueba de contenido de Acerca por decisión del usuario.
 - Usuario (ejecución): [fecha] — [Aprueba | Solicita cambios]
 - Usuario (cierre): [fecha] — [Aprueba | Solicita cambios]
