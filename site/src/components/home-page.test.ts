@@ -75,6 +75,8 @@ describe("home page", () => {
     vi.stubGlobal("fetch", async () => new Response("", { status: 503 }));
     const html = await renderHome();
     expect(mainContent(html)).toContain('id="latest-articles"');
-    expect(mainContent(html)).toContain('class="empty"');
+    const latest =
+      html.match(/<section[^>]*class="latest"[\s\S]*?<\/section>/)?.[0] ?? "";
+    expect(latest).toMatch(/<p[^>]*class="empty"[^>]*>\s*\S[^<]*<\/p>/);
   });
 });

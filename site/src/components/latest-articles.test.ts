@@ -21,7 +21,7 @@ describe("latest articles", () => {
     const container = await AstroContainer.create();
     const html = await container.renderToString(LatestArticles);
     expect(html).toContain('id="latest-articles"');
-    expect(html).toContain('class="empty"');
+    expect(html).toMatch(/<p[^>]*class="empty"[^>]*>\s*\S[^<]*<\/p>/);
     expect(html).not.toContain('class="medium"');
   });
 
@@ -67,7 +67,7 @@ describe("latest articles", () => {
       },
     });
     expect(html).not.toContain("vacio.dev");
-    expect(html).toContain('class="empty"');
+    expect(html).toMatch(/<p[^>]*class="empty"[^>]*>\s*\S[^<]*<\/p>/);
     expect(html).not.toContain('class="medium"');
   });
 

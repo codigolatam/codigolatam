@@ -30,13 +30,13 @@ async function render(items?: readonly Media[]): Promise<string> {
 describe("portfolio", () => {
   it("shows an empty state and no domain link when no medium is launched", async () => {
     const html = await render([]);
-    expect(html).toContain('class="empty"');
+    expect(html).toMatch(/<p[^>]*class="empty"[^>]*>\s*\S[^<]*<\/p>/);
     expect(html).not.toContain("href=");
   });
 
   it("shows the empty state when only unlaunched media are passed in", async () => {
     const html = await render([unlaunched]);
-    expect(html).toContain('class="empty"');
+    expect(html).toMatch(/<p[^>]*class="empty"[^>]*>\s*\S[^<]*<\/p>/);
     expect(html).not.toContain("https://dos.dev");
     expect(html).not.toContain("href=");
   });

@@ -118,25 +118,25 @@ describe("latest articles per medium", () => {
 
   it("decodes a document with a UTF-8 byte order mark as UTF-8", async () => {
     const xml =
-      '﻿<?xml version="1.0" encoding="UTF-16"?><rss version="2.0"><channel><item><title>Niño</title><link>https://uno.dev/bom</link><pubDate>Wed, 18 Nov 2026 10:00:00 GMT</pubDate></item></channel></rss>';
+      '﻿<?xml version="1.0" encoding="UTF-16"?><rss version="2.0"><channel><item><title>Zoë</title><link>https://uno.dev/bom</link><pubDate>Wed, 18 Nov 2026 10:00:00 GMT</pubDate></item></channel></rss>';
     const bytes = new TextEncoder().encode(xml);
     const [block] = await fetchMediaArticles(
       [medium("uno.dev", "https://uno.dev/rss.xml")],
       async () => new Response(bytes),
     );
-    expect(block.articles.map((article) => article.title)).toEqual(["Niño"]);
+    expect(block.articles.map((article) => article.title)).toEqual(["Zoë"]);
   });
 
   it("decodes the feed with the encoding its XML declaration names", async () => {
     const xml =
-      '<?xml version="1.0" encoding="ISO-8859-1"?><rss version="2.0"><channel><item><title>Niño y café</title><link>https://uno.dev/latin</link><pubDate>Wed, 18 Nov 2026 10:00:00 GMT</pubDate></item></channel></rss>';
+      '<?xml version="1.0" encoding="ISO-8859-1"?><rss version="2.0"><channel><item><title>Zoë and Crème</title><link>https://uno.dev/latin</link><pubDate>Wed, 18 Nov 2026 10:00:00 GMT</pubDate></item></channel></rss>';
     const bytes = Uint8Array.from(xml, (char) => char.charCodeAt(0));
     const [block] = await fetchMediaArticles(
       [medium("uno.dev", "https://uno.dev/rss.xml")],
       async () => new Response(bytes),
     );
     expect(block.articles.map((article) => article.title)).toEqual([
-      "Niño y café",
+      "Zoë and Crème",
     ]);
   });
 
@@ -192,13 +192,13 @@ describe("latest articles per medium", () => {
 
   it("accepts spaces around the equals sign of the encoding declaration", async () => {
     const xml =
-      '<?xml version="1.0" encoding = "ISO-8859-1"?><rss version="2.0"><channel><item><title>Niño</title><link>https://uno.dev/espacios</link><pubDate>Wed, 18 Nov 2026 10:00:00 GMT</pubDate></item></channel></rss>';
+      '<?xml version="1.0" encoding = "ISO-8859-1"?><rss version="2.0"><channel><item><title>Zoë</title><link>https://uno.dev/espacios</link><pubDate>Wed, 18 Nov 2026 10:00:00 GMT</pubDate></item></channel></rss>';
     const bytes = Uint8Array.from(xml, (char) => char.charCodeAt(0));
     const [block] = await fetchMediaArticles(
       [medium("uno.dev", "https://uno.dev/rss.xml")],
       async () => new Response(bytes),
     );
-    expect(block.articles.map((article) => article.title)).toEqual(["Niño"]);
+    expect(block.articles.map((article) => article.title)).toEqual(["Zoë"]);
   });
 
   it("refuses a feed whose declared length is over the limit", async () => {
