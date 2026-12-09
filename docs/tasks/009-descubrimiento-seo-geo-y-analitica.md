@@ -10,7 +10,7 @@ desarrollo
 
 ## Objetivo
 
-Que el sitio sea encontrable por personas y citable por LLMs: metadatos completos por página, datos estructurados, sitemap, `robots.txt` y `llms.txt`, más la analítica sin cookies que el brief prefiere.
+Que el sitio sea encontrable por personas y citable por LLMs: metadatos completos por página, datos estructurados, sitemap y `robots.txt`, más la analítica sin cookies que el brief prefiere.
 
 ## Dependencias
 
@@ -19,35 +19,35 @@ Que el sitio sea encontrable por personas y citable por LLMs: metadatos completo
 
 ## Entrada
 
-- `BRIEF.md` sección 4.3 (descubrimiento en la era de LLMs: contenido estructurado y extraíble, señales E-E-A-T) y 5.2 requisitos 6 (datos estructurados Organization/WebSite/BreadcrumbList, sitemap, canonical, Open Graph, `robots.txt`, `llms.txt`) y 7 (Cloudflare Web Analytics como primera opción, sin cookies ni costo).
+- `BRIEF.md` sección 4.3 (descubrimiento en la era de LLMs: contenido estructurado y extraíble, señales E-E-A-T) y 5.2 requisitos 6 (datos estructurados Organization/WebSite/BreadcrumbList, sitemap, canonical, Open Graph, `robots.txt`; `llms.txt` queda fuera, ver desviaciones) y 7 (Cloudflare Web Analytics como primera opción, sin cookies ni costo).
 - La integración `@astrojs/sitemap` del stack.
 
 ## Resultado esperado
 
 - `astro.config` con `@astrojs/sitemap` y canonical por página.
-- Metadatos completos en cada página: título y descripción propios, Open Graph completo, autoría.
+- Metadatos completos en cada página: título y descripción propios, Open Graph sin `og:image` (el sitio no tiene imagen de marca), autoría.
 - Datos estructurados JSON-LD: `Organization` (el holding) y `WebSite` en la portada, `BreadcrumbList` donde aplique.
-- `public/robots.txt` y `public/llms.txt` publicados.
-- El beacon de Cloudflare Web Analytics en el layout.
+- `public/robots.txt` publicado.
+- El beacon de Cloudflare Web Analytics en el layout, activo solo cuando se configure el token.
 
 ## Criterios de calidad
 
 - `sitemap-index.xml` se genera en el build y cubre todas las páginas.
-- Cada página declara canonical, OG completo y descripción propia.
+- Cada página declara canonical, Open Graph (sin imagen) y descripción propia.
 - Los JSON-LD validan (datos estructurados coherentes con la autoría real).
-- `robots.txt` y `llms.txt` responden en el sitio publicado.
+- `robots.txt` responde en el sitio publicado.
 - La analítica no usa cookies ni pesa en el cliente más que el beacon.
 
 ## Procedimiento sugerido
 
 1. Integrar `@astrojs/sitemap` y la base de metadatos por página.
 2. Añadir los JSON-LD de Organization/WebSite y BreadcrumbList.
-3. Publicar `robots.txt` y redactar `llms.txt`.
+3. Publicar `robots.txt`.
 4. Insertar el beacon de Web Analytics.
 
 ## Notas
 
-- `llms.txt` declara qué es el sitio y a dónde apunta, en la misma voz del brief; es contrato para lectores-LLM, no copia de marketing.
+- `llms.txt` queda fuera de alcance por decisión del usuario (2026-12-09): este tipo de sitio no lo requiere.
 
 ## Contexto
 
@@ -82,6 +82,9 @@ Que el sitio sea encontrable por personas y citable por LLMs: metadatos completo
 
 ## Plan técnico
 
+Aprobado por el usuario el 2026-12-09, con las desviaciones registradas en su sección.
+
+
 - [ ] Instalar `@astrojs/sitemap` y registrarlo en `astro.config.mjs`, excluyendo la página 404
   - Aporta: `sitemap-index.xml` se genera en el build y cubre las páginas indexables; la 404 no debe indexarse.
   - Contexto: la integración toma `site` de la configuración; no hace falta repetir el dominio.
@@ -96,9 +99,6 @@ Que el sitio sea encontrable por personas y citable por LLMs: metadatos completo
   - Contexto: la 404 no lleva JSON-LD.
 - [ ] Publicar `robots.txt` en `site/public/`, con la línea `Sitemap:`
   - Aporta: los rastreadores encuentran el sitemap; permite el acceso a todos los rastreadores, incluidos los de IA, que es lo que la sección 4.3 del brief busca.
-- [ ] Servir `llms.txt` como endpoint generado desde el directorio de medios
-  - Aporta: el listado de medios en `llms.txt` se mantiene al día sin editar dos archivos.
-  - Contexto: el resultado esperado dice «`public/llms.txt`»; esta tarea propone un endpoint por la razón anterior. Es una desviación que necesita tu confirmación.
 - [ ] Crear el componente de analítica que emite el beacon de Cloudflare solo con un token configurado
   - Aporta: el sitio no envía datos sin token; con token, no usa cookies y su peso se limita al beacon.
   - Contexto: el token se fija en `site.ts` cuando lo tengas; hasta entonces el componente no renderiza nada.
@@ -119,10 +119,15 @@ Que el sitio sea encontrable por personas y citable por LLMs: metadatos completo
 - CU-3 (la analítica no usa cookies ni pesa más que el beacon):
   - Sin token, no se renderiza ningún script de analítica (Z).
   - Con token, se renderiza el beacon de Cloudflare con ese token y sin cookies (O).
-- CU-4 (robots.txt y llms.txt responden):
+- CU-4 (robots.txt responde):
   - `robots.txt` permite el acceso y apunta a `sitemap-index.xml` (O).
-  - `llms.txt` responde como texto plano, con el nombre y la URL de cada medio del directorio (M).
 - Verificación en el build (no en pruebas automáticas): `dist/sitemap-index.xml` incluye `/acerca/` y no incluye `/404`.
+
+## Desviaciones del plan
+
+- `llms.txt`: fuera de alcance por decisión del usuario, 2026-12-09. El resultado esperado, los criterios y el plan lo daban por hecho; se retiran. `BRIEF.md` 5.2 requisito 6 sigue listándolo: su actualización corresponde al equipo editorial.
+- Open Graph sin `og:image`: el sitio no tiene imagen de marca. Se entrega título, descripción, tipo, URL, nombre del sitio e idioma. La imagen se añade cuando exista.
+- Analítica inerte: el beacon se emite solo con un token configurado en `site.ts`. El token lo entrega el dashboard de Cloudflare; la tarea no se bloquea por ello.
 
 ## Revisión
 
