@@ -1,0 +1,48 @@
+# Limpieza de pruebas que fijan texto
+
+## Estado
+
+[ ] Pendiente
+
+## Tipo
+
+mantenimiento
+
+## Objetivo
+
+Retirar o reescribir las pruebas que comparan texto visible en español (avisos, títulos de sección, mensajes de error, etiquetas), para que la suite solo verifique funcionalidad. Regla: `docs/lessons/pruebas.md`.
+
+## Dependencias
+
+- `docs/tasks/009-descubrimiento-seo-geo-y-analitica.md` — la lección nace de esa tarea. Ninguna tarea anterior depende de esta.
+
+## Entrada
+
+- Pruebas anteriores a la lección que fijan texto: `site/src/components/authorship.test.ts`, `latest-articles.test.ts`, `home-page.test.ts`, `newsletter-form.test.ts`, `portfolio.test.ts`, `not-found-page.test.ts`, `site-chrome.test.ts`, y las que se encuentren al revisar la suite completa.
+
+## Resultado esperado
+
+- Cada prueba de la suite verifica comportamiento (qué se renderiza ante qué estímulo, cableado, datos bien formados), no redacción.
+- Una prueba que pierde su valor al retirar el texto se elimina; una que prueba un comportamiento real con un texto como señal se reescribe para comprobar el comportamiento (p. ej. que un estado vacío muestra un mensaje, sin fijar el mensaje).
+
+## Criterios de calidad
+
+- `vitest`, `astro check`, `eslint`, `prettier` y `astro build` pasan.
+- Ninguna prueba de la suite compara frases o títulos literales en español.
+- Ningún comportamiento deja de estar cubierto por la retirada.
+
+## Procedimiento sugerido
+
+1. Listar las aserciones con texto literal en `site/src/**/*.test.ts`.
+2. Clasificar cada una: retirar, reescribir hacia el comportamiento o mantener (si el texto es un dato técnico).
+3. Aplicar y verificar las puertas.
+
+## Notas
+
+- Decisión pendiente del usuario: si una prueba de estado vacío debe seguir comprobando el mensaje visible. Por defecto, no.
+
+## Revisión
+
+- Subagente: [fecha] — [Aprueba | Solicita cambios]
+- Usuario (ejecución): [fecha] — [Aprueba | Solicita cambios]
+- Usuario (cierre): [fecha] — [Aprueba | Solicita cambios]

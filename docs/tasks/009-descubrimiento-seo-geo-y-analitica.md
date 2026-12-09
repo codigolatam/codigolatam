@@ -2,7 +2,7 @@
 
 ## Estado
 
-[ ] Pendiente | **[~] En progreso** | [r] En revisión | [x] Completada | [!] Bloqueada
+[ ] Pendiente | [~] En progreso | **[r] En revisión** | [x] Completada | [!] Bloqueada
 
 ## Tipo
 
@@ -15,7 +15,7 @@ Que el sitio sea encontrable por personas y citable por LLMs: metadatos completo
 ## Dependencias
 
 - `docs/tasks/006-portada.md` y `docs/tasks/008-pagina-acerca.md` — las páginas que los metadatos cubren.
-  - La tarea 008 ya emite `<meta name="author">` en todas las páginas desde `Base.astro`, y la descripción propia de cada página. Esta tarea no debe duplicarlos: completa el resto de metadatos.
+  - La tarea 008 ya emite `<meta name="author">` en todas las páginas desde `Base.astro`, y la descripción propia de cada página que la declara. Esta tarea no debe duplicarlos: completa el resto de metadatos. La portada y la 404 no declaran descripción propia (ver desviaciones).
 
 ## Entrada
 
@@ -55,7 +55,7 @@ Que el sitio sea encontrable por personas y citable por LLMs: metadatos completo
   - `site/src/layouts/Base.astro`: marco de todas las páginas; ya emite `title`, `description` y `meta author`. Aquí van canonical, Open Graph y el hueco para datos estructurados.
   - `site/src/pages/index.astro` y `site/src/pages/acerca.astro`: páginas que llevan JSON-LD (portada: Organization y WebSite; Acerca: BreadcrumbList).
   - `site/src/data/site.ts`: ya tiene `url` del sitio y el patrón de dato vacío hasta conectar un servicio (`newsletter.action`); la analítica sigue ese patrón.
-  - `site/astro.config.mjs`: ya define `site: site.url`, así que las URL absolutas están disponibles.
+  - `site/astro.config.ts`: ya define `site: site.url`, así que las URL absolutas están disponibles.
 - Patrones:
   - Texto visible en español; identificadores, archivos de prueba y nombres de pruebas en inglés (`AGENTS.md`).
   - Lógica pura en `src/data/` con pruebas unitarias; componentes con `experimental_AstroContainer`.
@@ -63,7 +63,7 @@ Que el sitio sea encontrable por personas y citable por LLMs: metadatos completo
 - Dominio: ninguna aplica (el proyecto no tiene documentación de dominio).
 - Producto: ninguna aplica (el proyecto no tiene documentación de producto).
 - PRD: ninguna aplica (la tarea está en la agrupación General, sin PRD).
-- Lecciones: ninguna aplica (no existe `docs/lessons`).
+- Lecciones: `docs/lessons/pruebas.md` aplica: probar funcionalidad, no texto ni contenido editorial. La lección nace de esta tarea y se cumple en sus pruebas.
 - Decisiones: ninguna aplica (no existe `docs/decisions`). Decisiones del brief que afectan la tarea: la 3 (autoría) ya está resuelta en 008; la 4 (marca) sigue abierta y no toca esta tarea.
 - Fuentes adicionales:
   - `BRIEF.md` 4.3: contenido estructurado y extraíble; señales E-E-A-T; canales propios.
@@ -73,7 +73,7 @@ Que el sitio sea encontrable por personas y citable por LLMs: metadatos completo
   - No hay imagen de marca para `og:image`.
   - El token de Cloudflare Web Analytics lo entrega el dashboard de Cloudflare; no lo tiene el agente.
   - `@astrojs/sitemap` no está instalado: el brief lo lista en el stack.
-  - No existe `site/public/`.
+  - `site/public/` no existía; esta tarea lo crea para `robots.txt`.
 
 ## Conectividad
 
@@ -85,21 +85,21 @@ Que el sitio sea encontrable por personas y citable por LLMs: metadatos completo
 Aprobado por el usuario el 2026-12-09, con las desviaciones registradas en su sección.
 
 
-- [ ] Instalar `@astrojs/sitemap` y registrarlo en `astro.config.mjs`, excluyendo la página 404
+- [x] Instalar `@astrojs/sitemap` y registrarlo en `astro.config.ts`, excluyendo la página 404
   - Aporta: `sitemap-index.xml` se genera en el build y cubre las páginas indexables; la 404 no debe indexarse.
   - Contexto: la integración toma `site` de la configuración; no hace falta repetir el dominio.
-- [ ] Crear `site/src/data/seo.ts` con funciones puras: URL canónica absoluta, esquemas Organization, WebSite y BreadcrumbList
+- [x] Crear `site/src/data/seo.ts` con funciones puras: URL canónica absoluta, esquemas Organization, WebSite y BreadcrumbList
   - Aporta: la lógica de datos estructurados se prueba sin renderizar páginas.
   - Contexto: Organization describe al holding como entidad; no se nombra persona alguna, según la decisión 3 registrada en 008.
-- [ ] Extender `Base.astro` con canonical, Open Graph y un hueco para datos estructurados
+- [x] Extender `Base.astro` con canonical, Open Graph y un hueco para datos estructurados
   - Aporta: cada página declara canonical, `og:type`, `og:title`, `og:description`, `og:url`, `og:site_name` y `og:locale` desde un solo punto.
   - Contexto: `og:title` sigue al título de la página; `og:description` sigue a la descripción propia. `meta author` no se toca.
-- [ ] Pasar los esquemas a la portada (Organization y WebSite) y a Acerca (BreadcrumbList Inicio › Acerca)
+- [x] Pasar los esquemas a la portada (Organization y WebSite) y a Acerca (BreadcrumbList Inicio › Acerca)
   - Aporta: los buscadores y los modelos de IA leen quién publica el sitio y la estructura de navegación.
   - Contexto: la 404 no lleva JSON-LD.
-- [ ] Publicar `robots.txt` en `site/public/`, con la línea `Sitemap:`
+- [x] Publicar `robots.txt` en `site/public/`, con la línea `Sitemap:`
   - Aporta: los rastreadores encuentran el sitemap; permite el acceso a todos los rastreadores, incluidos los de IA, que es lo que la sección 4.3 del brief busca.
-- [ ] Crear el componente de analítica que emite el beacon de Cloudflare solo con un token configurado
+- [x] Crear el componente de analítica que emite el beacon de Cloudflare solo con un token configurado
   - Aporta: el sitio no envía datos sin token; con token, no usa cookies y su peso se limita al beacon.
   - Contexto: el token se fija en `site.ts` cuando lo tengas; hasta entonces el componente no renderiza nada.
 
@@ -125,8 +125,15 @@ Aprobado por el usuario el 2026-12-09, con las desviaciones registradas en su se
 
 ## Desviaciones del plan
 
+Aprobadas por el usuario el 2026-12-09.
+
 - `llms.txt`: fuera de alcance por decisión del usuario, 2026-12-09. El resultado esperado, los criterios y el plan lo daban por hecho; se retiran. `BRIEF.md` 5.2 requisito 6 sigue listándolo: su actualización corresponde al equipo editorial.
 - Open Graph sin `og:image`: el sitio no tiene imagen de marca. Se entrega título, descripción, tipo, URL, nombre del sitio e idioma. La imagen se añade cuando exista.
+- Canonical omitido en la 404: el plan y los criterios piden canonical y Open Graph con URL en cada página («Cada página declara canonical» y «Cada página emite las etiquetas Open Graph completas… URL»). La excepción es deliberada: la 404 responde a cualquier ruta y declarar un canonical la indexaría mal. Se omiten también `og:url` y el JSON-LD, por la misma razón. Se implementa con `canonical={false}`; los criterios se cumplen para todas las demás páginas.
+- Locale de Open Graph: `es_LA`, el valor que la lista de Facebook usa para el español de Latinoamérica. `es_419` es un código de región de la ONU y no figura en esa lista.
+- Descripción de portada y 404: la portada y la 404 no declaran descripción propia y usan la global de `site.ts`. La portada es la presentación del grupo, cuya descripción coincide con la misión; la 404 no se indexa. Dar a la portada una descripción propia exige un texto nuevo que apruebe el usuario.
+- Descripción de Acerca: decía «developers de América Latina», distinto de la misión aprobada en 008. Se corrige a «developers hispanohablantes» en esta tarea.
+- `robots.txt` es un archivo estático: su línea `Sitemap:` repite el dominio de `site.ts`. Si el dominio cambia, hay que actualizarla a mano.
 - Analítica inerte: el beacon se emite solo con un token configurado en `site.ts`. El token lo entrega el dashboard de Cloudflare; la tarea no se bloquea por ello.
 
 ## Revisión
