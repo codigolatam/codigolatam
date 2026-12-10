@@ -56,7 +56,7 @@ Esta tarea quita la repetición de la misión del pie y da al nombre del medio u
 
 ## Desviaciones del plan
 
-- Distinción del nombre del medio: se resuelve con una clase propia (`medium-name`) y el color `--color-text`, no con un token tipográfico nuevo. Cambia el color frente al enlace de artículo, y conserva el subrayado. Pendiente de decisión del usuario: la regla «Enlace» de `DESIGN.md` dice que los enlaces van en `--color-accent`, y el nombre del medio del portafolio también es enlace de acento. Si se acepta la distinción, `DESIGN.md` debe declararla como excepción.
+- Distinción del nombre del medio: el nombre usa el acento de enlace y el peso de título, igual que el portafolio. Los títulos de artículo quedan en peso regular. La clase `medium-name` es el gancho que verifica la prueba, sin estilo propio. Se eligió esta variante frente a una de color de texto tras compararlas en Firefox headless: la de color rompía la regla de enlaces de `DESIGN.md` y no coincidía con el portafolio.
 - Línea de Layout de `DESIGN.md`: se quita la mención al enlace a LATAM 2055 porque el pie no lo tiene desde la tarea 008; no estaba en el plan.
 
 ## Revisión
