@@ -77,8 +77,10 @@ describe("home page", () => {
     const aboutHead = head(about);
     expect(homeHead.title.length).toBeGreaterThan(0);
     expect(homeHead.title).not.toBe(aboutHead.title);
+    expect(homeHead.title).not.toBe(site.name);
     expect(homeHead.description.length).toBeGreaterThan(0);
     expect(homeHead.description).not.toBe(aboutHead.description);
+    expect(homeHead.description).not.toBe(site.description);
     expect(homeHead.description.length).toBeLessThanOrEqual(160);
   });
 

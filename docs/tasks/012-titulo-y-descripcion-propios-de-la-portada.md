@@ -55,6 +55,6 @@ Esta tarea da a la portada un título y una descripción propios, distintos de l
 
 ## Revisión
 
-- Subagente: 2026-12-09 — Aprueba (dos observaciones menores atendidas: la prueba compara con la página Acerca y el código marca el borrador como pendiente)
+- Subagente: 2026-12-09 — Solicita cambios (la prueba de metadatos pasaba también sin el cambio; corregida con aserciones contra los valores globales, y comprobada contra main)
 - Usuario (ejecución): [fecha] — [Aprueba | Solicita cambios]
 - Usuario (cierre): [fecha] — [Aprueba | Solicita cambios]
