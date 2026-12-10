@@ -58,7 +58,7 @@ Los valores de esta tabla son tokens de `tokens.css`: tamaños `--font-size-*`, 
 - Medida de columna de lectura: `--measure` (68ch). Razón: una línea de más de 68 caracteres pierde el seguimiento al volver al inicio.
 - Regla de acento: filete de `--accent-rule-width` (2px) por `--accent-rule-length` (48px) en `--color-accent-graphic`, encima del titular. Es el único motivo gráfico de la portada y no lleva texto. Razón: un trazo corto de color de marca marca el inicio sin competir con el texto.
 - Índice numerado: los medios del portafolio llevan número de dos cifras en `--font-mono`, con `--color-text-muted`, en una columna de `--space-12`, separados por un filete de `--color-border`. El nombre del medio es un enlace en `--font-weight-title` al tamaño de cuerpo. Razón: el número ordena sin tarjetas, y el enlace es el elemento principal sin competir con los títulos de sección.
-- Últimos artículos: un bloque por medio con su nombre como enlace a su dominio, en `--color-text` sin subrayado (no es un enlace de artículo) y en `--font-size-body` y `--font-weight-title`, y debajo sus artículos, cada uno con su enlace y su fecha en `--font-mono` y `--color-text-muted`. Los medios sin artículos no aparecen. Razón: el nombre del medio ancla el bloque con el mismo peso que el portafolio, y la fecha en mono ordena la lista como el índice de medios.
+- Últimos artículos: un bloque por medio con su nombre como enlace a su dominio, en `--color-text` con subrayado (el color lo distingue del enlace de artículo en `--color-accent`) y en `--font-size-body` y `--font-weight-title`, y debajo sus artículos, cada uno con su enlace y su fecha en `--font-mono` y `--color-text-muted`. Los medios sin artículos no aparecen. Razón: el nombre del medio ancla el bloque con el mismo peso que el portafolio, y la fecha en mono ordena la lista como el índice de medios.
 - Bloque de autoría: la sección «Quién está detrás» de Acerca tiene su título en `h2`. Los medios lanzados se listan como enlaces en `--font-weight-title`, sin viñetas y con altura mínima `--target-min`. Razón: el lector ve quién firma el sitio y, al final, a dónde ir para leer cada artículo completo.
 - Grosor de borde: `--border-width` (1px). Radio único: `--radius` (2px). Razón: las esquinas casi rectas son la forma de un documento, no de una aplicación.
 - Sin sombras. Razón: la elevación se expresa con `--color-surface` y bordes, lo que mantiene el contraste en ambos temas.
@@ -81,7 +81,7 @@ Los valores de esta tabla son tokens de `tokens.css`: tamaños `--font-size-*`, 
 
 ## Layout
 
-Estructura de página, de arriba abajo: enlace «Saltar al contenido» (oculto hasta recibir foco), cabecera con la marca y la navegación a Acerca, columna central de lectura de 68ch como máximo, y pie con el directorio de medios lanzados y el enlace a LATAM 2055. Razón: el enrutamiento a los medios vive en el pie y la portada, donde el visitante lo busca al terminar de leer; la columna de 68ch mantiene la medida de lectura en cualquier página. Los medios no lanzados no aparecen hasta su lanzamiento.
+Estructura de página, de arriba abajo: enlace «Saltar al contenido» (oculto hasta recibir foco), cabecera con la marca y la navegación a Acerca, columna central de lectura de 68ch como máximo, y pie con el directorio de medios lanzados. Razón: el enrutamiento a los medios vive en el pie y la portada, donde el visitante lo busca al terminar de leer; la columna de 68ch mantiene la medida de lectura en cualquier página. Los medios no lanzados no aparecen hasta su lanzamiento.
 
 ## Movimiento
 

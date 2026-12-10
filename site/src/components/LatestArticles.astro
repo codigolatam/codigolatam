@@ -52,15 +52,9 @@ const dateFormat = new Intl.DateTimeFormat("es", {
     font-weight: var(--font-weight-title);
   }
 
-  /* The medium's name is text, not a link to an article: no accent or underline. */
+  /* The medium's name is a link in text color: it differs from article links by color, keeping the underline. */
   .latest h3 a {
     color: var(--color-text);
-    text-decoration: none;
-  }
-
-  .latest h3 a:hover,
-  .latest h3 a:focus-visible {
-    text-decoration: underline;
   }
 
   .latest ul {
