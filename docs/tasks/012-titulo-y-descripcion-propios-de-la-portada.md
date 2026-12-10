@@ -2,7 +2,7 @@
 
 ## Estado
 
-[ ] Pendiente | [~] En progreso | **[r] En revisión** | [x] Completada | [!] Bloqueada
+[ ] Pendiente | [~] En progreso | [r] En revisión | **[x] Completada** | [!] Bloqueada
 
 ## Tipo
 
@@ -57,5 +57,5 @@ Esta tarea da a la portada un título y una descripción propios, distintos de l
 
 - Subagente: 2026-12-09 — Solicita cambios (la prueba de metadatos pasaba también sin el cambio; corregida con aserciones contra los valores globales, y comprobada contra main)
 - Subagente (revisar-implementacion, repetición): 2026-12-09 — Aprueba (sin bloqueantes; la prueba de metadatos falla contra main)
-- Usuario (ejecución): [fecha] — [Aprueba | Solicita cambios]
+- Usuario (ejecución): 2026-12-09 — Aprueba. El borrador de título y descripción sigue pendiente de aprobación editorial.
 - Usuario (cierre): [fecha] — [Aprueba | Solicita cambios]
