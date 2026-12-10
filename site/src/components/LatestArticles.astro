@@ -23,7 +23,9 @@ const dateFormat = new Intl.DateTimeFormat("es", {
     visible.map((block) => (
       <div class="medium">
         <h3>
-          <a href={block.url}>{block.name}</a>
+          <a class="medium-name" href={block.url}>
+            {block.name}
+          </a>
         </h3>
         <ul>
           {block.articles.map((article) => (

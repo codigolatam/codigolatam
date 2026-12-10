@@ -63,6 +63,11 @@ describe("home page", () => {
     );
   });
 
+  it("states the mission once on the home page", async () => {
+    const html = await renderHome();
+    expect(html.split(site.mission).length - 1).toBe(1);
+  });
+
   it("links the about page from its header", async () => {
     const html = await renderHome();
     expect(html).toMatch(

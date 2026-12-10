@@ -31,7 +31,7 @@ describe("latest articles", () => {
       props: { blocks: [firstMedium] },
     });
     expect(html).toMatch(
-      /<h3[^>]*>\s*<a href="https:\/\/uno\.dev"[^>]*>uno\.dev<\/a>\s*<\/h3>/,
+      /<h3[^>]*>\s*<a [^>]*href="https:\/\/uno\.dev"[^>]*>uno\.dev<\/a>\s*<\/h3>/,
     );
     expect(html).toContain('href="https://uno.dev/articulo"');
     expect(html).toContain(firstMedium.articles[0].title);
@@ -43,6 +43,22 @@ describe("latest articles", () => {
     expect(html).toMatch(
       /<time[^>]*datetime="[^"]+"[^>]*>[^<]*\b19\b[^<]*<\/time>/,
     );
+  });
+
+  it("marks the medium name with its own class, apart from article links", async () => {
+    const container = await AstroContainer.create();
+    const html = await container.renderToString(LatestArticles, {
+      props: { blocks: [firstMedium] },
+    });
+    const mediumLink = html.match(
+      /<a[^>]*href="https:\/\/uno\.dev"[^>]*>/,
+    )?.[0];
+    const articleLink = html.match(
+      /<a[^>]*href="https:\/\/uno\.dev\/articulo"[^>]*>/,
+    )?.[0];
+    expect(mediumLink).toMatch(/class="[^"]*\bmedium-name\b/);
+    expect(articleLink).toBeDefined();
+    expect(articleLink).not.toMatch(/medium-name/);
   });
 
   it("omits a medium block without articles", async () => {
