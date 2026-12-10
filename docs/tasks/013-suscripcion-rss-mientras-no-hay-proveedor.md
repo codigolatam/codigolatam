@@ -2,7 +2,7 @@
 
 ## Estado
 
-[ ] Pendiente | [~] En progreso | [r] En revisión | [x] Completada | [!] Bloqueada
+[r] En revisión
 
 ## Tipo
 
@@ -55,9 +55,17 @@ Esta tarea publica un feed RSS con los artículos agregados de los medios lanzad
 
 - El feed se genera en el build estático, igual que el resto del sitio. Si el RSS de un medio no responde, `fetchMediaArticles()` ya omite ese medio sin romper el build.
 - Cuando se decida el proveedor del newsletter, el enlace de suscripción puede convivir con el feed; esa decisión queda fuera de esta tarea.
+- **Título del feed, aprobado por el usuario:** «Código LATAM: artículos de los medios». Está en `site/src/data/feed.ts`.
+- **Descripción del feed, aprobada por el usuario:** «Los últimos artículos de los medios de Código LATAM.». Está en `site/src/data/feed.ts`.
+- **Texto del enlace visible, aprobado por el usuario:** «Sigue los artículos por RSS» (`NewsletterForm.astro`).
+
+## Desviaciones del plan
+
+- La serialización del feed no usa `XMLBuilder` de `fast-xml-parser`: el paquete lo marca como deprecado en favor de `fast-xml-builder`, que no es dependencia del proyecto. El feed se escribe con un escapado de las cinco entidades XML predefinidas, en `site/src/data/feed.ts`.
+- El feed ordena los artículos de todos los medios del más reciente al más antiguo; el plan no fijaba el orden entre medios.
 
 ## Revisión
 
-- Subagente: [fecha] — [Aprueba | Solicita cambios]
-- Usuario (ejecución): [fecha] — [Aprueba | Solicita cambios]
+- Subagente: 2026-12-09 — Aprueba
+- Usuario (ejecución): 2026-12-09 — Aprueba. Aprueba también el título y la descripción del feed y el texto del enlace visible.
 - Usuario (cierre): [fecha] — [Aprueba | Solicita cambios]

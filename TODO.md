@@ -15,6 +15,6 @@
 
 ## General
 
-- [ ] docs/tasks/013-suscripcion-rss-mientras-no-hay-proveedor.md — Suscripción por RSS mientras no hay proveedor
+- [r] docs/tasks/013-suscripcion-rss-mientras-no-hay-proveedor.md — Suscripción por RSS mientras no hay proveedor
 
 ## Propuestas en revisión

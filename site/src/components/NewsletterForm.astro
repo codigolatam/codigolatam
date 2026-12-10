@@ -1,4 +1,5 @@
 ---
+import { FEED_PATH } from "../data/feed";
 import { newsletter } from "../data/site";
 
 interface Props {
@@ -37,9 +38,14 @@ const ready = action.length > 0;
     </fieldset>
   </form>
   {!ready && (
-    <p id="newsletter-note" class="note">
-      La suscripción estará disponible próximamente.
-    </p>
+    <>
+      <p id="newsletter-note" class="note">
+        La suscripción estará disponible próximamente.
+      </p>
+      <p class="note">
+        <a href={FEED_PATH}>Sigue los artículos por RSS</a>
+      </p>
+    </>
   )}
 </section>
 
