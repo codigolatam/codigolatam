@@ -54,6 +54,11 @@ Esta tarea quita la repetición de la misión del pie y da al nombre del medio u
 - Si el usuario decide mantener la frase de marca en el pie, la misión del pie se conserva y la tarea se reduce a la jerarquía del medio.
 - El enlace a Acerca en el pie se incluye solo si el usuario lo aprueba.
 
+## Desviaciones del plan
+
+- Distinción del nombre del medio: se resuelve con una clase propia (`medium-name`) y el color `--color-text`, no con un token tipográfico nuevo. Cambia el color frente al enlace de artículo, y conserva el subrayado. Pendiente de decisión del usuario: la regla «Enlace» de `DESIGN.md` dice que los enlaces van en `--color-accent`, y el nombre del medio del portafolio también es enlace de acento. Si se acepta la distinción, `DESIGN.md` debe declararla como excepción.
+- Línea de Layout de `DESIGN.md`: se quita la mención al enlace a LATAM 2055 porque el pie no lo tiene desde la tarea 008; no estaba en el plan.
+
 ## Revisión
 
 - Subagente: [fecha] — [Aprueba | Solicita cambios]
