@@ -2,7 +2,7 @@
 
 ## Estado
 
-[ ] Pendiente | [~] En progreso | [r] En revisión | [x] Completada | [!] Bloqueada
+[ ] Pendiente | [~] En progreso | **[r] En revisión** | [x] Completada | [!] Bloqueada
 
 ## Tipo
 
@@ -61,6 +61,6 @@ Esta tarea quita la repetición de la misión del pie y da al nombre del medio u
 
 ## Revisión
 
-- Subagente: [fecha] — [Aprueba | Solicita cambios]
+- Subagente (revisar-implementacion, tras corregir): 2026-12-09 — Aprueba (sin bloqueantes; la prueba de clase discrimina; pendientes: decisión de color frente a token, aprobación del cambio de DESIGN.md y revisión visual en Firefox)
 - Usuario (ejecución): [fecha] — [Aprueba | Solicita cambios]
 - Usuario (cierre): [fecha] — [Aprueba | Solicita cambios]
