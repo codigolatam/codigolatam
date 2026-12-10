@@ -2,7 +2,7 @@
 
 ## Estado
 
-[ ] Pendiente | [~] En progreso | [r] En revisión | [x] Completada | [!] Bloqueada
+[ ] Pendiente | [~] En progreso | [r] En revisión | **[x] Completada** | [!] Bloqueada
 
 ## Tipo
 
@@ -54,8 +54,13 @@ Esta tarea quita la repetición de la misión del pie y da al nombre del medio u
 - Si el usuario decide mantener la frase de marca en el pie, la misión del pie se conserva y la tarea se reduce a la jerarquía del medio.
 - El enlace a Acerca en el pie se incluye solo si el usuario lo aprueba.
 
+## Desviaciones del plan
+
+- Distinción del nombre del medio: el nombre usa el acento de enlace y el peso de título, igual que el portafolio. Los títulos de artículo quedan en peso regular. La clase `medium-name` es el gancho que verifica la prueba, sin estilo propio. Se eligió esta variante frente a una de color de texto tras compararlas en Firefox headless: la de color rompía la regla de enlaces de `DESIGN.md` y no coincidía con el portafolio.
+- Línea de Layout de `DESIGN.md`: se quita la mención al enlace a LATAM 2055 porque el pie no lo tiene desde la tarea 008; no estaba en el plan.
+
 ## Revisión
 
-- Subagente: [fecha] — [Aprueba | Solicita cambios]
-- Usuario (ejecución): [fecha] — [Aprueba | Solicita cambios]
+- Subagente (revisar-implementacion, tras corregir): 2026-12-09 — Aprueba (sin bloqueantes; la prueba de clase discrimina; pendientes: decisión de color frente a token, aprobación del cambio de DESIGN.md y revisión visual en Firefox)
+- Usuario (ejecución): 2026-12-09 — Aprueba
 - Usuario (cierre): [fecha] — [Aprueba | Solicita cambios]

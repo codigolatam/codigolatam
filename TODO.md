@@ -15,8 +15,6 @@
 
 ## General
 
-- [ ] docs/tasks/011-pie-y-repeticiones-de-la-mision.md — Pie sin repetir la misión y jerarquía del medio en «Últimos artículos»
-- [ ] docs/tasks/012-titulo-y-descripcion-propios-de-la-portada.md — Título y descripción propios de la portada
 - [r] docs/tasks/013-suscripcion-rss-mientras-no-hay-proveedor.md — Suscripción por RSS mientras no hay proveedor
 
 ## Propuestas en revisión

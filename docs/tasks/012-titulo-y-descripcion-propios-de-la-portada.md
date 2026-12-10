@@ -2,7 +2,7 @@
 
 ## Estado
 
-[ ] Pendiente | [~] En progreso | [r] En revisión | [x] Completada | [!] Bloqueada
+[ ] Pendiente | [~] En progreso | [r] En revisión | **[x] Completada** | [!] Bloqueada
 
 ## Tipo
 
@@ -48,10 +48,14 @@ Esta tarea da a la portada un título y una descripción propios, distintos de l
 
 ## Notas
 
+- Borrador pendiente de aprobación editorial (no definitivo):
+  - Título: «Medios técnicos en español» (la página lo muestra como «Medios técnicos en español — Código LATAM»).
+  - Descripción: «Medios técnicos en español que explican cómo funcionan las cosas por dentro: el porqué de cada decisión, sus alternativas y sus límites.» (136 caracteres).
 - Esta tarea no depende de decisiones externas, pero el texto final lo aprueba el equipo editorial. Si el texto no está aprobado al terminar la implementación, la tarea queda con el borrador y se marca como pendiente de aprobación.
 
 ## Revisión
 
-- Subagente: [fecha] — [Aprueba | Solicita cambios]
-- Usuario (ejecución): [fecha] — [Aprueba | Solicita cambios]
+- Subagente: 2026-12-09 — Solicita cambios (la prueba de metadatos pasaba también sin el cambio; corregida con aserciones contra los valores globales, y comprobada contra main)
+- Subagente (revisar-implementacion, repetición): 2026-12-09 — Aprueba (sin bloqueantes; la prueba de metadatos falla contra main)
+- Usuario (ejecución): 2026-12-09 — Aprueba. El borrador de título y descripción sigue pendiente de aprobación editorial.
 - Usuario (cierre): [fecha] — [Aprueba | Solicita cambios]

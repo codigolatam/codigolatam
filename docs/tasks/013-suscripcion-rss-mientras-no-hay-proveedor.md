@@ -55,9 +55,9 @@ Esta tarea publica un feed RSS con los artículos agregados de los medios lanzad
 
 - El feed se genera en el build estático, igual que el resto del sitio. Si el RSS de un medio no responde, `fetchMediaArticles()` ya omite ese medio sin romper el build.
 - Cuando se decida el proveedor del newsletter, el enlace de suscripción puede convivir con el feed; esa decisión queda fuera de esta tarea.
-- **Borrador pendiente de aprobación editorial (título del feed):** «Código LATAM: artículos de los medios». Marcado como `DRAFT` en `site/src/data/feed.ts`.
-- **Borrador pendiente de aprobación editorial (descripción del feed):** «Los últimos artículos de los medios de Código LATAM.». Marcado como `DRAFT` en `site/src/data/feed.ts`.
-- **Texto nuevo del enlace visible** en la portada, sin borrador aprobado: «Sigue los artículos por RSS» (`NewsletterForm.astro`). Se incluye también en la revisión editorial.
+- **Título del feed, aprobado por el usuario:** «Código LATAM: artículos de los medios». Está en `site/src/data/feed.ts`.
+- **Descripción del feed, aprobada por el usuario:** «Los últimos artículos de los medios de Código LATAM.». Está en `site/src/data/feed.ts`.
+- **Texto del enlace visible, aprobado por el usuario:** «Sigue los artículos por RSS» (`NewsletterForm.astro`).
 
 ## Desviaciones del plan
 
@@ -67,5 +67,5 @@ Esta tarea publica un feed RSS con los artículos agregados de los medios lanzad
 ## Revisión
 
 - Subagente: 2026-12-09 — Aprueba
-- Usuario (ejecución): [fecha] — [Aprueba | Solicita cambios]
+- Usuario (ejecución): 2026-12-09 — Aprueba. Aprueba también el título y la descripción del feed y el texto del enlace visible.
 - Usuario (cierre): [fecha] — [Aprueba | Solicita cambios]

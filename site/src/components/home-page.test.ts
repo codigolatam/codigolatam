@@ -2,6 +2,7 @@ import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { site } from "../data/site";
+import About from "../pages/acerca.astro";
 import Home from "../pages/index.astro";
 
 // The page reads feeds at build time: the tests answer them locally, never
@@ -61,6 +62,31 @@ describe("home page", () => {
     expect(mainContent(html)).toContain(
       'href="https://www.fronteando.dev/articulos/prueba/"',
     );
+  });
+
+  it("gives the page its own title and description, distinct from the about page", async () => {
+    const container = await AstroContainer.create();
+    const home = await container.renderToString(Home);
+    const about = await container.renderToString(About);
+    const head = (html: string) => ({
+      title: html.match(/<title>([^<]*)<\/title>/)?.[1] ?? "",
+      description:
+        html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? "",
+    });
+    const homeHead = head(home);
+    const aboutHead = head(about);
+    expect(homeHead.title.length).toBeGreaterThan(0);
+    expect(homeHead.title).not.toBe(aboutHead.title);
+    expect(homeHead.title).not.toBe(site.name);
+    expect(homeHead.description.length).toBeGreaterThan(0);
+    expect(homeHead.description).not.toBe(aboutHead.description);
+    expect(homeHead.description).not.toBe(site.description);
+    expect(homeHead.description.length).toBeLessThanOrEqual(160);
+  });
+
+  it("states the mission once on the home page", async () => {
+    const html = await renderHome();
+    expect(html.split(site.mission).length - 1).toBe(1);
   });
 
   it("links the about page from its header", async () => {

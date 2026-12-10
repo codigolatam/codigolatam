@@ -68,11 +68,6 @@ main > section {
   color: var(--color-text-muted);
 }
 
-.site-footer .mission {
-  margin: 0 0 var(--space-4);
-  color: var(--color-text);
-}
-
 .site-footer ul {
   flex-direction: column;
   gap: var(--space-2);

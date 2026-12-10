@@ -5,8 +5,8 @@ import { absoluteUrl } from "./seo";
 // form and the endpoint all read it from here.
 export const FEED_PATH = "/rss.xml";
 
-// DRAFT: the channel title and description are pending editorial approval
-// (task 013, section Notas). Replace them once the editorial team approves.
+// Channel title and description, approved by the user in the execution gate
+// of task 013.
 export const feedMeta = {
   title: "Código LATAM: artículos de los medios",
   description: "Los últimos artículos de los medios de Código LATAM.",
