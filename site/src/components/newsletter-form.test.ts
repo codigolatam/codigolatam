@@ -1,6 +1,7 @@
 import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import { describe, expect, it } from "vitest";
 
+import { FEED_PATH } from "../data/feed";
 import NewsletterForm from "./NewsletterForm.astro";
 
 async function render(action?: string): Promise<string> {
@@ -47,5 +48,15 @@ describe("newsletter form", () => {
     const html = await render("");
     expect(html).toMatch(/<fieldset[^>]*aria-describedby="newsletter-note"/);
     expect(html).toContain('id="newsletter-note"');
+  });
+
+  it("links to the feed while no provider is configured", async () => {
+    const html = await render("");
+    expect(html).toContain(`href="${FEED_PATH}"`);
+  });
+
+  it("drops the feed link once a provider is configured", async () => {
+    const html = await render("https://proveedor.example/subscribe");
+    expect(html).not.toContain(`href="${FEED_PATH}"`);
   });
 });

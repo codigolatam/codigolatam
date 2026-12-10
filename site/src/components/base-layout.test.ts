@@ -1,6 +1,7 @@
 import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import { describe, expect, it } from "vitest";
 
+import { FEED_PATH } from "../data/feed";
 import { absoluteUrl } from "../data/seo";
 import { site } from "../data/site";
 import Base from "../layouts/Base.astro";
@@ -121,5 +122,14 @@ describe("base layout discovery metadata", () => {
   it("emits no JSON-LD when the page gives none", async () => {
     const html = await renderAt("/");
     expect(html).not.toContain("application/ld+json");
+  });
+
+  it("advertises the feed to feed readers with an alternate link", async () => {
+    const html = await renderAt("/");
+    const links = html.match(/<link\b[^>]*>/g) ?? [];
+    const feedLinks = links.filter((tag) => /rel="alternate"/.test(tag));
+    expect(feedLinks).toHaveLength(1);
+    expect(feedLinks[0]).toContain('type="application/rss+xml"');
+    expect(feedLinks[0]).toContain(`href="${absoluteUrl(FEED_PATH)}"`);
   });
 });
